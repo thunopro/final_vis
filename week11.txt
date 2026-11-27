@@ -1,0 +1,2258 @@
+Week 11 – Session 1
+Explore: Data Understanding, Profiling
+and Exploratory Data Analysis
+Academic Data Visualisation with Python
+Thai Hoa Ngo, MSc
+hoatn@neu.edu.vn
+Developed with generative AI assistance from ChatGPT (OpenAI).
+Faculty of Data Science and Artificial Intelligence
+College of Technology, National Economics University
+
+Exploratory Data Analysis: Study Objectives
+How should a researcher inspect an unfamiliar dataset and identify patterns
+that require further investigation?
+
+Research task
+
+Evidence required
+
+Describe the data
+Assess data quality
+Explore variability
+Plan further analysis
+
+Observational unit, variables, provenance, coverage
+Missingness, unusual values, semantic types and categories
+Distributions, group differences and relationships
+Strength of evidence, limitations and next checks
+
+FDA NEU
+
+2/90
+
+Learning Outcomes and Agenda
+Learning outcomes
+1. Read an unfamiliar research dataset and
+its dictionary.
+2. Profile data quality and analytical types.
+3. Select informative univariate, bivariate and
+multivariate charts.
+4. Interpret patterns and limitations.
+5. Propose justified analyses for the research
+notebook.
+
+FDA NEU
+
+Agenda
+1. Data Understanding
+2. Data Inventory and Profiling
+3. Univariate Exploration
+4. Bivariate Exploration
+5. Multivariate Exploration
+6. EDA Synthesis
+
+3/90
+
+Workflow for an Exploratory Research Notebook
+Data inventory
+
+Profiling
+
+Distributions
+
+Relationships
+
+Synthesis
+
+Evidence record
+Describe → Notice → Limit → Check next.
+Example: a histogram of age at enrollment
+Describe: Most students are young.
+Notice: A small group of much older students forms a right tail.
+Limit: The chart cannot establish whether an unusual age is erroneous.
+Check next: Confirm the age definition and inspect extreme records with the source.
+Data dictionary: column descriptions (meaning, units, codes); e.g., age at enrollment, in years.
+Source: Downey (2014), Preface; Camm et al. (2022), Chapter 6.
+
+FDA NEU
+
+4/90
+
+Data Understanding
+
+The Student Outcomes Dataset
+Property
+
+Verified information
+
+Source
+Observational unit
+Data size
+Study context
+
+UCI Machine Learning Repository, dataset 697
+One student record
+4,424 student records; 36 features; one target
+Undergraduate programmes at a
+Portuguese higher education institution
+Dropout, Enrolled, Graduate
+Enrollment/admission, demographic, socioeconomic,
+semester performance, macroeconomic
+
+Outcome categories
+Feature groups
+
+Dataset and variable descriptions: UCI: Predict Students’ Dropout and Academic Success
+
+Analytical focus: Examine the distributions of academic outcomes and explore their
+associations with student characteristics and academic performance.
+Source: UCI dataset 697; Realinho et al. (2022).
+
+FDA NEU
+
+5/90
+
+Data Types and Variable Meaning
+Question: Does a numeric storage type always represent a measurable quantity?
+Variable
+
+dtype
+
+Semantic type
+
+Variable meaning
+
+Course
+
+int64
+
+Nominal
+
+Scholarship holder
+Application order
+Admission grade
+Age at enrollment
+Target
+
+int64
+int64
+float64
+int64
+object
+
+Binary categorical
+Ordinal
+Quantitative
+Quantitative
+Nominal
+
+Programme identifier, not a numerical
+measurement.
+Scholarship status: 0 = No; 1 = Yes.
+Rank of application preference.
+Admission score on the 0–200 scale.
+Age in years when the student enrolled.
+Recorded status: Dropout, Enrolled or
+Graduate.
+
+Read the columns: dtype = Python storage; semantic type = meaningful comparisons/calculations;
+meaning = the dictionary definition.
+Analytical implication: count Course categories; calculate mean/median age. Do not average
+programme codes.
+FDA NEU
+
+6/90
+
+Data Understanding: Reading the Evidence
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+The file contains 4,424 student records, 36 features and one
+three-category outcome.
+Integer codes can label categories; semester fields become available at
+different stages.
+The released table does not establish collection quality, entity
+uniqueness or availability at enrollment.
+Confirm the observational unit, variable definitions and information
+cutoff before choosing a question.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+7/90
+
+Activity 1: Formulating an Exploratory Question
+Individual activity · 6 minutes
+Choose one student characteristic from the dataset (e.g., age, admission grade or
+scholarship status).
+1. Formulate a question about its relationship with academic outcomes.
+2. Identify the variables and their semantic types.
+3. Select an appropriate summary or visualisation.
+
+Example
+Question: Do academic outcomes differ by scholarship status?
+Variables: Scholarship holder (binary) × Target (categorical).
+Approach: Compare outcome proportions across the two groups.
+
+FDA NEU
+
+8/90
+
+From Research Question to Visual Evidence
+Research question: Do academic outcomes differ by scholarship status?
+Research
+Question
+
+Select
+Variables
+
+Group
+and Count
+
+Visualise
+
+Interpret
+
+• Select scholarship status (0 = non-holder; 1 = holder) and academic outcome.
+• Count students in each combination before asking AI for a chart.
+• Trace graphical values back to the numerical table; explain what they mean.
+
+Guided activity: 15–20 minutes
+Students may delegate implementation to AI, but must understand and verify the analytical
+results.
+FDA NEU
+
+9/90
+
+Summarising Student Outcomes with GroupBy
+# Group by both category columns.
+counts = (
+df.groupby([
+"Scholarship holder", "Target"
+])
+.size() # Count rows in each pair.
+.reset_index(name="Students") # Regular table.
+)
+display(counts)
+
+groupby(): divide records into groups.
+size(): count observations.
+reset_index(): return a regular table.
+
+FDA NEU
+
+Actual six-row output
+Group
+0
+0
+0
+1
+1
+1
+
+Target
+
+Students
+
+Dropout
+Enrolled
+Graduate
+Dropout
+Enrolled
+Graduate
+
+1287
+664
+1374
+134
+130
+835
+
+0 = non-holder; 1 = holder.
+
+10/90
+
+From Group Counts to Percentages
+Decide the denominator first: divide by the number of students in that scholarship group.
+Example: 835 / 1,099 × 100 ≈ 76.0% . Dividing by all 4,424 students answers a different question.
+Frequency
+Group
+0
+1
+
+Within-group percentage (%)
+
+Dropout
+
+Enrolled
+
+Graduate
+
+1287
+134
+
+664
+130
+
+1374
+835
+
+# unstack: Target labels become columns.
+# fill_value=0: absent pair -> 0 students.
+counts_table = (
+df.groupby(["Scholarship holder", "Target"])
+.size().unstack(fill_value=0)
+)
+
+Group
+0
+1
+
+Dropout
+
+Enrolled
+
+Graduate
+
+38.7
+12.2
+
+20.0
+11.8
+
+41.3
+76.0
+
+# sum(axis=1): add HORIZONTALLY, left -> right.
+# div(axis=0): match a divisor to EACH ROW.
+# *100: convert proportions to percentages.
+percentages = counts_table.div(
+counts_table.sum(axis=1), axis=0
+) * 100
+
+sum(axis=1): horizontal →, one total per row. sum(axis=0): vertical ↓, one total per column.
+div(axis=0) aligns the divisor by row: divide every value in row 0 by 3,325; row 1 by 1,099.
+FDA NEU
+
+11/90
+
+Creating an Initial Exploratory Chart
+AI prompt: Using the verified GroupBy table, create a simple Seaborn chart comparing academic
+outcomes by scholarship status. Keep code minimal; explain how bar values correspond to the table.
+Do not recalculate or modify the data.
+
+Which table value sets each height? Which colours represent the outcomes?
+0 = non-holder; 1 = holder. The notebook plots the existing counts table directly.
+FDA NEU
+
+12/90
+
+Comparing Counts and Proportions
+Can we compare the two scholarship groups fairly using raw counts?
+Non-holders: n = 3, 325; holders: n = 1, 099. Use the verified percentage table to account for these
+different group sizes.
+
+Initial: student counts
+
+Improved: within-group percentages
+
+Ask AI to plot the verified percentages table; trace each bar back to its value.
+This changes the denominator for a fairer analytical comparison, not just the decoration.
+FDA NEU
+
+13/90
+
+Refined Visualisation: Outcome Composition
+Refinement: same verified percentages; horizontal segments show within-group composition.
+
+Same verified data; interpret the change using the four-step reading record on the next slide.
+
+FDA NEU
+
+14/90
+
+Scholarship Status: Interpreting Outcome
+Composition
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Holders: 76.0% graduate and 12.2% dropout; non-holders: 41.3% and 38.7%,
+respectively.
+The graduation share is 34.7 percentage points higher among holders;
+the dropout share is 26.5 points lower. Compare segment proportions,
+since group sizes differ (1,099 vs. 3,325).
+These are observed associations. The chart alone cannot show that
+scholarships cause better outcomes; programme and prior academic
+achievement may also differ between groups.
+Compare outcome proportions within the same programme or similar
+admission-grade ranges. Check group sizes to see whether the pattern
+persists in sufficiently large subgroups.
+
+2. Notice
+
+3. Limit
+
+4. Check next
+
+FDA NEU
+
+15/90
+
+Data Inventory and Profiling
+
+Four Guiding Questions for Data Profiling
+Guiding question
+
+Relevant checks
+
+Student-data example
+
+1. What data do we have?
+
+Structure; meaning
+(1–2)
+Completeness;
+uniqueness;
+validity;
+consistency (3–6)
+Distribution (7)
+
+4,424 student records; Course identifies
+programmes.
+Zero NaN; unknown category codes;
+grade–approval check.
+
+2. Is the data suitable for
+analysis?
+
+3. What do summaries reveal?
+4. What comes next?
+
+Coverage and
+timing (8)
+
+Programme sizes: 12–766; median enrollment
+age: 20.
+Semester results become available later;
+macro contexts lack explicit dates.
+
+Research practice: identify a question, obtain evidence, interpret the result and choose
+the next check.
+Source: Instructor synthesis informed by Downey (2014) and McKinney (2013).
+
+FDA NEU
+
+16/90
+
+Profiling Checks 1–4: Structure and Information
+Quality
+Check
+
+Question to answer
+
+Student-data example
+
+1. Structure
+
+What does one row represent?
+How many records and fields?
+Is this variable a quantity or a
+category code?
+Are values absent or coded as
+unknown?
+Are records repeated? Can we
+identify each student?
+
+One student per record; 4,424 rows, 37
+columns.
+Course is an integer code for one of 17
+programmes.
+No NaN; 130 maternal qualifications use 34 =
+Unknown.
+Zero exact duplicates; no student ID is
+provided.
+
+2. Variable meaning
+3. Completeness
+4. Uniqueness
+
+Initial evidence: shape, head(), dictionary, isna(), duplicated().
+
+FDA NEU
+
+17/90
+
+Profiling Checks 5–8: Values, Relationships and
+Scope
+Check
+
+Question to answer
+
+Student-data example
+
+5. Validity
+
+Are values within documented
+ranges? Are extremes
+plausible?
+Are two related fields
+consistent?
+Which groups are small?
+Where do values cluster?
+Which groups and periods are
+in scope? When is each field
+recorded?
+
+Admission grades use a 0–200 scale;
+observed ages reach 70.
+
+6. Consistency
+7. Distribution
+8. Coverage / timing
+
+718 records have zero semester-1 grade and
+zero approved units.
+Programme sizes: 12–766; age median 20,
+mean 23.27.
+17 programmes; 10 macro combinations;
+semester-2 results arrive later.
+
+Initial evidence: describe(), value_counts(), crosstab(), source documentation.
+FDA NEU
+
+18/90
+
+Choosing the Scope of a Profiling Check
+One workflow: Question → Scope → Evidence → Interpretation → Next action
+Data scope
+
+Question / check
+
+Minimal evidence
+
+Whole dataset
+
+Are there missing cells or
+repeated rows? (3–4)
+Are programme sizes
+uneven? (7)
+Do semester-grade zeros
+agree with approvals? (6)
+Are macroeconomic
+combinations repeated?
+(8)
+
+isna(), duplicated() → zero detected.
+
+One variable
+Two related
+variables
+Multiple
+context fields
+
+Course.value_counts() → 12–766 records.
+pd.crosstab() → 718 match.
+drop_duplicates() → 10 contexts.
+
+Worked decision: unequal programme sizes → show group sizes alongside outcome percentages.
+AI instruction: “For this question, identify the scope, show a simple Pandas table, explain its result and
+recommend one next check.”
+FDA NEU
+
+19/90
+
+Initial Dataset Inspection in Pandas
+Check: 1 Structure
+
+Scope: Dataset
+
+Variables: Selected columns
+
+import pandas as pd
+# Detect the delimiter used by the supplied CSV.
+df = pd.read_csv('data/data.csv',
+sep=None, engine='python')
+df.columns = df.columns.str.strip()
+cols = ['Course', 'Age at enrollment',
+'Admission grade', 'Target']
+display(df[cols].head(3))
+print(df.shape)
+df.info()
+
+First three records
+Course
+
+Age
+
+Admission
+
+171
+9254
+9070
+
+20
+19
+19
+
+127.3
+142.5
+124.8
+
+Target
+Dropout
+Graduate
+Dropout
+
+Shape: 4,424 rows × 37 columns.
+Storage: 29 integer, 7 float, 1 text.
+
+Interpretation: One row is described as one student record. Numeric storage alone does not establish
+the semantic variable type.
+Next action: Use the dictionary to classify coded categories before summarising them.
+Source: UCI 697 dataset documentation and supplied CSV.
+
+FDA NEU
+
+20/90
+
+Missing Values and Exact Duplicates
+Check: 3 Completeness; 4 Uniqueness
+
+Scope: Dataset
+
+Variables: All columns
+
+Question: Does Pandas detect missing cells or identical records?
+# Count null cells and repeated complete rows.
+print('Missing cells:', df.isna().sum().sum())
+print('Exact duplicates:', df.duplicated().sum())
+
+Missing cells
+
+Exact duplicate rows
+
+0
+
+0
+
+Interpretation: No NaN cells or exact row duplicates were detected. Student-level uniqueness cannot
+be confirmed without an identifier.
+Next action: Check whether unknown information is stored as a documented numeric code.
+Source: Computed from the supplied CSV.
+
+FDA NEU
+
+21/90
+
+Compact Profiling Report
+Check: 1–7 Initial scan
+
+Scope: Dataset
+
+Variables: Selected variables
+
+# Scan types, nulls and distinct counts.
+profile = pd.DataFrame({
+'dtype': df.dtypes.astype(str),
+'missing': df.isna().sum(),
+'distinct': df.nunique()
+})
+
+Actual output
+Field
+
+dtype
+
+missing
+
+distinct
+
+Course
+Age at enrollment
+Mother’s qualification
+Target
+
+int64
+int64
+int64
+object
+
+0
+0
+0
+0
+
+17
+46
+29
+3
+
+fields = ['Course', 'Age at enrollment',
+"Mother's qualification", 'Target']
+display(profile.loc[fields])
+
+Interpretation: Types and cardinality describe storage and categories, not the meanings of codes.
+Next action: Consult code definitions, then inspect Course frequencies and documented unknowns.
+Source: Computed from the supplied CSV.
+
+FDA NEU
+
+22/90
+
+Categorical Cardinality in the Dataset
+Check: 2 Variable meaning; 7 Distribution
+
+Scope: Selected variables
+
+Variables: Coded categories
+
+Question: Which stored numbers represent categories, and how many codes occur?
+Interpretation: Course has 17
+observed codes; Scholarship
+holder has 2. These are
+categories, not measurements.
+Next action: Use
+
+value_counts() to check group
+sizes and consult the data
+dictionary for code meanings.
+
+Source: Counts: supplied CSV; semantic meanings: UCI 697 dictionary.
+
+FDA NEU
+
+23/90
+
+Course: From Codes to Group Sizes
+Check: 2 Meaning; 7 Distribution
+
+Scope: One variable
+
+Variables: Course
+
+Question: Are all 17 programmes equally represented?
+# Count programme labels, not quantities.
+course = df['Course']
+print('Storage:', course.dtype)
+print('Programmes:', course.nunique())
+print(course.value_counts().head(3))
+print(course.value_counts().tail(3))
+
+Actual counts: largest and smallest
+Course code
+
+Students
+
+9500
+9147
+9238
+9130
+9556
+33
+
+766
+380
+355
+141
+86
+12
+
+Interpretation: There are 17 programmes, with substantially unequal group sizes (12–766 students).
+Next action: Display programme frequencies before comparing rates between programmes; retain
+sample sizes for small groups.
+Source: Names: UCI 697 variable dictionary; counts: supplied CSV.
+
+FDA NEU
+
+24/90
+
+Programme Coverage: Unequal Group Sizes
+Check: 7 Frequencies; 8 Coverage / timing
+
+Scope: One variable
+
+Variables: Course
+
+Question: Which programmes have few observations?
+Interpretation: Programme
+counts range from 12 to 766
+records; raw counts reflect
+unequal programme sizes.
+Next action: When comparing
+dropout proportions later, show
+each programme’s denominator
+and scrutinise very small groups.
+
+Source: Computed from supplied CSV; full 17-programme analysis follows in EDA.
+
+FDA NEU
+
+25/90
+
+Identifying Special Codes in the Dictionary
+Check: 2 Meaning; 3 Completeness
+
+Scope: Selected variables
+
+Variables: Parental background
+
+Question: Can an integer represent unknown information?
+Variable
+Mother’s qualification
+Father’s qualification
+Mother’s occupation
+Father’s occupation
+
+Code
+34
+34
+99
+99
+
+Dictionary meaning
+Unknown
+Unknown
+(blank)
+(blank)
+
+Interpretation: These are special codes defined for particular variables. They remain numeric values in
+the CSV, so isna() does not count them.
+Next action: Count each documented code within its own variable; do not recode every occurrence of
+34 or 99 across all fields.
+Source: UCI dataset 697, individual variable descriptions.
+
+FDA NEU
+
+26/90
+
+Counting Documented Unknown Information
+Check: 3 Completeness
+
+Scope: One variable
+
+Variables: Mother’s qualification
+
+Question: How many students have an unknown maternal qualification code?
+# Code 34 means unknown in THIS field.
+q = df["Mother's qualification"]
+print('Missing:', q.isna().sum())
+print('Unknown (code 34):', (q == 34).sum())
+print('Unknown (%):', round((q == 34).mean()*100, 1))
+
+Actual output
+
+Missing: 0
+Unknown (code 34): 130
+Unknown (%): 2.9
+
+Interpretation: 130 records (2.9%) contain the documented unknown code, although isna() reports
+zero missing cells.
+Next action: Compare frequencies with other documented parental-background codes and record
+any treatment decision explicitly.
+
+Source: Code definition: UCI 697; counts: supplied CSV.
+
+FDA NEU
+
+27/90
+
+Maternal Qualification: Unknown Codes
+Check: 3 Completeness
+
+Scope: One variable
+
+Variables: Mother’s qualification
+
+Question: How common is the documented unknown code?
+Interpretation: 130 records
+contain 34 = Unknown;
+4,294 use other codes. The
+figure describes information
+availability, not students’
+educational attainment.
+Next action: Keep the unknown
+group visible during exploration;
+decide how to handle it only
+when the research analysis
+requires a choice.
+Source: UCI 697 variable dictionary and supplied CSV.
+
+FDA NEU
+
+28/90
+
+Age at Enrollment: Numerical Profiling
+Check: 5 Validity; 7 Distribution
+
+Scope: One variable
+
+Variables: Age at enrollment
+
+Question: What are typical ages and the observed extremes?
+# Summarise age; 50% is the median.
+age = df['Age at enrollment']
+display(age.describe().loc[
+['count', 'min', '50%', 'mean', 'max']
+].round(2))
+
+Actual output
+Summary
+
+Years
+
+Count
+Minimum
+Median (50%)
+Mean
+Maximum
+
+4,424
+17
+20
+23.27
+70
+
+Interpretation: The mean exceeds the median; a maximum age of 70 warrants contextual inspection.
+Next action: Examine the histogram, then verify how older entrants were recorded before considering
+exclusions.
+Source: Computed from supplied CSV.
+
+FDA NEU
+
+29/90
+
+Age at Enrollment: Initial Distribution Check
+Check: 5 Validity; 7 Distribution
+
+Scope: One variable
+
+Variables: Age at enrollment
+
+Question: Does the distribution explain the gap between mean and median?
+Interpretation: The distribution
+has a right tail: most entrants
+are younger, while some start at
+older ages.
+Next action: Inspect extreme
+records and preserve plausible
+ages; detailed distribution
+interpretation follows in
+Univariate EDA.
+
+Source: Computed from supplied CSV.
+
+FDA NEU
+
+30/90
+
+Checking Zero Grades Against Approved Units
+Check: 6 Consistency
+
+Scope: Two related variables
+
+Variables: Semester-1 grade and approved units
+
+Question: When the grade is zero, are any curricular units approved?
+# Count the two zero/non-zero statuses.
+grade = df['Curricular units 1st sem (grade)']
+approved = df['Curricular units 1st sem (approved)']
+zero_grade = grade == 0
+zero_approved = approved == 0
+
+Observed record counts
+
+Grade = 0?
+No
+Yes
+
+Approved units = 0?
+No
+Yes
+3,706
+0
+
+0
+718
+
+display(pd.crosstab(zero_grade, zero_approved))
+
+Interpretation: All 718 zero-grade records also have zero approvals; both mixed-status cells contain
+zero.
+Next action: Check grading rules, enrolled units and evaluations before interpreting zeros.
+Source: Computed from supplied CSV; unit descriptions from UCI 697.
+
+FDA NEU
+
+31/90
+
+Zero Grades and Approved Units
+Check: 6 Consistency
+
+Scope: Two related variables
+
+Variables: Semester-1 grade and approved units
+
+Question: How many students fall into each combined condition?
+Interpretation: 718 records
+have grade = 0 and approved
+units = 0; 3,706 have both
+positive. No mixed zero/positive
+records are observed.
+Next action: Do not replace
+or delete zeros based on
+this cross-check alone.
+Investigate academic recording
+conventions.
+
+Source: Computed from the supplied CSV.
+
+FDA NEU
+
+32/90
+
+Macroeconomic Data Coverage
+Check: 8 Coverage / timing
+
+Scope: Three variables
+
+Variables: Unemployment, inflation, GDP
+
+Question: How many distinct combinations of the three indicators appear in the dataset?
+macro = ['Unemployment rate',
+'Inflation rate', 'GDP']
+# Identify unique three-value combinations.
+contexts = df[macro].drop_duplicates()
+print('Contexts:', len(contexts))
+# Count records for each combination.
+counts = df.groupby(macro).size()
+display(counts.head(3))
+
+Actual output: 10 combinations
+Unempl.
+
+Infl.
+
+GDP
+
+Students
+
+7.6
+8.9
+9.4
+
+2.6
+1.4
+
+0.32
+3.51
+
+−0.8
+
+−3.12
+
+571
+368
+533
+
+Only the first 3 of 10 combinations are shown; all 10
+account for 4,424 records.
+
+Interpretation: Ten combinations recur across student records; this does not establish ten calendar
+periods.
+Next action: Verify time mapping and source definitions before analysing economic trends.
+Source: Computed from supplied CSV; no observation-level date column.
+
+FDA NEU
+
+33/90
+
+Data Coverage and Research Scope
+Dimension
+
+Question to answer
+
+Student-data example
+
+Population / sample
+
+Who is included? Can we
+generalise beyond this
+source?
+Which groups appear, and
+how large are they?
+What periods can we
+identify or compare?
+When does each variable
+become available?
+
+4,424 student records; broader
+representativeness is unknown.
+
+Group coverage
+Temporal coverage
+Information
+availability
+
+17 programmes; 12–766 students per
+programme.
+Semester-1 and -2 measures; no record-level
+date column.
+Semester-1 and -2 grades are not known at
+enrollment.
+
+Interpretation: coverage determines which questions the available data can support.
+Next action: match the research question to the observed groups, periods and information cutoff.
+
+FDA NEU
+
+34/90
+
+Profiling Findings and Recommended Checks
+Check: 1–8 Synthesis
+
+Scope: Dataset
+
+Variables: Reviewed examples
+
+Finding
+
+Recommended next check
+
+17 programmes; 12–766 records each
+
+Show programme sample sizes when comparing
+outcomes.
+Review code meanings and report their frequencies.
+
+NaN count = 0; documented parental unknown
+codes remain
+718 records have zero first-semester grade
+and zero approved units
+10 distinct macroeconomic combinations
+
+Inspect enrolled units, evaluation counts and grading
+conventions.
+Identify the period and source for each context
+before using time plots.
+
+Interpretation: the dataset supports exploratory comparisons, but coded meanings, group
+sizes and timing shape what can be concluded.
+Next action: prioritise selected distributions and relationships in Univariate and Bivariate
+EDA.
+FDA NEU
+
+35/90
+
+Activity 2: Complete a Profiling Log
+Check: 2, 3, 5, 7
+
+Scope: One variable at a time
+
+Variables: Course; Age at enrollment
+
+Activity (8 min)
+Work in pairs. Profile two variables and record evidence, interpretation and next action.
+1. For Course, report number of codes and smallest/largest group sizes.
+2. For Age at enrollment, report units, missingness, median and range; inspect its
+histogram.
+3. Record for each variable: check – evidence – interpretation – next action.
+Share-out: justify one additional investigation. Optional: compare zero grades and approved-unit
+counts.
+
+FDA NEU
+
+36/90
+
+Checkpoint 1: Dataset Profiling
+Q1. Course has 17 integer codes. What should we inspect next?
+A. Mean of programme codes B. Programme frequencies
+C. Normality of codes D. Pearson correlation of code with Target
+Q2. A dataset has zero NaN cells. Which conclusion follows?
+A. Every field is informative B. All codes are valid
+C. No NaN cells were detected D. There is no selection bias
+Q3. Grade zero coincides with zero approved units for 718 records. Next?
+A. Delete these records B. Replace grades with the mean
+C. Check academic recording rules D. Label these records as Dropout
+
+FDA NEU
+
+37/90
+
+Univariate Exploration
+
+From Profiling to a One-Variable Investigation
+Where we are
+Profiling established what the fields mean and which checks they need. Now describe how
+one variable varies: what is common, how spread out it is, and what deserves investigation.
+One column at a time:
+1. Choose a question: what do we want to understand about this variable?
+2. Read and quantify: counts/proportions, or shape/centre/spread.
+3. Flag a pattern: imbalance, a tail, a peak, a gap or a pile of zeros.
+4. Record the limit and next check: what remains unknown?
+We revisit age and Course to interpret their distributions. Comparing a variable between outcome
+groups belongs to the next, bivariate section.
+FDA NEU
+
+38/90
+
+From Question to Chart
+What do we want to know?
+
+Choose a display
+
+Read the evidence
+
+Which academic outcome is
+most common?
+What is a typical enrollment
+age, and how much does it
+vary?
+How many students have no
+approved units? What count
+is typical?
+
+Bar chart of Target
+
+Counts, percentages; largest
+and smallest groups
+Median, quartiles, skewness
+and tail
+
+Histogram of age
+
+Integer-aligned
+histogram of approved
+units
+
+Zero count, most frequent
+count and high-count tail
+
+Apply it now: start with Target. Predict the largest group, then compare your prediction with
+the chart on the next slide.
+
+FDA NEU
+
+39/90
+
+Target: Which Outcomes Are Most Common?
+Before reading: Which category dominates, and what fraction of all students is recorded as
+dropout?
+
+Look for: Unequal group sizes; counts versus percentages; the meaning of Enrolled.
+
+FDA NEU
+
+40/90
+
+Target: Reading Unequal Outcome Frequencies
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Graduate: 2,209 (49.9%); Dropout: 1,421 (32.1%); Enrolled: 794 (17.9%). The
+denominator is all 4,424 records.
+Graduate is the largest group, but no outcome represents an
+overwhelming majority. Enrolled is a distinct current recorded status.
+The chart does not tell us the eventual outcome of enrolled students
+or explain why dropout occurs. Do not relabel Enrolled as Graduate or
+Dropout.
+Confirm the observation endpoint and category definitions. Keep all
+three categories and report counts with percentages; later compare
+outcomes within relevant groups.
+
+2. Notice
+3. Limit
+
+4. Check next
+
+FDA NEU
+
+41/90
+
+Age: Where Are the Centre and the Tail?
+Before reading: Does the mean describe a typical entrant well, and are older entrants
+necessarily errors?
+
+Look for: The main concentration, the right tail and the distance between mean and median.
+
+FDA NEU
+
+42/90
+
+Age: Interpreting a Long Right Tail
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Median = 20 years; mean = 23.27. The middle half spans 19–25 years; the
+observed range is 17–70.
+A long right tail pulls the mean above the median. The oldest records
+merit inspection; unusual does not mean invalid.
+The histogram cannot distinguish genuine older entrants from entry
+errors, or show why ages vary. Its appearance also depends on bin width.
+Report median and quartiles. Try another bin width or a boxplot; inspect
+the oldest records and source definitions. If asking whether age differs
+by outcome, move to bivariate analysis.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+43/90
+
+Admission Grade: Concentration and Upper Tail
+Before reading: Where do most scores lie, and are small peaks or high scores robust
+features?
+
+Look for: The central concentration, sparse high scores and sensitivity to histogram bins.
+
+FDA NEU
+
+44/90
+
+Admission Grade: Shape and Display Choices
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Median = 126.1; the middle half spans 117.9–134.8 points. Recorded scores
+range from 95 to 190 on the documented 0–200 scale.
+Most observations are central, with relatively few high scores. Small
+adjacent peaks may reflect bin choices or score precision.
+The plot alone cannot establish multiple student populations, data
+errors or an effect on graduation. A value inside the allowed range may
+still need contextual review.
+Check the scale and precision, inspect extreme records, and try
+alternative bin widths or an ECDF (cumulative proportions). Test whether
+apparent peaks persist before proposing explanations.
+
+2. Notice
+3. Limit
+
+4. Check next
+
+FDA NEU
+
+45/90
+
+Course: How Unequal Is Programme
+Representation?
+Before reading: Are the 17 programmes similarly represented, and what does a very small
+group imply?
+
+Look for: The largest groups and the small-category tail; code values are labels, not quantities.
+FDA NEU
+
+46/90
+
+Course: Interpreting Unequal Group Sizes
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+There are 17 programmes. The largest has 766 students (17.3% of
+records); the smallest has 12 (0.3%).
+Representation is strongly unequal. Small groups contribute few
+observations; later rates may change markedly with only one or two
+records.
+A small observed category is not necessarily an error or proof of biased
+sampling. The released counts alone do not establish population
+coverage.
+Confirm programme labels and sampling scope. Retain visible group
+sizes beside later percentages; flag small groups before drawing
+subgroup conclusions. Do not automatically drop or merge rare
+programmes.
+
+2. Notice
+
+3. Limit
+
+4. Check next
+
+FDA NEU
+
+47/90
+
+Approved Units: Peaks, Zeros and Large Counts
+Before reading: What count is common, how many students have zero approvals, and what
+might high counts mean?
+
+Look for: Integer-valued peaks, the zero bar and the sparse high-count tail.
+
+FDA NEU
+
+48/90
+
+Approved Units: Reading a Count Distribution
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Median = 5 approved units; the most frequent count is 6. The middle half
+spans 3–6; 718 students (16.2%) have zero. Maximum = 26.
+Zero is a substantial concentration, while a few records have unusually
+large counts. These patterns deserve academic context rather than
+automatic removal.
+Raw approvals do not account for how many units each student enrolled
+in. Different programmes or study situations may involve different
+workloads.
+Use integer-aligned bins and exact frequencies. Check the unit
+definition; next compare approved with enrolled units and programme
+requirements. That follow-up intentionally involves additional variables.
+
+2. Notice
+
+3. Limit
+
+4. Check next
+
+FDA NEU
+
+49/90
+
+Semester Grade: Zero Spike and Positive Grades
+Before reading: Does one average adequately describe a distribution with many zeros and a
+separate positive cluster?
+
+Look for: The isolated zero spike, the gap to positive grades and the main cluster near 12–14.
+
+FDA NEU
+
+50/90
+
+Semester Grade: Interpreting the Zero Spike
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+718 records (16.2%) have grade zero. Full-sample mean = 10.64 and median
+= 12.29; among the 3,706 positive-grade records, the mean is 12.70.
+A zero spike is separated from the positive cluster. The full-sample mean
+mixes these two parts and does not describe the positive cluster alone.
+The histogram cannot determine the meaning of zero. Profiling found
+zero grades coincide with zero approved units; this does not itself
+establish a universal coding or grading rule.
+Consult grading definitions and academic status. Show the zero count
+and the positive-grade distribution separately as complementary views;
+label the subset denominator. Retain the original records until the
+meaning is established.
+
+2. Notice
+3. Limit
+
+4. Check next
+
+FDA NEU
+
+51/90
+
+Activity 3: Build a Distribution Reading Record
+Activity (8 min)
+Work in pairs. Read age and semester-grade distributions using the same five-step record.
+Make your interpretation before reading the worked commentary.
+1. Question: state one question about the selected column.
+2. Evidence: report centre and spread, or a count/proportion with its denominator.
+3. Notice: identify a tail, peak, gap, rare category or zero concentration.
+4. Limit: explain what the chart does not establish.
+5. Next check: name a specific numerical check, alternative display or source definition. State if it
+needs a second variable.
+Share-out: explain why your proposed check addresses the uncertainty rather than merely changing
+the chart’s appearance.
+FDA NEU
+
+52/90
+
+Checkpoint 2: Univariate Interpretation
+Q1. Age has a long right tail. Which summary is most resistant to extreme ages?
+A. Mean B. Median C. Maximum D. Range
+Q2. Semester grades have a large zero spike. What is the best next step?
+A. Check zero definitions and related approval records
+B. Delete all zeros to obtain a smooth histogram
+C. Claim zeros prove dropout
+D. Report the mean without mentioning the spike
+
+FDA NEU
+
+53/90
+
+Bivariate Exploration
+
+Bivariate Questions and Visual Choices
+Variable pair
+
+Research question
+
+Display
+
+Numerical
+×
+numerical
+Categorical
+×
+numerical
+Categorical
+×
+categorical
+Count × category
+
+Do measurements vary together?
+
+Scatterplot
+
+Do distributions differ across
+groups?
+Do outcome compositions differ?
+
+Boxplot / violin plot
+
+Are group totals comparable?
+
+Count bars with group sizes
+
+Normalised stacked bars
+
+Selection rule: choose outcome × candidate-variable pairs that address the question, not
+every combination. Check group sizes and overlap.
+
+Source: Camm et al. (2022), Chapter 6; Downey (2014), Chapter 7.
+
+FDA NEU
+
+54/90
+
+Age Distributions by Academic Outcome
+
+Distributions overlap; differences in medians do not identify individual students’ outcomes.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+55/90
+
+Age and Outcome: Reading Group Overlap
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Median ages are 23 for Dropout, 20 for Enrolled and 19 for Graduate.
+
+2. Notice
+
+The centres differ, but the age distributions overlap substantially.
+
+3. Limit
+
+A group median cannot identify an individual outcome or show that age
+causes dropout.
+Inspect group sizes, quartiles and omitted extremes; later compare
+within programmes or admission groups.
+
+4. Check next
+
+FDA NEU
+
+56/90
+
+Admission Grades by Academic Outcome
+
+Quartiles and overlap should be assessed before interpreting group differences.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+57/90
+
+Admission Grade: Reading Group Differences
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Median grades are 123.6 for Dropout, 124.1 for Enrolled and 127.4 for
+Graduate.
+The graduate median is higher, while the distributions still overlap.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+Violin shape depends on smoothing; differences do not identify a causal
+grade effect or classify every student.
+Compare quartiles and sample sizes; inspect a boxplot or raw points
+before exploring programme composition.
+
+58/90
+
+Previous Qualification and Admission Grade
+
+Pearson r = 0.58 (full CSV). The scatterplot also shows overlap and potential heterogeneity.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+59/90
+
+Prior and Admission Grades: Reading Association
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Previous-qualification and admission grades have a positive association;
+full-data Pearson r is about 0.58.
+Points scatter around the trend rather than following a single exact
+relationship.
+Correlation does not establish causation; Pearson r can hide nonlinear
+patterns and subgroup differences.
+Check both scales, unusual points and overlapping records; inspect
+programme-specific patterns if justified.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+60/90
+
+Tuition Status: Compare Absolute Counts
+
+Absolute counts reflect both group composition and denominators; they do not answer a within-group
+rate question.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+61/90
+
+Tuition Status: Compare Within-Group Shares
+
+Observed dropout proportion: 86.6% for tuition not up to date versus 24.7% when up to date. Descriptive
+association only.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+62/90
+
+Tuition Status: Reading Counts and Conditional
+Rates
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Not-current: 457 dropouts among 528 students (86.6%). Current: 964
+among 3,896 (24.7%).
+The larger group contributes more dropout records, but its within-group
+dropout share is lower.
+Counts and rates answer different questions. Recorded fee status does
+not identify a causal payment effect.
+Verify both denominators and status timing; compare within
+programmes and scholarship groups.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+63/90
+
+Scholarship Status and Academic Outcomes
+
+Observed dropout proportion: 12.2% for scholarship holders versus 38.7% for non-holders.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+64/90
+
+Scholarship: Reading a Descriptive Difference
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Dropout shares are 12.2% for holders (n=1,099) and 38.7% for non-holders
+(n=3,325).
+The observed gap is 26.5 percentage points; the groups have different
+sizes.
+The comparison alone cannot separate scholarship effects from
+selection, timing or programme composition.
+Reuse the verified tables; add one justified subgroup variable and retain
+all denominators.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+65/90
+
+Programme-Level Outcome Composition
+
+Normalised shares permit within-programme comparisons; displayed n reveals differences in group
+reliability.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+66/90
+
+Programmes: Reading Rates with Their
+Denominators
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Each programme bar totals 100%, while displayed group sizes range from
+12 to 766.
+Similar-looking percentage differences can be based on very different
+numbers of students.
+A high rate in a small group is not evidence of a stable population rate or
+a programme effect.
+Inspect the underlying counts, report small groups explicitly and
+consider uncertainty before ranking programmes.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+67/90
+
+Activity 4: Analyse a Group Difference
+Activity (10 min)
+Select either scholarship status or tuition-fee status. Present one count chart and one
+within-group proportion chart.
+1. Describe: report counts, percentages and denominators.
+2. Notice: quantify a group difference or overlap.
+3. Limit: identify a plausible alternative explanation.
+4. Check next: choose one justified stratifying variable.
+
+FDA NEU
+
+68/90
+
+Checkpoint 3: Bivariate EDA
+Q1. Two programmes have dropout rates of 45% and 40%. The essential next information is:
+A. Mean programme code B. Programme sample sizes
+C. The most colourful palette D. A causal label
+Q2. Which claim follows from the tuition-status plot?
+A. Paying fees prevents dropout B. All groups are exchangeable
+C. The recorded groups differ in outcome composition D. A treatment effect was identified
+
+FDA NEU
+
+69/90
+
+Multivariate Exploration
+
+Motivation for Multivariate EDA
+Question: Are observed tuition-status differences similar within individual academic
+programmes and scholarship groups?
+Exploratory
+strategy
+
+What to examine
+
+Stratification
+Small multiples
+Correlation
+heatmap
+Two-dimensional
+scatterplot
+
+Recalculate an association within meaningful subgroups
+Keep scales comparable while displaying heterogeneity
+Inspect redundancy in selected continuous or count variables
+Check overlap, form and exceptional observations
+
+Selection rule: add one justified contextual variable to an observed association; do not
+exhaust all combinations.
+FDA NEU
+
+70/90
+
+Tuition-Status Association Within Programmes
+
+Seven largest programmes are shown; groups with fewer than 10 records are omitted from this display.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+71/90
+
+Stratification: Reading Programme-Specific
+Patterns
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+The chart compares tuition-status dropout shares within seven large
+programmes; displayed groups have n at least 10.
+Compare direction and gap size on the shared scale rather than relying
+only on the pooled result.
+This is a selected subset; omitted small groups and residual composition
+limit generalisation and causal interpretation.
+Review every subgroup count and omitted cell; check whether timing or
+selection explains heterogeneous gaps.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+72/90
+
+Cross-Classified Financial Indicators
+
+Dropout proportions are calculated within scholarship × tuition categories, with joint group sizes.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+73/90
+
+Financial Groups: Reading Conditional Shares
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Not-current dropout shares: 89.0% among non-holders (n=482), 60.9%
+among holders (n=46).
+The corresponding current-fee groups have 30.2% (n=2,843) and 10.1%
+(n=1,053); one joint group is small.
+These four conditional shares are descriptive. Scholarship and fee
+status may reflect selection and recording stage.
+Verify joint denominators, inspect the 46-record cell and compare with
+programme-specific evidence.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+74/90
+
+Baseline: Semester-1 Approvals by Outcome
+
+Two-variable baseline: approved units × Target. The next scatterplot adds semester 2; these
+measurements are unavailable at enrollment.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+75/90
+
+Semester-1 Approvals: Reading Outcome
+Differences
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+Median approved-unit counts are 2 for Dropout, 5 for Enrolled and 6 for
+Graduate.
+This is a two-variable baseline. The next scatterplot adds semester 2;
+outcome groups still overlap.
+These are not enrollment-time measurements; raw approvals also
+depend on enrolled workload.
+Check enrolled units and programme requirements; specify the analysis
+date before using semester indicators.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+76/90
+
+Relationships Between Semesters
+
+Two-semester approved-unit counts are strongly associated (r = 0.904); plotted records overlap
+across outcomes.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+77/90
+
+Across Semesters: Reading a Strong Correlation
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+First- and second-semester approved-unit counts correlate about 0.904
+in the full table.
+The relationship is strong, but sampled plotted points overlap across
+outcomes.
+Correlation is not causation. Shared academic context and repeated
+measures can create redundancy; semester 2 is later information.
+Inspect overlapping counts, workload and paired definitions; document
+timing and redundancy before selecting features.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+78/90
+
+Selected Quantitative Correlations
+
+Only meaningful quantitative/count variables are included. Arbitrary integer category codes are
+excluded.
+Source: UCI dataset 697; computed from the bundled CSV.
+
+FDA NEU
+
+79/90
+
+Correlation: Reading Selected Relationships
+Reading step
+
+Evidence and analytical response
+
+1. Describe
+
+The matrix contains selected quantitative/count fields; semester
+approval counts have r about 0.904.
+Strong cells identify pairs for inspection, not a complete account of
+each relationship.
+Low Pearson correlation does not exclude nonlinearity; coded
+categories and causal claims do not belong in this interpretation.
+Inspect paired scatterplots, definitions, subgroup composition and
+acquisition timing before any modelling choice.
+
+2. Notice
+3. Limit
+4. Check next
+
+FDA NEU
+
+80/90
+
+Activity 5: Conditional Patterns
+Activity (10 min)
+Explore dropout proportions by tuition status within two sufficiently populated programmes.
+Compare the conclusions with the overall plot.
+1. Describe: report conditional shares and subgroup sizes.
+2. Notice: compare directions and gap sizes on the same scale.
+3. Limit: discuss sparse cells, timing or selection.
+4. Check next: specify a check addressing that uncertainty.
+
+FDA NEU
+
+81/90
+
+Checkpoint 4: Multivariate EDA
+Q1. A pooled association weakens within programmes. This suggests:
+A. Aggregation may conceal subgroup composition
+B. All data are erroneous C. A causal effect has been proven
+Q2. A correlation between semester 1 and 2 academic measures justifies:
+A. Including both in an enrollment-time model
+B. Examining redundancy and collection stage
+C. Removing all high-correlation records
+
+FDA NEU
+
+82/90
+
+EDA Synthesis
+
+Structure of an EDA Report
+An EDA report answers selected research questions; it is not a catalogue of every chart
+produced.
+Report section
+
+What to include
+
+1. Question and scope
+
+Exploratory objective; population and information cutoff.
+
+2. Data and profiling
+
+Source, unit, relevant variables and unresolved quality/coverage issues.
+
+3. Selected findings
+
+Purposeful univariate, bivariate and multivariate evidence.
+
+4. Interpretation and
+limits
+5. Research decisions
+
+Describe, Notice, Limit and Check next for each selected investigation.
+
+6. Reproducibility
+
+Documented data, executable code, figures and references.
+
+Three prioritised follow-ups, each justified by evidence and uncertainty.
+
+Selection rule: keep evidence that answers the question or changes the next analytical decision.
+
+FDA NEU
+
+83/90
+
+Reporting a Finding: Scholarship Status
+Question: Do recorded academic outcomes differ by scholarship status?
+Group
+Non-holder
+Holder
+
+n
+
+Dropout
+
+Enrolled
+
+Graduate
+
+3,325
+1,099
+
+38.7%
+12.2%
+
+20.0%
+11.8%
+
+41.3%
+76.0%
+
+Percentages use each group’s own denominator.
+Reading step
+
+Report statement
+
+Describe
+
+Dropout shares are 38.7% for non-holders and 12.2% for holders.
+
+Notice
+
+The holder share is 26.5 percentage points lower; group sizes differ.
+
+Limit
+
+This association does not establish a causal scholarship effect. Proposed
+mechanisms remain hypotheses.
+Examine programme composition, admission grade and scholarship recording time.
+
+Check next
+
+FDA NEU
+
+84/90
+
+Synthesis: Prioritising the Next Investigation
+Evidence already established
+
+Uncertainty and justified next check
+
+Scholarship outcome shares
+differ.
+Programme sizes range from 12
+to 766.
+Age has a long right tail.
+
+Could composition or timing explain part of the gap? Compare within
+meaningful subgroups.
+Are subgroup rates based on enough observations? Report counts
+and interpret small groups cautiously.
+Are unusual ages plausible? Inspect source records and definitions
+before exclusions.
+What does zero mean? Review academic rules, enrolled units and
+evaluations.
+Do these map to documented periods? Verify provenance before
+any time-series analysis.
+
+718 records have zero grades
+and zero approvals.
+Macroeconomic fields have 10
+distinct contexts.
+
+Choose three priorities: favour checks that could change the interpretation or the validity of later
+analysis.
+
+FDA NEU
+
+85/90
+
+Session 1 Deliverable: EDA Report
+Submit one executable Jupyter Notebook, organised as a report.
+Analytical content
+
+Reproducibility checks
+
+1. Research question, data overview and
+scope.
+
+• Run top-to-bottom without errors.
+
+2. Profiling findings and unresolved concerns.
+
+• Label units, denominators and analysis
+
+3. Selected tables and visual investigations.
+
+• Match figure values to numerical tables.
+timing.
+
+4. Describe / Notice / Limit / Check next.
+
+• Cite data, dictionary and relevant sources.
+
+5. Three justified next investigations.
+
+• Record AI assistance and your verification
+decisions.
+
+Keep code that reproduces the reported evidence. Omit redundant charts from the main narrative;
+retain useful exploratory alternatives as an appendix if needed.
+
+FDA NEU
+
+86/90
+
+Applying the EDA Procedure to Other Research
+Research approach
+
+Questions that guide exploration
+
+Statistical comparison
+
+How do distributions and group sizes differ? Which additional factors
+matter?
+How is the target distributed? Which fields exist at prediction time?
+
+Predictive modelling
+Clustering
+Forecasting
+Text and network
+analysis
+
+Are scales comparable? Are groups, rare categories or extremes driving
+the structure?
+Is the time index valid? Are there gaps, irregular intervals or coverage
+changes?
+What is the unit? How do text lengths, entities and connections vary?
+
+Keep the procedure: question → selected evidence → four-step interpretation → next action. Adapt
+the variables and checks to the research setting.
+
+FDA NEU
+
+87/90
+
+Final Checkpoint: EDA Reporting
+Q1. Which scholarship finding is appropriate in an EDA report?
+A. Scholarships prevent dropout.
+B. The association proves a financial mechanism.
+C. Observed proportions differ; alternative explanations need investigation.
+D. Combine the groups before reporting.
+Q2. What is the main purpose of the EDA report?
+A. Include every chart generated.
+B. Present selected evidence, interpretations, limitations and justified next steps.
+C. Demonstrate the most advanced Python code.
+D. Confirm a final analytical model.
+
+FDA NEU
+
+88/90
+
+References
+
+References
+Data and research context
+
+EDA and visual analytics
+
+Realinho, V., Vieira Martins, M., Machado,
+J., & Baptista, L. (2021). Predict Students’
+Dropout and Academic Success [Dataset]. UCI.
+doi:10.24432/C5MC89.
+
+Downey, A. B. (2014). Think Stats: Exploratory Data
+Analysis in Python (2nd ed., v2.1.0). Green Tea
+Press. Chs. 1–4, 7.
+
+Realinho, V., Machado, J., Baptista, L., & Martins,
+M. V. (2022). Predicting student dropout
+and academic success. Data, 7(11), 146.
+doi:10.3390/data7110146.
+Provost, F., & Fawcett, T. (2013). Data Science for
+Business. O’Reilly. Ch. 2.
+
+FDA NEU
+
+McKinney, W. (2013). Python for Data Analysis.
+O’Reilly. Chs. 5–9.
+Wilke, C. O. (2019). Fundamentals of Data
+Visualization. O’Reilly. Chs. 5–13, 18, 21.
+Camm, J. D., Cochran, J. J., Fry, M. J., & Ohlmann,
+J. W. (2022). Data Visualization: Exploring and
+Explaining with Data. Cengage. Chs. 5–6, 9.
+
+89/90
+
+Thank you for your attention!
+
+Thai Hoa Ngo, MSc
+hoatn@neu.edu.vn
+Developed with generative AI assistance from ChatGPT (OpenAI).
+Faculty of Data Science and Artificial Intelligence
+College of Technology, National Economics University
+
+

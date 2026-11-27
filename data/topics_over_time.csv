@@ -1,0 +1,119 @@
+Topic,Words,Frequency,Timestamp
+-1,"fracture, layer, sa, auc, doctors",9,2018-12-29 10:39:21.600000
+0,"journals, peer review, open access, write, audience",103,2018-12-29 10:39:21.600000
+1,"forgetting, class, insights future, future perspectives, educator",6,2018-12-29 10:39:21.600000
+2,"machine translation, proceedings, joint, sequence, north american",112,2018-12-29 10:39:21.600000
+3,"ann, ibm, evaluating ai, external validation, organizational",14,2018-12-29 10:39:21.600000
+4,"acceptability, perceived utility, correlated, methods study, transcribed",1,2018-12-29 10:39:21.600000
+5,"auc, convolutional neural, liver, radiologists, chest",14,2018-12-29 10:39:21.600000
+6,"digital health, reproductive, real life, genomics, genetic",5,2018-12-29 10:39:21.600000
+-1,"cardiovascular, hoc, determination, fitting, diagnostics",10,2019-07-02 13:42:51.428571
+0,"journals, er, editor, open access, peer review",119,2019-07-02 13:42:51.428571
+1,"essay, elementary, apps, children, quiz",19,2019-07-02 13:42:51.428571
+2,"machine translation, multilingual, semantic, parsing, sequence",101,2019-07-02 13:42:51.428571
+3,"ai health, hi, surgical, digital health, advanced ai",20,2019-07-02 13:42:51.428571
+4,"conversational, answers given, answers, health outcomes, studies included",2,2019-07-02 13:42:51.428571
+5,"diagnostic imaging, radiologists, discriminative, head, ct",10,2019-07-02 13:42:51.428571
+6,"drug discovery, ambition, prognosis, translational medicine, reference standard",8,2019-07-02 13:42:51.428571
+7,"dan, guru, menggunakan, yang, ini",3,2019-07-02 13:42:51.428571
+-1,"rare diseases, dental, health informatics, rare disease, medical health",10,2020-01-01 03:25:42.857142
+0,"manuscripts, rejected, accounting, editors, editor",74,2020-01-01 03:25:42.857142
+1,"authorities, colleges, la, universities, ai big",14,2020-01-01 03:25:42.857142
+2,"parsing, machine translation, sequence, latent, schema",19,2020-01-01 03:25:42.857142
+3,"autonomous ai, primary care, fda, regulators, ml based",18,2020-01-01 03:25:42.857142
+4,"extracted data, metrics used, advancement field, error rate, included studies",2,2020-01-01 03:25:42.857142
+5,"differential diagnoses, reporting standards, stratification, differential, mri",14,2020-01-01 03:25:42.857142
+6,"biomarkers, end users, potential pitfalls, information clinical, neuroimaging",9,2020-01-01 03:25:42.857142
+-1,"inequality, accuracy safety, doctors, triage, december 2019",6,2020-07-01 17:08:34.285714
+0,"letter, journals, letters, editor, write",92,2020-07-01 17:08:34.285714
+1,"id, educational, teaching, teachers, ai education",22,2020-07-01 17:08:34.285714
+2,"machine translation, pairs, multilingual, encoder, sequence",10,2020-07-01 17:08:34.285714
+3,"fda, patient safety, medical devices, approved, health technologies",12,2020-07-01 17:08:34.285714
+5,"ai algorithm, residents, chest, ap, auc",8,2020-07-01 17:08:34.285714
+6,"sepsis, watch, generalisability, ml models, clinical workflows",5,2020-07-01 17:08:34.285714
+-1,"medical students, computational biology, depth review, ml algorithms, diagnostic decisions",13,2020-12-31 06:51:25.714285
+0,"editor, journals, editors, manuscripts, peer review",148,2020-12-31 06:51:25.714285
+1,"gans, teaching, leadership, educational, ratio",29,2020-12-31 06:51:25.714285
+2,"computational linguistics, proceedings, linguistics, joint, annual",70,2020-12-31 06:51:25.714285
+3,"approved, ai medicine, medical devices, europe, surgical",19,2020-12-31 06:51:25.714285
+4,"exploration article, trained transformer, generative pre, article briefly, increasingly sophisticated",1,2020-12-31 06:51:25.714285
+5,"medical image, radiologists, learning medical, chest, ray",16,2020-12-31 06:51:25.714285
+6,"cdsss, ml based, based diagnostic, sensors, lung cancer",6,2020-12-31 06:51:25.714285
+7,"gaya, dipublikasikan, siswa, yang, secara",1,2020-12-31 06:51:25.714285
+-1,"skin, dermatology, dentistry, image based, development performance",4,2021-07-01 20:34:17.142857
+0,"editors, peer review, journals, editing, scholarly",104,2021-07-01 20:34:17.142857
+1,"psychology, educational, teaching, teachers, tools developed",23,2021-07-01 20:34:17.142857
+2,"machine translation, human evaluation, sentences, automatic metrics, poems",6,2021-07-01 20:34:17.142857
+3,"based technologies, applications healthcare, consumers, attitudes ai, intelligence healthcare",8,2021-07-01 20:34:17.142857
+4,"professional ethics, health promotion, client, methods search, rationality",2,2021-07-01 20:34:17.142857
+5,"deployment artificial, chest, overfitting, medical image, patient populations",4,2021-07-01 20:34:17.142857
+6,"ca, methods data, based evaluation, learning applications, doi 10",2,2021-07-01 20:34:17.142857
+-1,"91 95, 95 ci, fracture, pooled, medical students",7,2021-12-31 10:17:08.571428
+0,"editors, scholars, junior, editor, journals",104,2021-12-31 10:17:08.571428
+1,"teaching, teachers, educational, ai education, teaching learning",50,2021-12-31 10:17:08.571428
+2,"machine translation, tagging, corpora, proceedings, multilingual",32,2021-12-31 10:17:08.571428
+3,"gps, intelligence healthcare, ai enabled, surgical, ai medicine",16,2021-12-31 10:17:08.571428
+4,"pretrained transformer, generative pretrained, operationalization, transformer gpt, viewpoint",1,2021-12-31 10:17:08.571428
+5,"race, bayesian, spine, medical images, external validation",7,2021-12-31 10:17:08.571428
+6,"gene, genomic, ml algorithms, genomics, gene expression",5,2021-12-31 10:17:08.571428
+7,"yang, dan, ini, mahasiswa, dalam",3,2021-12-31 10:17:08.571428
+-1,"anatomy, digital twins, twins, cardiology, invasive",9,2022-07-02 00:00:00.000000
+0,"journals, editor, scholarly, chapter, submission",118,2022-07-02 00:00:00.000000
+1,"ai education, teaching, teachers, pedagogical, educational",41,2022-07-02 00:00:00.000000
+2,"adaptation, disagreement, multilabel, low resource, religious",5,2022-07-02 00:00:00.000000
+3,"pain, assisted tools, metaverse, based tools, 45",10,2022-07-02 00:00:00.000000
+5,"data handling, ct, mri, transfer learning, models demonstrated",3,2022-07-02 00:00:00.000000
+6,"phenotyping, ml ai, neuroimaging, wearable, electronic health",3,2022-07-02 00:00:00.000000
+7,"yang, dan, untuk, mahasiswa, ini",5,2022-07-02 00:00:00.000000
+-1,"synthetic data, dental, ml models, fracture, outcome prediction",9,2022-12-31 13:42:51.428571
+0,"journals, scholarly, peer review, editors, case reports",165,2022-12-31 13:42:51.428571
+1,"higher education, educational, teaching, ai education, educators",177,2022-12-31 13:42:51.428571
+2,"sentence, machine translation, multilingual, remove, grammar",57,2022-12-31 13:42:51.428571
+3,"medical ai, doctor patient, centred, healthcare providers, doctors",12,2022-12-31 13:42:51.428571
+4,"answered, answers, orthopaedic, google bard, multiple choice",31,2022-12-31 13:42:51.428571
+5,"radiologists, medical image, estimation, delete, mitigation strategies",8,2022-12-31 13:42:51.428571
+6,"personalized medicine, tumors, pharmaceutical, wearable, ml applications",6,2022-12-31 13:42:51.428571
+7,"yang, dan, dalam, guru, ini",12,2022-12-31 13:42:51.428571
+-1,"exercise, prescription, medical ai, fitness, infection",9,2023-07-02 03:25:42.857142
+0,"journals, scholarly, editors, peer review, editor",157,2023-07-02 03:25:42.857142
+1,"educational, teachers, teaching, educators, higher education",169,2023-07-02 03:25:42.857142
+2,"human feedback, lms, feedback training, stable, toxic",6,2023-07-02 03:25:42.857142
+3,"ai healthcare, liability, robotics, adoption ai, ai robotics",13,2023-07-02 03:25:42.857142
+4,"answers, chatgpt gpt, 95 ci, bard, google bard",26,2023-07-02 03:25:42.857142
+5,"medical image, image analysis, ml dl, severe, uncertainty quantification",11,2023-07-02 03:25:42.857142
+6,"medication, drug development, auc, telemedicine, disease diagnosis",7,2023-07-02 03:25:42.857142
+7,"dan, dalam, ini, untuk, kegiatan",6,2023-07-02 03:25:42.857142
+-1,"nutrition, skin, ai healthcare, diagnostic accuracy, cardiovascular",11,2023-12-31 17:08:34.285714
+0,"journals, peer review, editors, academic writing, scholarly",114,2023-12-31 17:08:34.285714
+1,"educational, higher education, teaching, genai, educators",267,2023-12-31 17:08:34.285714
+2,"multilingual, speculative, machine translation, layer, low resource",36,2023-12-31 17:08:34.285714
+3,"surgical, robotic surgery, enabled medical, mental health, robotic",15,2023-12-31 17:08:34.285714
+4,"discharge, answers, bard, triage, retrieval",29,2023-12-31 17:08:34.285714
+5,"data augmentation, medical image, image analysis, ml dl, based data",9,2023-12-31 17:08:34.285714
+6,"drug discovery, tumor, endeavors, modal data, discovery development",6,2023-12-31 17:08:34.285714
+7,"yang, dan, kegiatan, dalam, mahasiswa",9,2023-12-31 17:08:34.285714
+-1,"triage, cardiovascular, twins, digital twins, synthetic data",13,2024-07-01 06:51:25.714285
+0,"editors, scholarly, journals, peer review, editing",87,2024-07-01 06:51:25.714285
+1,"genai, educational, higher education, teachers, teaching",189,2024-07-01 06:51:25.714285
+2,"contrasting, measurable, uncertainty quantification, spans, span",4,2024-07-01 06:51:25.714285
+3,"automation bias, cds, cdsss, post deployment, ai enabled",4,2024-07-01 06:51:25.714285
+4,"multi agent, agent, proxies, medical history, hallucination",9,2024-07-01 06:51:25.714285
+5,"fundamentals, addressing ai, contribute developing, potential mitigate, increase awareness",1,2024-07-01 06:51:25.714285
+7,"guru, mendeley, yang, dan, untuk",1,2024-07-01 06:51:25.714285
+-1,"digital twins, multimodal ai, twins, medical training, deepseek",13,2024-12-30 20:34:17.142857
+0,"journals, peer review, editors, scholarly, scientific writing",129,2024-12-30 20:34:17.142857
+1,"genai, higher education, educational, gai, teaching",144,2024-12-30 20:34:17.142857
+2,"mllms, multilingual, judges, scaling, 7b",12,2024-12-30 20:34:17.142857
+3,"workers, cdsss, ai healthcare, trust ai, mental health",9,2024-12-30 20:34:17.142857
+4,"rag, retrieval, augmented generation, retrieval augmented, generation rag",16,2024-12-30 20:34:17.142857
+5,"auc, absolute error, mean absolute, absolute, ml dl",2,2024-12-30 20:34:17.142857
+6,"genetics, rheumatology, unlocking, agent, health records",3,2024-12-30 20:34:17.142857
+7,"dan, ini, guru, penelitian, yang",6,2024-12-30 20:34:17.142857
+-1,"nutrition, food, plot, dietary, reverse",3,2025-07-01 10:17:08.571428
+0,"peer review, journals, reviewer, scholarly, editors",178,2025-07-01 10:17:08.571428
+1,"genai, behaviours, literacy, thinking, critical thinking",49,2025-07-01 10:17:08.571428
+2,"multi agent, translations, localization, culturally, literary",2,2025-07-01 10:17:08.571428
+4,"ehr, agent, rag, factual, capabilities llms",4,2025-07-01 10:17:08.571428
+5,"nuclear, innovates, ct mri, optical, radiomics",2,2025-07-01 10:17:08.571428
+6,"access quality, wearable, technologies leveraging, resources improve, innovation sustainability",1,2025-07-01 10:17:08.571428
+7,"yang, dan, mahasiswa, penelitian, ini",8,2025-07-01 10:17:08.571428

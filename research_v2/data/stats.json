@@ -1,0 +1,776 @@
+{
+ "n": 5433,
+ "period_n": {
+  "Pre": 167,
+  "2023": 625,
+  "2024": 1412,
+  "2025": 3229
+ },
+ "screening": {
+  "downloaded": 5699,
+  "drop_length": 172,
+  "drop_non_english": 45,
+  "drop_boilerplate": 0,
+  "drop_duplicate_title": 49,
+  "final": 5433,
+  "by_year": {
+   "2019": 24,
+   "2020": 34,
+   "2021": 59,
+   "2022": 70,
+   "2023": 605,
+   "2024": 1412,
+   "2025": 3229
+  },
+  "by_era": {
+   "Post-ChatGPT": 5266,
+   "Pre-ChatGPT": 167
+  }
+ },
+ "rq1": {
+  "counts": {
+   "2019": 24,
+   "2020": 34,
+   "2021": 59,
+   "2022": 70,
+   "2023": 605,
+   "2024": 1412,
+   "2025": 3229
+  },
+  "per_million": {
+   "2019": 8.5,
+   "2020": 10.7,
+   "2021": 17.4,
+   "2022": 20.2,
+   "2023": 164.2,
+   "2024": 349.8,
+   "2025": 697.8
+  },
+  "growth_2019_2025": {
+   "corpus": 134.5,
+   "ai_titled": 14.2,
+   "all_works": 1.64,
+   "corpus_per_million": 82.2
+  },
+  "ai_share_of_ai_titled_pct": {
+   "2019": 0.22,
+   "2020": 0.19,
+   "2021": 0.23,
+   "2022": 0.21,
+   "2023": 1.18,
+   "2024": 1.58,
+   "2025": 2.06
+  },
+  "pretrend_2025_expected": 120.1,
+  "field_mix": {
+   "Social Sciences": {
+    "Pre": 47.3,
+    "2023": 66.1,
+    "2024": 77.9,
+    "2025": 78.0
+   },
+   "Computer Science": {
+    "Pre": 28.7,
+    "2023": 12.3,
+    "2024": 7.6,
+    "2025": 8.6
+   },
+   "Medicine": {
+    "Pre": 7.8,
+    "2023": 16.6,
+    "2024": 9.1,
+    "2025": 5.9
+   },
+   "Arts and Humanities": {
+    "Pre": 3.0,
+    "2023": 2.2,
+    "2024": 2.5,
+    "2025": 4.6
+   },
+   "Other": {
+    "Pre": 13.2,
+    "2023": 2.7,
+    "2024": 2.8,
+    "2025": 2.9
+   }
+  },
+  "field_chi2": {
+   "chi2": 258.0,
+   "dof": 12,
+   "p": 3e-48
+  }
+ },
+ "rq2": {
+  "chi2": 1215.1,
+  "dof": 60,
+  "p": 9e-215,
+  "cramers_v": 0.273,
+  "topic_share": {
+   "Pre": {
+    "0": 6.6,
+    "1": 0.6,
+    "2": 0.0,
+    "3": 5.4,
+    "4": 4.2,
+    "5": 0.0,
+    "6": 9.0,
+    "7": 2.4,
+    "8": 3.6,
+    "9": 21.0,
+    "10": 0.6,
+    "11": 19.8,
+    "12": 0.6,
+    "13": 0.6,
+    "14": 3.0,
+    "15": 3.0,
+    "16": 4.2,
+    "17": 0.6,
+    "18": 4.2,
+    "19": 7.2,
+    "20": 3.6
+   },
+   "2023": {
+    "0": 7.2,
+    "1": 14.7,
+    "2": 3.0,
+    "3": 6.2,
+    "4": 2.9,
+    "5": 1.3,
+    "6": 2.7,
+    "7": 16.6,
+    "8": 5.0,
+    "9": 4.5,
+    "10": 9.6,
+    "11": 4.2,
+    "12": 1.3,
+    "13": 1.0,
+    "14": 5.6,
+    "15": 1.9,
+    "16": 5.0,
+    "17": 1.3,
+    "18": 1.9,
+    "19": 1.6,
+    "20": 2.6
+   },
+   "2024": {
+    "0": 11.5,
+    "1": 13.5,
+    "2": 8.6,
+    "3": 8.3,
+    "4": 5.7,
+    "5": 4.9,
+    "6": 2.6,
+    "7": 5.2,
+    "8": 3.7,
+    "9": 2.2,
+    "10": 4.7,
+    "11": 2.1,
+    "12": 3.5,
+    "13": 2.2,
+    "14": 4.0,
+    "15": 3.8,
+    "16": 2.5,
+    "17": 1.7,
+    "18": 2.8,
+    "19": 2.5,
+    "20": 4.0
+   },
+   "2025": {
+    "0": 16.8,
+    "1": 7.3,
+    "2": 6.9,
+    "3": 7.9,
+    "4": 10.7,
+    "5": 7.4,
+    "6": 2.5,
+    "7": 2.1,
+    "8": 4.4,
+    "9": 2.0,
+    "10": 1.6,
+    "11": 1.4,
+    "12": 5.1,
+    "13": 4.6,
+    "14": 3.1,
+    "15": 3.9,
+    "16": 2.9,
+    "17": 2.5,
+    "18": 2.5,
+    "19": 2.0,
+    "20": 2.4
+   }
+  },
+  "topic_n": {
+   "0": 762,
+   "1": 520,
+   "2": 365,
+   "3": 420,
+   "4": 450,
+   "5": 317,
+   "6": 151,
+   "7": 249,
+   "8": 231,
+   "9": 157,
+   "10": 179,
+   "11": 132,
+   "12": 223,
+   "13": 185,
+   "14": 197,
+   "15": 196,
+   "16": 168,
+   "17": 113,
+   "18": 139,
+   "19": 122,
+   "20": 157
+  },
+  "post_only": {
+   "chi2": 692.5,
+   "dof": 40,
+   "p": 6.5e-120,
+   "cramers_v": 0.256
+  },
+  "macro": {
+   "M1 Writing & language support": {
+    "Pre": {
+     "pct": 7.2,
+     "ci": [
+      4.2,
+      12.1
+     ]
+    },
+    "2023": {
+     "pct": 11.5,
+     "ci": [
+      9.2,
+      14.3
+     ]
+    },
+    "2024": {
+     "pct": 23.6,
+     "ci": [
+      21.4,
+      25.9
+     ]
+    },
+    "2025": {
+     "pct": 28.9,
+     "ci": [
+      27.4,
+      30.5
+     ]
+    }
+   },
+   "M2 GenAI in teaching & learning": {
+    "Pre": {
+     "pct": 5.4,
+     "ci": [
+      2.9,
+      9.9
+     ]
+    },
+    "2023": {
+     "pct": 20.2,
+     "ci": [
+      17.2,
+      23.5
+     ]
+    },
+    "2024": {
+     "pct": 25.8,
+     "ci": [
+      23.6,
+      28.2
+     ]
+    },
+    "2025": {
+     "pct": 27.9,
+     "ci": [
+      26.4,
+      29.4
+     ]
+    }
+   },
+   "M3 Integrity, detection & governance": {
+    "Pre": {
+     "pct": 34.7,
+     "ci": [
+      27.9,
+      42.2
+     ]
+    },
+    "2023": {
+     "pct": 19.5,
+     "ci": [
+      16.6,
+      22.8
+     ]
+    },
+    "2024": {
+     "pct": 18.2,
+     "ci": [
+      16.3,
+      20.3
+     ]
+    },
+    "2025": {
+     "pct": 19.6,
+     "ci": [
+      18.2,
+      21.0
+     ]
+    }
+   },
+   "M4 Publishing & research workflow": {
+    "Pre": {
+     "pct": 26.9,
+     "ci": [
+      20.8,
+      34.1
+     ]
+    },
+    "2023": {
+     "pct": 32.8,
+     "ci": [
+      29.2,
+      36.6
+     ]
+    },
+    "2024": {
+     "pct": 22.7,
+     "ci": [
+      20.6,
+      24.9
+     ]
+    },
+    "2025": {
+     "pct": 17.6,
+     "ci": [
+      16.3,
+      19.0
+     ]
+    }
+   },
+   "M5 Adjacent domains / off-scope": {
+    "Pre": {
+     "pct": 25.7,
+     "ci": [
+      19.7,
+      32.9
+     ]
+    },
+    "2023": {
+     "pct": 16.0,
+     "ci": [
+      13.3,
+      19.1
+     ]
+    },
+    "2024": {
+     "pct": 9.7,
+     "ci": [
+      8.3,
+      11.4
+     ]
+    },
+    "2025": {
+     "pct": 6.0,
+     "ci": [
+      5.3,
+      6.9
+     ]
+    }
+   }
+  },
+  "robust_core_vs_all_spearman": {
+   "Pre": 0.9,
+   "2023": 0.941,
+   "2024": 0.852,
+   "2025": 0.929
+  },
+  "core_n": 3160,
+  "peak_period": {
+   "0": "2025",
+   "1": "2023",
+   "2": "2024",
+   "3": "2024",
+   "4": "2025",
+   "5": "2025",
+   "6": "Pre",
+   "7": "2023",
+   "8": "2023",
+   "9": "Pre",
+   "10": "2023",
+   "11": "Pre",
+   "12": "2025",
+   "13": "2025",
+   "14": "2023",
+   "15": "2025",
+   "16": "2023",
+   "17": "2025",
+   "18": "Pre",
+   "19": "Pre",
+   "20": "2024"
+  }
+ },
+ "rq3": {
+  "markers": [
+   {
+    "label": "Feedback on writing",
+    "group": "Opportunity",
+    "audit_precision": 0.8,
+    "Pre": 7.2,
+    "Pre_ci": [
+     4.2,
+     12.1
+    ],
+    "2023": 7.4,
+    "2023_ci": [
+     5.6,
+     9.7
+    ],
+    "2024": 12.1,
+    "2024_ci": [
+     10.5,
+     13.9
+    ],
+    "2025": 15.3,
+    "2025_ci": [
+     14.1,
+     16.5
+    ],
+    "chi2_p_post_trend": 1.7e-07,
+    "novice_pct": 17.7,
+    "non_novice_pct": 7.2
+   },
+   {
+    "label": "Efficiency / productivity",
+    "group": "Opportunity",
+    "audit_precision": 0.8,
+    "Pre": 15.6,
+    "Pre_ci": [
+     10.9,
+     21.8
+    ],
+    "2023": 16.6,
+    "2023_ci": [
+     13.9,
+     19.8
+    ],
+    "2024": 21.2,
+    "2024_ci": [
+     19.2,
+     23.5
+    ],
+    "2025": 25.6,
+    "2025_ci": [
+     24.1,
+     27.1
+    ],
+    "chi2_p_post_trend": 6.7e-07,
+    "novice_pct": 22.6,
+    "non_novice_pct": 23.9
+   },
+   {
+    "label": "Language support / EFL",
+    "group": "Opportunity",
+    "audit_precision": 1.0,
+    "Pre": 2.4,
+    "Pre_ci": [
+     0.9,
+     6.0
+    ],
+    "2023": 5.1,
+    "2023_ci": [
+     3.6,
+     7.1
+    ],
+    "2024": 8.7,
+    "2024_ci": [
+     7.3,
+     10.3
+    ],
+    "2025": 11.4,
+    "2025_ci": [
+     10.3,
+     12.5
+    ],
+    "chi2_p_post_trend": 2.3e-06,
+    "novice_pct": 13.0,
+    "non_novice_pct": 5.2
+   },
+   {
+    "label": "Idea generation / brainstorming",
+    "group": "Opportunity",
+    "audit_precision": 0.9,
+    "Pre": 0.0,
+    "Pre_ci": [
+     0.0,
+     2.2
+    ],
+    "2023": 3.0,
+    "2023_ci": [
+     2.0,
+     4.7
+    ],
+    "2024": 4.1,
+    "2024_ci": [
+     3.2,
+     5.3
+    ],
+    "2025": 6.2,
+    "2025_ci": [
+     5.4,
+     7.0
+    ],
+    "chi2_p_post_trend": 0.00048,
+    "novice_pct": 7.1,
+    "non_novice_pct": 2.4
+   },
+   {
+    "label": "Hallucination / fabricated refs",
+    "group": "Risk",
+    "audit_precision": 0.9,
+    "Pre": 1.8,
+    "Pre_ci": [
+     0.6,
+     5.1
+    ],
+    "2023": 4.6,
+    "2023_ci": [
+     3.2,
+     6.6
+    ],
+    "2024": 4.3,
+    "2024_ci": [
+     3.4,
+     5.5
+    ],
+    "2025": 4.9,
+    "2025_ci": [
+     4.2,
+     5.7
+    ],
+    "chi2_p_post_trend": 0.67,
+    "novice_pct": 3.2,
+    "non_novice_pct": 6.7
+   },
+   {
+    "label": "Over-reliance / critical thinking",
+    "group": "Risk",
+    "audit_precision": 1.0,
+    "Pre": 0.0,
+    "Pre_ci": [
+     0.0,
+     2.2
+    ],
+    "2023": 3.7,
+    "2023_ci": [
+     2.5,
+     5.5
+    ],
+    "2024": 9.4,
+    "2024_ci": [
+     8.0,
+     11.1
+    ],
+    "2025": 17.9,
+    "2025_ci": [
+     16.6,
+     19.3
+    ],
+    "chi2_p_post_trend": 3.9e-27,
+    "novice_pct": 19.3,
+    "non_novice_pct": 5.6
+   },
+   {
+    "label": "Plagiarism / cheating",
+    "group": "Risk",
+    "audit_precision": 0.6,
+    "Pre": 33.5,
+    "Pre_ci": [
+     26.8,
+     41.0
+    ],
+    "2023": 42.9,
+    "2023_ci": [
+     39.1,
+     46.8
+    ],
+    "2024": 38.2,
+    "2024_ci": [
+     35.7,
+     40.8
+    ],
+    "2025": 29.1,
+    "2025_ci": [
+     27.6,
+     30.7
+    ],
+    "chi2_p_post_trend": 2.9e-15,
+    "novice_pct": 34.2,
+    "non_novice_pct": 31.8
+   },
+   {
+    "label": "Detection of AI text",
+    "group": "Risk",
+    "audit_precision": 0.8,
+    "Pre": 3.0,
+    "Pre_ci": [
+     1.3,
+     6.8
+    ],
+    "2023": 8.6,
+    "2023_ci": [
+     6.7,
+     11.1
+    ],
+    "2024": 5.7,
+    "2024_ci": [
+     4.6,
+     7.1
+    ],
+    "2025": 6.7,
+    "2025_ci": [
+     5.9,
+     7.6
+    ],
+    "chi2_p_post_trend": 0.053,
+    "novice_pct": 5.9,
+    "non_novice_pct": 7.4
+   },
+   {
+    "label": "Authorship / disclosure",
+    "group": "Governance",
+    "audit_precision": 0.9,
+    "Pre": 5.4,
+    "Pre_ci": [
+     2.9,
+     9.9
+    ],
+    "2023": 11.0,
+    "2023_ci": [
+     8.8,
+     13.7
+    ],
+    "2024": 7.0,
+    "2024_ci": [
+     5.8,
+     8.5
+    ],
+    "2025": 9.9,
+    "2025_ci": [
+     8.9,
+     11.0
+    ],
+    "chi2_p_post_trend": 0.002,
+    "novice_pct": 5.3,
+    "non_novice_pct": 14.5
+   },
+   {
+    "label": "Policy / guidelines",
+    "group": "Governance",
+    "audit_precision": 1.0,
+    "Pre": 9.6,
+    "Pre_ci": [
+     6.0,
+     15.0
+    ],
+    "2023": 21.0,
+    "2023_ci": [
+     18.0,
+     24.3
+    ],
+    "2024": 26.3,
+    "2024_ci": [
+     24.1,
+     28.7
+    ],
+    "2025": 35.6,
+    "2025_ci": [
+     33.9,
+     37.2
+    ],
+    "chi2_p_post_trend": 7.4e-17,
+    "novice_pct": 32.5,
+    "non_novice_pct": 28.2
+   }
+  ],
+  "novice_share_by_period": {
+   "Pre": 26.9,
+   "2023": 38.6,
+   "2024": 57.0,
+   "2025": 63.5
+  },
+  "marker_by_macro_post": {
+   "Feedback on writing": {
+    "M1 Writing & language support": 28.6,
+    "M2 GenAI in teaching & learning": 11.9,
+    "M3 Integrity, detection & governance": 8.3,
+    "M4 Publishing & research workflow": 5.4,
+    "M5 Adjacent domains / off-scope": 4.4
+   },
+   "Efficiency / productivity": {
+    "M1 Writing & language support": 20.4,
+    "M2 GenAI in teaching & learning": 26.2,
+    "M3 Integrity, detection & governance": 19.3,
+    "M4 Publishing & research workflow": 28.7,
+    "M5 Adjacent domains / off-scope": 19.4
+   },
+   "Language support / EFL": {
+    "M1 Writing & language support": 32.7,
+    "M2 GenAI in teaching & learning": 1.9,
+    "M3 Integrity, detection & governance": 1.8,
+    "M4 Publishing & research workflow": 3.5,
+    "M5 Adjacent domains / off-scope": 0.5
+   },
+   "Idea generation / brainstorming": {
+    "M1 Writing & language support": 11.6,
+    "M2 GenAI in teaching & learning": 4.5,
+    "M3 Integrity, detection & governance": 0.9,
+    "M4 Publishing & research workflow": 3.6,
+    "M5 Adjacent domains / off-scope": 2.3
+   },
+   "Hallucination / fabricated refs": {
+    "M1 Writing & language support": 1.5,
+    "M2 GenAI in teaching & learning": 3.7,
+    "M3 Integrity, detection & governance": 2.3,
+    "M4 Publishing & research workflow": 11.0,
+    "M5 Adjacent domains / off-scope": 7.9
+   },
+   "Over-reliance / critical thinking": {
+    "M1 Writing & language support": 24.1,
+    "M2 GenAI in teaching & learning": 20.7,
+    "M3 Integrity, detection & governance": 6.0,
+    "M4 Publishing & research workflow": 4.2,
+    "M5 Adjacent domains / off-scope": 3.9
+   },
+   "Plagiarism / cheating": {
+    "M1 Writing & language support": 23.8,
+    "M2 GenAI in teaching & learning": 36.7,
+    "M3 Integrity, detection & governance": 49.7,
+    "M4 Publishing & research workflow": 23.8,
+    "M5 Adjacent domains / off-scope": 36.3
+   },
+   "Detection of AI text": {
+    "M1 Writing & language support": 4.7,
+    "M2 GenAI in teaching & learning": 2.3,
+    "M3 Integrity, detection & governance": 16.5,
+    "M4 Publishing & research workflow": 7.1,
+    "M5 Adjacent domains / off-scope": 2.5
+   },
+   "Authorship / disclosure": {
+    "M1 Writing & language support": 4.6,
+    "M2 GenAI in teaching & learning": 3.2,
+    "M3 Integrity, detection & governance": 7.9,
+    "M4 Publishing & research workflow": 23.4,
+    "M5 Adjacent domains / off-scope": 10.9
+   },
+   "Policy / guidelines": {
+    "M1 Writing & language support": 20.5,
+    "M2 GenAI in teaching & learning": 39.4,
+    "M3 Integrity, detection & governance": 37.7,
+    "M4 Publishing & research workflow": 31.6,
+    "M5 Adjacent domains / off-scope": 23.6
+   }
+  }
+ }
+}

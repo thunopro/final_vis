@@ -1,0 +1,40 @@
+Final Individual Project — Research Proposal
+Submit your initial research proposal. You may edit your response or submit a revised proposal if your research direction changes.
+khacthukhacthu@gmail.com Chuyển đổi tài khoản
+ 
+Gửi lại để lưu
+* Biểu thị câu hỏi bắt buộc
+Email *
+Student ID *
+Full name *
+Class *
+Working research title *
+Research question(s) *
+Potential dataset — source, URL, and availability *
+Selected technique — family and specific method *
+
+How Has Generative AI Changed Academic Research Practices? A Topic Modeling Analysis Before and After ChatGPT
+
+RQ1 — Exploration: How have the volume and thematic focus of publications about AI in academic research and scientific writing evolved between 2019 and 2025?
+
+RQ2 — Technique Application: What major research themes can BERTopic identify, and how did their prevalence change before and after the public release of ChatGPT in November 2022?
+
+RQ3 — Interpretation: What do these changing research themes suggest about the opportunities and challenges of Generative AI for novice researchers and first-time academic authors?
+
+Primary source: OpenAlex — an open scholarly research database.
+
+Website: https://openalex.org/
+
+API: https://api.openalex.org/works
+
+Documentation: https://docs.openalex.org/
+
+Proposed dataset: Approximately 2,000–5,000 English-language academic publications from 2019–2025 related to AI-assisted research, scientific writing, and academic publishing.
+
+Variables: Paper title, publication date, abstract (when available), research keywords, and relevant publication metadata.
+
+Availability: Publicly accessible through the OpenAlex API, subject to API access limits and abstract availability. The final sample will be confirmed after data collection and screening.
+
+echnique family: Natural Language Processing (NLP) / Text Analytics.  Specific method: BERTopic — Neural Topic Modeling with Dynamic Topic Analysis (Topics over Time).  BERTopic will be used to identify the main research themes within academic publications and investigate how their relative prevalence and thematic representations change over time.  The research will include descriptive visualizations, topic representations, topic similarity maps, and temporal topic visualizations. Findings will be interpreted through representative publications and relevant academic literature.  The study will examine documented changes in academic discourse rather than claim that the observed changes were causally produced by Generative AI.
+
+

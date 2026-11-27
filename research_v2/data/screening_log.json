@@ -1,0 +1,21 @@
+{
+ "downloaded": 5699,
+ "drop_length": 172,
+ "drop_non_english": 45,
+ "drop_boilerplate": 0,
+ "drop_duplicate_title": 49,
+ "final": 5433,
+ "by_year": {
+  "2019": 24,
+  "2020": 34,
+  "2021": 59,
+  "2022": 70,
+  "2023": 605,
+  "2024": 1412,
+  "2025": 3229
+ },
+ "by_era": {
+  "Post-ChatGPT": 5266,
+  "Pre-ChatGPT": 167
+ }
+}

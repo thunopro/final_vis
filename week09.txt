@@ -1,0 +1,2574 @@
+Academic Visualisation & Research
+Communication
+Data Visualisation – Week 9
+
+Trong-Nghia Nguyen, PhD
+Faculty of Data Science and Artificial Intelligence
+College of Technology, National Economics University
+
+Content
+
+1 Scientific Research and Communication
+2 Research Paper Structure and Workflow
+3 Design of Figures, Tables and Diagrams
+4 Implementation with cnsplots
+
+FDA NEU
+
+2/61
+
+Scientific Research and Communication
+What Is Scientific Research?
+
+Scientific research is a systematic, verifiable inquiry that produces new,
+generalisable knowledge and makes it public for scrutiny.
+
+Systematic
+
+Verifiable
+
+New
+
+Public
+
+Planned methods, not
+trial and error
+
+Others can check and
+reproduce it
+
+Adds what was not
+known before
+
+Published for expert
+scrutiny
+
+→ Methods
+
+→ Transparency
+
+→ Novelty
+
+→ Peer review
+
+FDA NEU
+
+3/61
+
+Scientific Research and Communication
+Academia and Industry: Two Branches of One Field
+
+Figure from the course deck Introduction to AI, section “Careers in AI”.
+
+Industry also conducts research; the difference lies in objectives and evaluation.
+FDA NEU
+
+4/61
+
+Scientific Research and Communication
+Academia and Industry: Objective, Deliverable and Time Horizon
+Academia
+
+Industry
+
+The deliverable of academic research is a publication: the subject of this lecture.
+FDA NEU
+
+5/61
+
+Scientific Research and Communication
+The Research Lifecycle
+
+New
+questions
+Citation &
+replication
+
+Research
+question
+
+Literature
+review
+Study
+design
+
+This lecture:
+Analysis → Writing
+
+Experiments
+
+Publication
+
+Peer
+review
+
+FDA NEU
+
+Analysis
+Writing
+
+6/61
+
+Scientific Research and Communication
+Novelty and Types of Contribution
+Novelty
+what is new?
+
++
+
+Significance
+why does it matter?
+
++
+
+Soundness
+is the evidence solid?
+
+=
+
+Contribution
+
+Types of contribution in AI/DS
+New problem / task
+
+New method / model
+
+New dataset / benchmark
+
+New empirical finding
+
+Replication / reproduction
+
+New application domain
+
+Our mini-paper is an empirical finding: a simple model matches ensembles and is
+better calibrated.
+
+FDA NEU
+
+7/61
+
+Scientific Research and Communication
+Evaluation Criteria in Peer Review
+
+Originality
+
+Quality
+
+Clarity
+
+Significance
+
+What is new compared
+with prior work?
+
+Are the methods and
+evidence sound?
+
+Can it be understood
+and reproduced?
+
+Does it matter to the
+community?
+
+Introduction, Related
+Work
+
+Methods, Results
+
+Whole paper, figures
+
+Discussion
+
+Criteria commonly used in reviewer guidelines of machine-learning conferences (e.g. NeurIPS).
+
+Figures and tables serve every criterion: they are where reviewers look first.
+
+FDA NEU
+
+8/61
+
+Scientific Research and Communication
+Research Outputs by Scale
+Research
+proposal
+Thesis
+
+Patent
+separate track: intellectual property office;
+file before publishing the paper
+
+Oral
+presentation
+Poster
+
+Conference
+paper
+
+Journal article
+
+multi-year plan,
+funding
+
+defence committee
+
+several review
+rounds
+
+peer review, one
+round
+
+10–20 min talk
+
+one page, one
+message
+scale, effort and time
+
+In AI/DS, top conferences (NeurIPS, ICML, CVPR, ACL) rank as high as journals.
+The same study often grows: poster → conference paper → journal article.
+FDA NEU
+
+9/61
+
+Scientific Research and Communication
+Publication Venues and Peer Review
+re-review
+
+Submission
+
+Peer review
+
+Decision
+
+single-/double-blind, open
+
+accept, minor, major, reject
+
+Rebuttal /
+revision
+
+Publication
+
+Preprint
+
+Venue quality
+
+Predatory journals
+
+e.g. arXiv: public early, not peer
+reviewed
+
+Rankings (e.g. journal quartiles)
+help, but never replace reading
+the work
+
+High fees, superficial review,
+mass e-mail invitations
+
+FDA NEU
+
+10/61
+
+Scientific Research and Communication
+Scientific Writing versus Course Reports
+
+Course report
+
+Scientific paper
+
+Purpose
+
+show what was learned and done
+
+convince that there is new
+knowledge
+
+Structure
+
+chronological narrative
+
+argument: claim → evidence
+
+Known methods
+
+re-explained from scratch
+
+cited; only the new part is detailed
+
+Results
+
+everything that was run
+
+selected to support the claims
+
+Tone
+
+may be subjective
+
+precise, objective, certainty matched
+to evidence
+
+Assessed by
+
+the lecturer
+
+peer reviewers and replicating
+readers
+
+FDA NEU
+
+11/61
+
+Scientific Research and Communication
+Language Conventions in Scientific Writing
+Hedging: the verb must match the strength of the evidence
+demonstrates
+
+shows
+
+indicates
+
+strong evidence
+
+suggests
+
+may
+weak or indirect evidence
+
+Tense
+
+Numbers
+
+Terminology
+
+Present: established knowledge
+Past: what we did and found
+
+Always with units and
+uncertainty (SD, 95% CI)
+
+One term per concept, used
+consistently
+
+FDA NEU
+
+12/61
+
+Scientific Research and Communication
+Citation Practice: Cite-Worthiness of Sentences
+Type of sentence
+Common knowledge
+Own findings /
+contribution
+
+Citation
+no
+
+“Logistic regression is a linear classifier.”
+
+refer to own
+Fig./Table
+
+“LR achieved an AUC of 0.995 (Table 2).”
+
+Attributed claim
+others’ ideas, results, data,
+
+Example
+
+required
+
+“Tree-based models often outperform deep
+networks on tabular data [x].”
+
+software
+
+When unsure whether a fact is common knowledge, cite it.
+Datasets and software are cited too: WDBC, scikit-learn, cnsplots.
+
+FDA NEU
+
+13/61
+
+Scientific Research and Communication
+Research Integrity and Generative AI
+
+Misconduct (FFP)
+
+Questionable practices
+
+Generative AI
+
+Fabrication: inventing data
+Falsification: altering data or
+results
+Plagiarism: using others’ work
+without credit
+
+p-hacking
+HARKing: hypothesising after
+the results are known
+Cherry-picking results or
+examples
+
+Cannot be an author
+Use must be disclosed
+Authors remain fully
+responsible
+
+Integrity also applies to figures: representative samples are chosen by a rule, not
+by taste.
+
+FDA NEU
+
+14/61
+
+Scientific Research and Communication
+From Claims to Evidence: Same Data, Two Figures
+Before
+
+After
+Mean nucleus radius (a.u.)
+
+P = 2.7 × 10−68
+
+25
+
+20
+
+15
+
+10
+Benign
+(n=357)
+
+Malignant
+(n=212)
+
+If you were the reviewer, which figure would you trust?
+FDA NEU
+
+15/61
+
+Scientific Research and Communication
+From Claims to Evidence: Information Content of the Two Figures
+
+Before
+
+After
+
+Data shown
+
+2 means
+
+all 569 tumours + distribution
+
+Sample size
+
+–
+
+n under each group
+
+Units
+
+–
+
+on the axis label
+
+Statistics
+
+–
+
+exact P (Mann–Whitney U)
+
+Colour
+
+red / green
+
+colour-blind safe
+
+A paper is an argument for a novel contribution, judged by reviewers;
+the evidence they inspect first is its figures and tables.
+
+FDA NEU
+
+16/61
+
+Scientific Research and Communication
+Case Study: Breast Tumour Classification (WDBC)
+
+Can simple machine-learning models distinguish malignant from benign
+breast tumours using cell-nucleus features?
+
+Data
+
+Models
+
+Evaluation
+
+Wisconsin Breast Cancer
+(sklearn)
+
+LR: logistic regression
+(simple, interpretable)
+
+5-fold stratified
+cross-validation
+
+n = 569: 212 malignant, 357
+benign
+
+RF, GB: random forest,
+gradient boosting (ensembles)
+
+seed = 42
+
+30 nucleus features
+
+This mini-paper is the running example for the rest of the lecture;
+every number and figure comes from a real run of this study.
+FDA NEU
+
+17/61
+
+Scientific Research and Communication
+Knowledge Check (1/3)
+Q1. A manuscript posted on arXiv that has not yet been peer reviewed is a:
+A
+
+Preprint
+
+B
+
+Journal article
+
+C
+
+Conference paper
+
+D
+
+Predatory publication
+
+Q2. Which sentence requires a citation to an external source?
+A
+
+“Logistic regression models the log-odds
+of the outcome as a linear function of the
+features.”
+
+B
+
+“All models were implemented in
+scikit-learn.”
+
+C
+
+“LR achieved the lowest Brier score (0.020;
+Table 2).”
+
+D
+
+“We evaluated all models with 5-fold
+stratified cross-validation.”
+
+FDA NEU
+
+18/61
+
+Scientific Research and Communication
+Knowledge Check (2/3)
+Q3. “Tree-based models often outperform deep neural networks on tabular data.” This
+sentence is:
+A
+
+Common knowledge: no citation
+
+B
+
+Own finding: refer to a table
+
+C
+
+Attributed claim: citation required
+
+D
+
+A hypothesis: no citation
+
+Q4. Our mini-paper shows that a simple model matches ensembles and is better calibrated.
+Its type of contribution is:
+A
+
+New method / model
+
+B
+
+New dataset / benchmark
+
+C
+
+Replication / reproduction
+
+D
+
+New empirical finding
+
+FDA NEU
+
+19/61
+
+Scientific Research and Communication
+Knowledge Check (3/3)
+Q5. Which practice is research misconduct (FFP), not merely a questionable practice?
+A
+
+HARKing
+
+B
+
+Reporting only the best of several runs
+
+C
+
+Altering data values so that a result
+becomes significant
+
+D
+
+p-hacking
+
+Q6. One dataset, no external validation. Best verb: “These results
+may suffice.”
+A
+
+demonstrate
+
+B
+
+suggest
+
+C
+
+prove
+
+D
+
+establish
+
+FDA NEU
+
+that a linear model
+
+20/61
+
+Content
+
+1 Scientific Research and Communication
+2 Research Paper Structure and Workflow
+3 Design of Figures, Tables and Diagrams
+4 Implementation with cnsplots
+
+FDA NEU
+
+21/61
+
+Research Paper Structure and Workflow
+IMRaD Structure: Reading Order versus Writing Order
+
+Reader
+
+Writer
+
+Title
+
+Abstract
+
+Intro
+
+1 Methods
+⃝
+
+2 Results
+⃝
+
+what we did
+
+what we found
+
+Related
+Work
+
+3 Discussion
+⃝
+
+Methods
+
+4 Intro +
+⃝
+Related Work
+
+strengths & weaknesses gap & contribution
+
+Results
+
+Discussion
+
+5 Conclusion
+⃝
+so what?
+
+Conclusion
+
+6 Abstract
+⃝
+
++ Title
+final summary
+
+Write from what is certain (what we did, what we found)
+to what is interpreted (what it means, why it matters).
+
+FDA NEU
+
+22/61
+
+Research Paper Structure and Workflow
+Step 1 – Methods: Study Design and Procedures
+
+Goal
+
+Contents
+
+Visuals
+
+Enough detail for someone else
+to repeat the study.
+
+Data → preprocessing →
+method → baselines → setup
+(split, metrics, tests)
+
+Framework / model figure,
+workflow diagram, dataset
+table
+
+Out-of-fold
+predictions
+
+AUC, Brier, F1
+Mann–Whitney, DeLong
+
+Mini-paper workflow
+
+WDBC
+n = 569
+
+Stratified
+5-fold split
+
+LR / RF / GB
+
+Hand-off: the list of new components = candidate contributions.
+
+FDA NEU
+
+23/61
+
+Research Paper Structure and Workflow
+Step 1 – Methods: Research Transparency
+Pillar
+
+State clearly
+
+Mini-paper
+
+Data sources
+
+source, licence, inclusion/exclusion, n
+at each step
+
+sklearn WDBC, n = 569, no exclusions
+
+Methods
+
+hyperparameters, data split,
+statistical tests
+
+5-fold stratified CV; Mann–Whitney U,
+DeLong
+
+Reproducibility
+
+code, random seed, library versions
+
+seed 42, cnsplots 0.8.0, code
+shared
+
+Limitations
+
+sample size, data bias, generalisability
+
+one dataset, one centre, no external
+validation
+
+Golden rule: show the data. Plotting every point is itself transparency.
+FDA NEU
+
+24/61
+
+Research Paper Structure and Workflow
+Step 2 – Results: Reporting the Findings
+Claim → evidence → reference (Fig. 2b; Table 2). No interpretation yet.
+AUC
+
+Accuracy
+
+F1
+
+Brier ↓
+
+Logistic regression
+
+0.995 ± 0.006
+
+0.974 ± 0.019
+
+0.963 ± 0.027
+
+0.020 ± 0.009
+
+Random forest
+
+0.989 ± 0.009
+
+0.953 ± 0.015
+
+0.935 ± 0.022
+
+0.034 ± 0.008
+
+Gradient boosting
+
+0.993 ± 0.005
+
+0.951 ± 0.027
+
+0.931 ± 0.041
+
+0.034 ± 0.016
+
+Model
+
+Table 2. Mean ± SD over 5 folds; threshold 0.5. DeLong (Holm): LR vs RF P = 0.11; LR vs GB P = 0.061.
+
+“All three models discriminated well (AUC ≥ 0.989; Fig. 2b), with no significant difference
+between LR and the ensembles (Table 2). LR had the lowest Brier score (0.020; Fig. 2c).”
+
+No “because”, no “suggests”: interpretation waits for the Discussion.
+FDA NEU
+
+25/61
+
+Research Paper Structure and Workflow
+Step 3 – Discussion: Strength–Weakness Analysis
+Build a strength–weakness matrix for both your method and the baselines.
+Criterion
+
+LR
+
+RF
+
+GB
+
+Evidence
+
+Discrimination
+
+✓ 0.995
+
+✓ 0.989
+
+✓ 0.993
+
+Fig. 2b (no sig. difference)
+
+Calibration
+
+✓✓ Brier 0.020
+
+0.034
+
+0.034
+
+Fig. 2c
+
+Stability (folds)
+
+✓
+
+✓
+
+7 F1 SD 0.041
+
+Table 2
+
+Interpretability
+
+✓✓ coefficients
+
+∼ importance
+
+∼ importance
+
+Methods
+
+Assumptions
+
+7 scaling, linearity
+
+✓
+
+✓
+
+Methods
+
+Shared limitation: one dataset, no external validation; FN #297 looks benign on every feature (Fig. 2a).
+
+Paragraph: finding → why → prior work → limitation → implication
+FDA NEU
+
+26/61
+
+Research Paper Structure and Workflow
+Step 3 – From Strength–Weakness Analysis to Gap and Contributions
+
+Ours clearly strong + evidence ⇒ Contributions
+Introduction
+
+Strength–weakness
+matrix
+
+Baselines weak ⇒ Gap
+
+Ours weak ⇒ Limitations / future work
+
+Discussion
+
+The Introduction is written last because it is built from this matrix.
+
+FDA NEU
+
+27/61
+
+Research Paper Structure and Workflow
+Step 4 – Introduction and Related Work
+Context
+
+Cytology diagnosis is slow and expert-dependent.
+
+What is known
+
+Many studies use ensembles and report accuracy or AUC only.
+
+Gap
+
+Calibration and interpretability are rarely compared together.
+
+Contribution
+
+LR vs ensembles on discrimination and calibration, plus error analysis.
+Illustrative wording: in a real paper, each claim needs a citation.
+
+Related Work
+Organise by theme (the weak rows of the matrix), not paper by paper or year by year. End each
+paragraph with “However, …” → the gap this study addresses.
+
+FDA NEU
+
+28/61
+
+Research Paper Structure and Workflow
+Steps 5–6 – Conclusion, Abstract and Title
+Abstract in 5 sentences
+
+Conclusion: so what?
+3–5 sentences:
+question → finding → meaning →
+next step
+No new results.
+No claims beyond the evidence.
+
+Context
+
+Cytology diagnosis is time-consuming.
+
+Gap / Aim
+
+Is a simple model as good as ensembles?
+
+Method
+
+569 aspirates, 3 models, 5-fold stratified CV.
+
+Result
+
+AUC 0.989–0.995; LR best calibrated (Brier 0.020).
+
+Implication
+
+A simple linear model may suffice and stays transparent.
+
+A good title states the finding: “A simple, well-calibrated linear model
+matches ensemble methods for breast tumour classification”.
+
+FDA NEU
+
+29/61
+
+Research Paper Structure and Workflow
+Consistency Check: Contribution–Method–Evidence Alignment
+
+Contribution (Introduction)
+
+Method
+
+Evidence (Results)
+
+C1: compare discrimination and calibration
+
+Evaluation
+
+Fig. 2b, 2c; Table 2
+
+C2: LR matches AUC, best calibrated
+
+Models
+
+Table 2; DeLong P
+
+C3: error analysis reveals feature limits
+
+Error analysis
+
+Fig. 2a, 2d
+
+Empty cell ⇒ drop the claim or run the experiment.
+
+Each “Evidence” cell is a panel you must draw: this table is your figure storyboard.
+
+FDA NEU
+
+30/61
+
+Research Paper Structure and Workflow
+Knowledge Check (1/2)
+Q1. In the evidence-first writing order, which part is written first?
+A
+
+Abstract
+
+B
+
+Methods
+
+C
+
+Introduction
+
+D
+
+Conclusion
+
+Q2. Which sentence belongs in the Results section?
+A
+
+“LR is probably better calibrated because it
+is less over-confident.”
+
+B
+
+“Future work should validate the models on
+external cohorts.”
+
+C
+
+“LR had the lowest Brier score (0.020;
+Fig. 2c).”
+
+D
+
+“A simple linear model may therefore
+suffice in clinical practice.”
+
+FDA NEU
+
+31/61
+
+Research Paper Structure and Workflow
+Knowledge Check (2/2)
+Q3. In the strength–weakness matrix, which pattern becomes the Gap in the Introduction?
+A
+
+Baselines are weak on a criterion
+
+B
+
+Our method is clearly strong
+
+C
+
+Our method is weak on a criterion
+
+D
+
+All models perform equally
+
+Q4. Contribution: “LR outperforms the ensembles in discrimination.” Table 2: AUC 0.995 vs
+0.989 and 0.993; DeLong P = 0.11 and 0.061. This claim is:
+A
+
+Supported by Table 2
+
+B
+
+Supported for RF only
+
+C
+
+A limitation of LR
+
+D
+
+Overclaiming: the differences are not
+significant
+
+FDA NEU
+
+32/61
+
+Content
+
+1 Scientific Research and Communication
+2 Research Paper Structure and Workflow
+3 Design of Figures, Tables and Diagrams
+4 Implementation with cnsplots
+
+FDA NEU
+
+33/61
+
+Design of Figures, Tables and Diagrams
+Selecting the Visual Form: Figure, Table or Diagram
+
+Figure
+
+Table
+
+Diagram
+
+Readers look:
+patterns, comparisons,
+distributions, trends
+
+Readers look up:
+exact values, many metrics
+
+Readers follow:
+a process, a structure, an
+architecture
+
+e.g. ROC curve, box plot
+
+e.g. Table 2: AUC, F1, Brier ± SD
+
+e.g. workflow, model figure
+
+Same result, two forms: Fig. 2b shows the shape, Table 2 gives the numbers.
+They complement each other; they do not duplicate.
+
+FDA NEU
+
+34/61
+
+Design of Figures, Tables and Diagrams
+Table Design: Three-Line (Booktabs) Format
+• Only 3 horizontal lines
+
+Table 1. Characteristics by diagnosis
+Feature (a.u.)
+
+Benign (n=357)
+
+Malignant (n=212)
+
+P
+
+Mean radius
+
+12.2 [11.1–13.4]
+
+17.3 [15.1–19.6]
+
+Mean texture
+
+17.4 [15.2–19.8]
+
+21.5 [19.3–23.8]
+
+Mean concavity
+
+0.037 [0.020–0.060]
+
+0.151 [0.110–0.203]
+
+Mean smoothness
+
+0.091 [0.083–0.101]
+
+0.102 [0.094–0.111]
+
+<0.001
+<0.001
+<0.001
+<0.001
+
+Median [IQR]; two-sided Mann–Whitney U test; a.u., arbitrary units.
+
+FDA NEU
+
+• Units in the header
+• State the statistic: mean ± SD,
+median [IQR], n (%)
+
+• Consistent decimals
+• Table title above; figure
+caption below
+
+35/61
+
+Design of Figures, Tables and Diagrams
+Framework Figure: Anatomy
+In AI/DS papers, Fig. 1 is usually the framework figure: readers should answer in 10 seconds
+what goes in, and what comes out?
+
+Input
+real samples
+
+Pre1× T
+processing
+
+Enc.
+
+Fusion
+
+optional
+
+Head
+
+K
+
+Output
+label + probability
+
+Explanation
+
+mask, score
+
+optional
+
+MODEL
+
+Make input and output visible: draw them from your own data, not generic icons.
+
+FDA NEU
+
+36/61
+
+Design of Figures, Tables and Diagrams
+Framework Figure: Representation of Inputs and Outputs
+
+Data type
+
+Input illustration
+
+Output illustration
+
+Medical images
+
+1–3 thumbnails from the dataset
+
+label + probability bar; mask;
+Grad-CAM
+
+Signals (ECG, sound)
+
+waveform from real data;
+spectrogram
+
+label per beat or segment
+
+Molecules
+
+2D structure (RDKit) or graph
+
+predicted value; atom attribution
+
+Tabular / business
+
+a small table, a few rows
+
+risk score, ranking
+
+Text
+
+example sentence, tokens
+
+label; highlighted tokens
+
+Images found online are for layout reference only.
+What goes into the paper is your data, or openly licensed and credited.
+FDA NEU
+
+37/61
+
+Design of Figures, Tables and Diagrams
+Model Diagrams: Adapting Established Block Notation
+Do not invent new shapes for classic blocks. Readers already know them.
+1. Decompose
+
+2. Look up
+
+3. Redraw
+
+4. Adapt
+
+5. Cite
+
+split the
+framework into
+known blocks
+
+how the original
+paper draws
+each block
+
+your tool,
+your colours
+and fonts;
+never paste
+
+layers, kernels,
+tensor shapes;
+symbols =
+Methods
+
+“block adapted
+from …”
+
+Reuse the visual grammar, not the pixels.
+
+FDA NEU
+
+38/61
+
+Design of Figures, Tables and Diagrams
+Model Diagrams: Worked Example (TCN Encoder)
+Look up: the original block
+
+Redraw + adapt: our task (illustrative ECG beat classifier)
+
+ECG segment
+
+1× T
+
+TCN encoder
+Residual block, d = 1
+Residual block, d = 2
+Residual block, d = 4
+Residual block, d = 8
+TCN residual block. Bai, Kolter & Koltun (2018),
+arXiv:1803.01271, Fig. 1b
+
+C×T
+
+Global avg pool
+
+Linear + softmax
+
+N/S/V/F
+
+Adapted: 1-lead ECG, d = 1, 2, 4, 8, four beat classes
+FDA NEU
+
+39/61
+
+Design of Figures, Tables and Diagrams
+Model Diagrams: Canonical Architecture Figures
+
+Dilated causal convolution
+Bai et al. (2018), Fig. 1a
+
+Transformer
+Vaswani et al. (2017), Fig. 1
+
+U-Net
+Ronneberger et al. (2015), Fig. 1
+
+Readers recognise these shapes instantly.
+The U-Net also shows tensor sizes on every block and a legend for every arrow.
+FDA NEU
+
+40/61
+
+Design of Figures, Tables and Diagrams
+Model Diagrams: Visual Encoding Conventions
+
+• One reading direction (left → right)
+• Colour by role: data, learned module,
+
+Input x
+
+1× T
+
+Encoder
+
+C×T
+
+Head
+
+K
+
+ŷ
+
+output
+
+• Dashed = training only (loss,
+Loss
+
+augmentation)
+
+• Tensor shapes on arrows
+• A legend for symbols
+
+training only
+data
+
+learned
+
+output
+
+• Overview on top, zoom-in panels below
+
+FDA NEU
+
+41/61
+
+Design of Figures, Tables and Diagrams
+Model Diagrams: Published Examples across Data Types
+
+Imaging: UNETR++ (Shaker et al., 2024, IEEE TMI)
+Signals: HeartLang
+(Jin et al., 2025, ICLR)
+Look for
+✓ real data in and out
+✓ one reading direction
+✓ zoom-in on the new block
+✓ legend for symbols
+
+Molecules: MolCLR
+(Wang et al., 2022, Nat. Mach. Intell.)
+Figures from the authors’ official repositories.
+
+FDA NEU
+
+42/61
+
+Design of Figures, Tables and Diagrams
+Results Figures: Multi-Panel Composition
+Nature-style figures combine small plots as panels of one large figure.
+The panels follow the order of the argument:
+(a) Representative
+samples
+
+(b) Overall
+quantity
+
+(c) Comparison
+
+What does it look like?
+
+How much?
+
+Better than whom?
+
+(d) Errors &
+explanation
+Where and why
+does it fail?
+
+Write the claim first; then choose only the panels that support it.
+
+FDA NEU
+
+43/61
+
+Design of Figures, Tables and Diagrams
+Results Figures: Layout Planning with Placeholders
+a
+
+b
+
+ROC
+proposed vs baselines
+
+Representative images: benign (row 1) vs malignant (row 2)
+tile = image + GT + predicted p + saliency
+d
+
+c
+
+e
+
+Failure cases: most confident FP and FN
+(image + saliency + p)
+
+Calibration
+or PR curve
+
+f
+
+Ablation
+(bar + points per fold)
+
+Subgroup / size
+stratified performance
+
+The storyboard becomes a page at the final width (183 mm) before any result exists.
+
+cns.placeholderplot() fills each empty panel.
+FDA NEU
+
+44/61
+
+Design of Figures, Tables and Diagrams
+Results Figures: Completed Multi-Panel Figure
+
+Malignant #115
+p = 0.76
+
+Typical vs most confident errors
+TP: Malignant
+p = 0.84
+
+saliency
+
+FP: Benign
+p = 0.98
+
+saliency
+
+FN: Malignant
+p = 0.00
+
+saliency
+
+b
+
+Benign #103
+p = 0.31
+
+Malignant #57
+p = 0.92
+
+c
+
+1.0
+0.8
+0.6
+0.4
+0.2
+
+HOG-LR (AUC=0.83)
+HOG-RF (AUC=0.82)
+
+1.0
+0.8
+0.6
+0.4
+0.2
+
+0.0
+0.0 0.2 0.4 0.6 0.8 1.0
+
+0.0
+0.0 0.2 0.4 0.6 0.8 1.0
+
+False Positive Rate
+
+Predicted probability
+
+e
+
+f
+P = 5.7 × 10−43
+
+1.00
+
+1.0
+0.8
+
+Accuracy
+
+d
+
+Malignant #111
+p = 0.51
+
+Benign #307
+p = 0.14
+
+Predicted P(malignant)
+
+Malignant #11
+p = 0.18
+
+Benign #355
+p = 0.07
+
+Observed frequency
+
+Representative cases (dashed: annotated lesion)
+Benign #351
+p = 0.03
+
+True Positive Rate
+
+a
+
+0.75
+0.50
+0.25
+
+0.6
+0.4
+0.2
+
+0.00
+Benign
+(n=441)
+
+Malignant
+(n=210)
+
+0.0
+
+Small Medium Large
+
+Lesion size
+
+Breast ultrasound images: BUSI (Al-Dhabyani et al., 2020). Teaching illustration: HOG features + LR/RF, 5-fold CV, occlusion saliency.
+
+FDA NEU
+
+45/61
+
+Design of Figures, Tables and Diagrams
+Results Figures: Display of Representative Samples
+a
+
+(optional overlay row: saliency, mask)
+
+b
+
+Representative cases (dashed: annotated lesion)
+Benign #351
+p = 0.03
+
+Benign #355
+p = 0.07
+
+Benign #307
+p = 0.14
+
+True Positive Rate
+
+• Rows = classes, columns = cases
+
+Benign #103
+p = 0.31
+
+• Label each tile: ID, ground truth, predicted p
+• Same size and contrast; scale bar; no
+misleading edits
+
+Malignant #11
+p = 0.18
+
+• State the selection rule in the caption
+
+Malignant #111
+p = 0.51
+
+Malignant #115
+p = 0.76
+
+Malignant #57
+p = 0.92
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+e.g. 20th/40th/60th/80th percentile of p
+
+• Always include false positives and false
+Panel a: chosen by rule, not cherry-picked e
+
+d
+
+Typical vs most confident errors
+TP: Malignant
+p = 0.84
+
+saliency
+
+FDA NEU
+
+FP: Benign
+p = 0.98
+
+saliency
+
+FN: Malignant
+p = 0.00
+
+saliency
+
+Predicted P(malignant)
+
+negatives
+
+P = 5.7 × 1
+
+1.00
+0.75
+0.50
+0.25
+0.00
+
+46/61
+
+Malignant #115
+p = 0.76
+
+Malignant #57
+p = 0.92
+
+0.2
+
+HOG-LR (AUC=0.83)
+HOG-RF (AUC=0.82)
+
+Design of Figures, Tables and Diagrams
+0.0
+Results Figures: Error Analysis from Sample Panels
+
+TP: Malignant
+p = 0.84
+
+saliency
+
+FP: Benign
+p = 0.98
+
+saliency
+
+FN: Malignant
+p = 0.00
+
+saliency
+
+e
+
+0.2
+
+0.0
+0.0 0.2 0.4 0
+
+False Positive Rate
+
+Predicted pr
+
+• Saliency sits below f
+the lesion,
+not inside it:
+1.0
+−43
+
+1.00
+
+P = 5.7 × 10 shadowing, or a shortcut?
+real posterior
+
+0.8
+
+• The most confident FP (benign, p = 0.98) carries
+
+0.75
+
+Accuracy
+
+Typical vs most confident errors
+
+Predicted P(malignant)
+
+d
+
+0.0 0.2 0.4 0.6 0.8 1.0
+
+Obser
+
+Malignant #111
+p = 0.51
+
+True
+
+Malignant #11
+p = 0.18
+
+caliper marks drawn on0.6
+the image.
+
+0.50
+
+0.4
+• Accuracy drops for medium
+and large lesions
+
+0.25 (panel f): AUC alone hides
+0.2 this.
+0.00
+Benign
+(n=441)
+
+Malignant
+(n=210)
+
+0.0
+
+Small Medium Large
+
+Lesion size
+
+Without sample panels, readers only see “AUC = 0.83”.
+With them, they see where and why the model fails: material for the Discussion.
+FDA NEU
+
+47/61
+
+Design of Figures, Tables and Diagrams
+Figure Captions: Structure and Content
+
+TP #4, p>0.99
+
+-0.7 -1.0 0.4 -0.6 -0.5 0.3
+1.7 -1.2 0.3
+
+1.4
+
+1.4 -0.0
+
+FP #413, p=0.69
+
+0.2
+
+FN #297, p<0.01
+
+-0.7 -0.3 0.2 -0.8 -0.4 -0.7
+
+ra
+di
+u
+sm tex s
+oo tur
+th e
+co co nes
+nc nc s
+av av
+e ity
+p
+sy oin
+m ts
+m
+et
+ry
+
+0.7 -0.8 -0.3 -0.3 0.5
+
+1 CLAIM
+
+2 PANELS
+
+c
+
+1.0
+0.8
+0.6
+0.4
+0.2
+
+LR (AUC=0.99)
+RF (AUC=0.99)
+GB (AUC=0.99)
+
+0.0
+0.0 0.2 0.4 0.6 0.8 1.0
+
+False Positive Rate
+
+1.0
+0.8
+
+d
+LR (Brier=0.020)
+RF (Brier=0.034)
+GB (Brier=0.034)
+
+0.6
+0.4
+
+Observed
+
+TN #249, p<0.01
+
+b
+
+Observed frequency
+
+Case profile (z-score)
+
+True Positive Rate
+
+a
+
+Benign
+
+354
+
+3
+
+Malignant
+
+12
+
+200
+
+Benign
+
+Malignant
+
+0.2
+0.0
+0.0 0.2 0.4 0.6 0.8 1.0
+
+Predicted probability
+
+Fig. 2 | Simple and ensemble models discriminate equally well, but logistic regression is best
+calibrated.
+a, case profiles (TN/TP: median p; FP/FN: most confident errors). b, ROC. c, calibration. d,
+confusion matrix.
+
+3 STATISTICS
+
+LR vs RF P = 0.11; LR vs GB P = 0.061 (two-sided DeLong, Holm-adjusted).
+
+4 n & UNIT
+
+n = 569 tumours (212 malignant, 357 benign); 5-fold stratified cross-validation.
+
+FDA NEU
+
+Predicted
+
+48/61
+
+Design of Figures, Tables and Diagrams
+Reporting Standards: Journal Figure Specifications
+
+Width
+
+89 mm (1 column), 183 mm (2 columns)
+
+Max height
+
+170 mm
+
+Font
+
+Arial / Helvetica, 5–7 pt
+
+Format
+
+vector: PDF, EPS, AI
+
+Colour
+
+no red–green, no rainbow
+
+Panel labels
+
+Nature a, b, c; Cell/Science A, B, C
+
+Okabe–Ito palette (colour-blind safe)
+
+#000000
+
+#E69F00
+
+#56B4E9
+
+#009E73
+
+#F0E442
+
+#0072B2
+
+#D55E00
+
+#CC79A7
+
+Nature Research Figure Guide. Always check the target journal’s author guidelines.
+
+Draw at the final print size from the start: a 10-inch-wide figure shrunk to 89 mm
+turns 12 pt labels into about 4 pt text.
+
+FDA NEU
+
+49/61
+
+Design of Figures, Tables and Diagrams
+Reporting Standards: Seven Principles for Scientific Figures
+Labels
+
+axis = variable + unit: 7 mean_radius
+
+Captions
+
+stand alone; the first sentence is the finding
+
+✓ Mean nucleus radius (a.u.)
+
+Legends
+
+never cover data; prefer direct labels
+
+Annotations
+
+only what matters: P, n, reference lines
+
+Scales
+
+bars start at 0; shared axes for compared panels; log scale when needed
+
+Uncertainty
+
+show it and name it: SD, SEM or 95% CI; small n → plot every point
+
+Colour
+
+colour-blind safe; one object = one colour across the whole paper
+
+Caption template: Fig. N | <finding>. a, <panel a>. b, … <error bar definition>. <n and unit>. <test +
+correction>. <abbreviations>.
+
+FDA NEU
+
+50/61
+
+Design of Figures, Tables and Diagrams
+Knowledge Check (1/2)
+Q1. Readers need the exact AUC, F1 and Brier score (mean ± SD) of three models. The best
+form is a:
+A
+
+Figure
+
+B
+
+Diagram
+
+C
+
+Table
+
+D
+
+Infographic
+
+Q2. The first sentence of a figure caption should state:
+A
+
+The main finding
+
+B
+
+The software used
+
+C
+
+The list of panels
+
+D
+
+The sample size
+
+FDA NEU
+
+51/61
+
+Design of Figures, Tables and Diagrams
+Knowledge Check (2/2)
+Q3. Which choice violates journal figure standards?
+A
+
+A 183 mm wide, two-column figure
+
+B
+
+The Okabe–Ito palette
+
+C
+
+Axis labels at 7 pt
+
+D
+
+Red versus green to separate two classes
+
+Q4. Representative samples in panel a should be:
+A
+
+The most convincing cases
+
+B
+
+Chosen by a stated rule, including FP and FN
+
+C
+
+Correctly classified cases only
+
+D
+
+Similar images found online
+
+FDA NEU
+
+52/61
+
+Content
+
+1 Scientific Research and Communication
+2 Research Paper Structure and Workflow
+3 Design of Figures, Tables and Diagrams
+4 Implementation with cnsplots
+
+FDA NEU
+
+53/61
+
+Implementation with cnsplots
+cnsplots: Overview
+Python library for publication-ready
+scientific figures.
+CNS = Cell, Nature, Science.
+
+• Built on matplotlib; API close to
+seaborn
+
+• 25+ plot types, statistics on the
+plot
+
+• Multi-panel layouts sized in mm
+• SVG with editable text (Adobe
+Illustrator)
+
+• Open source (BSD-3-Clause),
+F. Rashidi; this lecture uses v0.8.0
+
+Showcase Figure 1 (panels A–K), rendered from the library’s example script.
+
+github.com/faridrashidi/cnsplots ·
+FDA NEU
+
+cnsplots.farid.one
+54/61
+
+Implementation with cnsplots
+cnsplots: Default Settings Compared with matplotlib
+
+Setting
+
+matplotlib default
+
+cnsplots default
+
+Figure size
+
+6.4 × 4.8 inches
+
+150 × 150 pt; set in pt, inches or mm
+
+Font
+
+DejaVu Sans, 10 pt
+
+Helvetica / Arial, 8 pt (legend 7 pt)
+
+Axes
+
+0.8 pt, four spines
+
+0.5 pt, top and right spines off
+
+Statistics
+
+added by hand
+
+pairs=: test + annotation
+
+Panels
+
+manual subplots
+
+multipanel: labels a, b, c
+
+Export
+
+SVG text converted to paths
+
+SVG with editable text; PDF with
+embedded TrueType fonts
+
+The defaults follow journal style. One change for this lecture:
+
+pvalue_format = "full" prints exact P-values instead of stars.
+FDA NEU
+
+55/61
+
+Implementation with cnsplots
+cnsplots: Catalogue of Plot Functions
+
+Purpose
+
+Functions (bold: used in this lecture)
+
+Distribution and comparison
+
+boxplot, violinplot, stripplot, barplot, histplot, kdeplot, ridgeplot
+
+Relationship and trend
+
+scatterplot, regplot, lineplot, slopeplot, heatmapplot
+
+Model evaluation
+
+rocplot, precisionrecallplot, calibrationplot, confusionplot,
+forestplot
+
+Biomedical
+
+survivalplot, cumulativeincidenceplot, volcanoplot, gseaplot
+
+Sets, parts and flows
+
+vennplot, upsetplot, pieplot, donutplot, sankeyplot
+
+Layout and export
+
+figure, multipanel, placeholderplot, savefig
+
+Pick the function from the claim, not from the catalogue.
+FDA NEU
+
+56/61
+
+Implementation with cnsplots
+cnsplots: Installation and Basic Workflow
+Four calls make a figure
+
+Setup (Python 3.12 recommended)
+
+1. cns.settings: global style
+e.g. pvalue_format = "full"
+
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install cnsplots scikit-learn
+
+2. cns.figure(w, h, unit="mm")
+or cns.multipanel(max_width=183,
+
+Note: on Python 3.13 the install failed in our test
+
+unit="mm")
+3. cns.<plot>(data=df, x=..., y=...)
+seaborn-style arguments
+
+(dependency autograd-gamma).
+Cite the library in your paper: Rashidi, F. (2026). cnsplots.
+
+4. cns.savefig("figure.pdf")
+
+FDA NEU
+
+57/61
+
+Implementation with cnsplots
+Step 1 – Single-Panel Figure at Final Print Size
+
+order = ["Benign", "Malignant"]
+ax = cns.boxplot(data=df, x="diagnosis", y="mean radius",
+order=order,
+pairs=[("Benign", "Malignant")], # Mann-Whitney U
+add_count=True,
+# n per group
+hue="diagnosis", legend=False)
+cns.stripplot(data=df, x="diagnosis", y="mean radius",
+order=order, size=1.2, showmedian=False,
+color="black", alpha=0.35, ax=ax)
+# show the data
+ax.set_xlabel("")
+ax.set_ylabel("Mean nucleus radius (a.u.)")
+cns.savefig("figures/demo1_after.pdf")
+
+P = 2.7 × 10−68
+
+Mean nucleus radius (a.u.)
+
+import cnsplots as cns
+cns.settings.pvalue_format = "full"
+# exact P, not stars
+cns.figure(55, 60, color_cycle="OkabeIto", unit="mm")
+
+25
+
+20
+
+15
+
+10
+Benign
+(n=357)
+
+Malignant
+(n=212)
+
+Each line serves one standard: size, n, test, data, label + unit, colour.
+
+FDA NEU
+
+58/61
+
+Implementation with cnsplots
+Statistical Annotation: Selection of the Test
+Ask before using pairs=
+1. Independent or paired data?
+2. Parametric or non-parametric?
+3. How many comparisons?
+→ correction with p_adjust=
+
+Function
+
+Default test
+
+boxplot, violinplot
+
+Mann–Whitney U (two-sided)
+
+barplot, lollipopplot
+
+Welch’s t-test
+
+paired data (subject=)
+
+paired t-test or Wilcoxon
+
+rocplot(pairs=)
+
+DeLong test
+
+several pairs
+
+no correction unless p_adjust=
+
+Always name the test and the correction in the caption.
+
+FDA NEU
+
+59/61
+
+Implementation with cnsplots
+Step 2 – Multi-Panel Figure Assembly
+mp = cns.multipanel(max_width=183, unit="mm")
+
+# Nature double column
+
+ax = mp.panel("a", 27, 24)
+# axes size in mm
+ax.imshow(Z, cmap="RdBu_r", vmin=-3, vmax=3)
+# images/heatmaps: imshow
+mp.panel("b", 29, 29); cns.rocplot(oof, "y_true", ["LR", "RF", "GB"])
+mp.panel("c", 29, 29); cns.calibrationplot(oof, "y_true", ["LR", "RF", "GB"], n_bins=10)
+mp.panel("d", 24, 24, margin_right=0)
+cns.confusionplot(cm, x="Predicted", y="Observed", x_order=order, y_order=order)
+cns.savefig("figures/figure2.pdf")
+
+TP #4, p>0.99
+
+1.7 -1.2 0.3
+
+1.4
+
+1.4 -0.0
+
+FP #413, p=0.69
+
+0.2
+
+FN #297, p<0.01
+
+-0.7 -0.3 0.2 -0.8 -0.4 -0.7
+
+ra
+di
+u
+sm tex s
+oo tur
+th e
+co co nes
+nc nc s
+av av
+e ity
+p
+sy oin
+m ts
+m
+et
+ry
+
+0.7 -0.8 -0.3 -0.3 0.5
+
+FDA NEU
+
+b
+
+c
+
+1.0
+0.8
+0.6
+0.4
+0.2
+
+LR (AUC=0.99)
+RF (AUC=0.99)
+GB (AUC=0.99)
+
+0.0
+0.0 0.2 0.4 0.6 0.8 1.0
+
+False Positive Rate
+
+1.0
+0.8
+
+d
+LR (Brier=0.020)
+RF (Brier=0.034)
+GB (Brier=0.034)
+
+0.6
+0.4
+
+Observed
+
+TN #249, p<0.01
+
+-0.7 -1.0 0.4 -0.6 -0.5 0.3
+
+Observed frequency
+
+Case profile (z-score)
+
+True Positive Rate
+
+a
+
+Benign
+
+Malignant
+
+354
+
+3
+
+12
+
+200
+
+Benign
+
+Malignant
+
+0.2
+0.0
+0.0 0.2 0.4 0.6 0.8 1.0
+
+Predicted
+
+Predicted probability
+
+60/61
+
+Implementation with cnsplots
+Step 3 – Export and Verification
+cns.savefig("figure2.pdf")
+cns.savefig("figure2.svg")
+cns.savefig("figure2.png")
+
+# paper: vector
+# edit: Inkscape
+# slides
+
+Check the real size before submitting:
+178 × 45 mm ≤ 183 mm ✓
+
+Two real problems met while preparing this lecture
+1. mp.panel() sizes are axes only; labels are added
+outside. Too wide → panels wrap to a new row.
+2. DeLong P-values printed inside the ROC panel
+covered the legend → moved to the caption.
+
+Not every piece of information belongs inside the figure.
+
+FDA NEU
+
+61/61
+
+Thank you for your attention!
+Trong-Nghia Nguyen, PhD
+Faculty of Data Science and Artificial Intelligence
+College of Technology, National Economics University
+
+

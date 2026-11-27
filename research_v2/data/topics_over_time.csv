@@ -1,0 +1,115 @@
+Topic,Words,Frequency,Timestamp
+3,"publishing, physics, arxiv, problems, solve",2,2019
+7,"conversational, point view, systems, objectivity, philosophy",1,2019
+9,"host, image, quantity, construction, surveying",4,2019
+11,"plagiarism detection, detection, plagiarism, code, similarity",9,2019
+13,"drew, site, search, google scholar, 2019",1,2019
+14,"training data, prohibited, algorithms data, transparency, sharing",2,2019
+16,"argumentation, paragraphs, corpus, argument, segments",1,2019
+17,"values, practice, respect, framework students, trust fairness",1,2019
+19,"repositories, scientific journals, conferences, scientific, reproducibility",3,2019
+0,"bots, worked, store, formulaic, sequences",2,2020
+6,"di, peer review, peer, il, da",5,2020
+7,"variation, abstract, linguistic, clearly, data driven",2,2020
+9,"spirit, clinical, machine learning, reporting, machine",10,2020
+11,"plagiarism detection, detection, plagiarism, source code, source",8,2020
+14,"submitting, agree, manuscript authors, notice, illustration",1,2020
+15,"exams, subjective, students face, time resources, examiners",1,2020
+18,"2020, search, starts, icon, york",1,2020
+19,"information extraction, abstracts, social media, introduced, local",3,2020
+20,"information communication, writings, reproduced, available public, data tools",1,2020
+0,"cohen, 95 ci, ci, frames, 95",5,2021
+3,"scholarly publishing, assisted tools, scholarly, publishing, demanded",1,2021
+4,"extant literature, extant, factors, comprehensive review, authors conducted",1,2021
+6,"peer review, reviewers, peer, manuscripts, review",6,2021
+7,"water, right, topics, areas need, scholars",1,2021
+8,"game, gamified, gamification, modules, items",4,2021
+9,"prediction, machine learning, diagnosis, machine, search",17,2021
+11,"plagiarism, plagiarism detection, detect, detection, detect plagiarism",10,2021
+14,"media, mainstream, pandemic, portray, europe",2,2021
+15,"outlier, exam, proposed method, preserving academic, cheating",1,2021
+16,"figures, figure, enriched, semantically, curve",4,2021
+18,"nd, bs, nc nd, nc, org",3,2021
+19,"learning analytics, analytics, physical, approaches learning, year data",1,2021
+20,"post graduate, students scholars, occurrences, number participants, graduate",3,2021
+0,"service teachers, post graduate, assessment process, process learning, quillbot",8,2022
+1,"university faculty, summary, forum, faculty, faculty members",3,2022
+2,"process writing, math, writing articles, articles, collects",1,2022
+3,"modality, capital, societies, origins, merit",6,2022
+4,"data mining, proctoring, mining, making processes, educational data",6,2022
+6,"peer review, review, peer, blind, surgeons",4,2022
+7,"processing nlp, nlp, natural, tool help, language processing",2,2022
+8,"cheating, book, cheat, integrity nursing, cheating detection",4,2022
+9,"ml, mapping, classification, containing, remote",5,2022
+10,"health, industry, committee, blockchain, real world",1,2022
+11,"plagiarism detection, similarity, machine learning, plagiarism, machine",10,2022
+12,"arabic, accountable, dialogic, centered, human collaborative",1,2022
+14,"mechanics, computation, free, publish, manuscripts",2,2022
+15,"assignments exams, fuzzy, grading, problems, exams",3,2022
+16,"novelty, sentiment, essay, utilities, investigations",3,2022
+18,"nd, criminal, law, bs, requirement",4,2022
+19,"inter, disciplinary, reverse, bibliometric, graphs",5,2022
+20,"ad, ta, online learning, online, la",2,2022
+0,"writing, writing skills, academic writing, english, skills",41,2023
+1,"chatgpt, chatbots, education, chatgpt higher, learning",90,2023
+2,"english language, english, chat, chatgpt writing, language",18,2023
+3,"publishing, scientific, academic publishing, journals, scholarly",39,2023
+4,"staff, said, civil, environmental, academic staff",18,2023
+5,"ethical perspectives, genai, blueprint, faculty, generative",8,2023
+6,"peer review, peer, review, reviewers, reviewer",17,2023
+7,"chatgpt, scientific, text, chatbots, scientific writing",102,2023
+8,"cheating, integrity, academic integrity, homework, elementary school",29,2023
+9,"search, machine learning, machine, ml, monitor",27,2023
+10,"medical, medicine, chatgpt, health, healthcare",60,2023
+11,"plagiarism detection, plagiarism, detection, similarity, machine learning",22,2023
+12,"language education, language learning, language, global south, gai",8,2023
+13,"technology ethics, science technology, employees, ethics education, ethics",6,2023
+14,"medical, abstracts, authors, journals, journal",33,2023
+15,"assessment, advice, assessments, assessment tasks, online",12,2023
+16,"generated, text, detection, generated text, texts",30,2023
+17,"medical education, medical, nursing, nursing education, generative",8,2023
+18,"copyright, products, room, grey, legal",11,2023
+19,"science, communication, bibliometric, iot, publishing",10,2023
+20,"plagiarism, source code, las, dishonesty, academic dishonesty",16,2023
+0,"writing, academic writing, tools, writing skills, students",162,2024
+1,"chatgpt, chatbots, education, chatgpt education, students",191,2024
+2,"chatgpt, writing, english, academic writing, efl",122,2024
+3,"publishing, scientific, publishers, scholarly, academic publishing",117,2024
+4,"learning, teachers, education, educational, teaching",81,2024
+5,"genai, generative, gai, genai tools, higher education",69,2024
+6,"peer review, peer, reviewers, review, review process",37,2024
+7,"chatgpt, scientific, manuscript, chatgpt scientific, language",74,2024
+8,"academic integrity, integrity, academic, educational, violations",52,2024
+9,"ml, machine learning, machine, clinical, healthcare",31,2024
+10,"medical, healthcare, chatgpt, clinical, pharmacy",66,2024
+11,"plagiarism detection, code, detection, plagiarism, machine learning",29,2024
+12,"language, english, language teaching, english language, language education",49,2024
+13,"governance, higher education, higher, ethical, heis",31,2024
+14,"abstracts, journals, medical, generated, articles",57,2024
+15,"assessment, assessments, genai, authentic, assessment practices",53,2024
+16,"generated, detection, texts, text, detectors",35,2024
+17,"medical education, nursing, medical, nursing students, medicine",24,2024
+18,"legal, copyright, law, music, rights",40,2024
+19,"bibliometric, publications, clusters, citation, scholarly",35,2024
+20,"plagiarism, cheating, anti plagiarism, chatgpt plagiarism, fraud",57,2024
+0,"writing, academic writing, feedback, students, tools",544,2025
+1,"chatgpt, chatbots, education, students, learning",236,2025
+2,"chatgpt, writing, academic writing, efl, english",224,2025
+3,"publishing, scholarly, scientific, authorship, publishers",255,2025
+4,"education, learning, educational, digital, students",344,2025
+5,"genai, generative, gai, generative genai, adoption",240,2025
+6,"peer review, peer, review, reviewers, reviewer",82,2025
+7,"chatgpt, chatbots, scientific, abstracts, writing",67,2025
+8,"integrity, academic integrity, academic, cheating, misconduct",142,2025
+9,"machine learning, machine, ml, clinical, health",63,2025
+10,"patient, clinical, healthcare, medical, health",52,2025
+11,"plagiarism detection, detection, code, plagiarism, similarity",44,2025
+12,"language, english, english language, language education, teachers",165,2025
+13,"governance, institutional, ethical, higher education, policy",147,2025
+14,"journals, medical, journal, scientific, manuscript",100,2025
+15,"assessment, assessments, logically, genai, grading",126,2025
+16,"generated, detection, text, texts, generated text",95,2025
+17,"nursing, medical education, medical, nursing education, clinical",80,2025
+18,"legal, copyright, law, art, creative",80,2025
+19,"bibliometric, citation, trends, indexed, vosviewer",65,2025
+20,"plagiarism, fraud, behavior, dishonesty, academic integrity",78,2025

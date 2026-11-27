@@ -1,0 +1,10 @@
+topic_id,Post-ChatGPT,Pre-ChatGPT,Total,Pct_Pre,Pct_Post,Shift_Ratio,Topic_Label
+-1,59,67,126,53.2,46.8,0.87,Outlier / General AI Literature
+0,861,831,1692,49.1,50.9,1.03,T0: Journals / Peer Review / Editors / Scholarly
+1,999,200,1199,16.7,83.3,4.97,T1: Educational / Teaching / Genai / Higher Education
+2,119,353,472,74.8,25.2,0.34,T2: Machine Translation / Multilingual / Proceedings / Sentence
+3,54,116,170,68.2,31.8,0.46,T3: Ai Healthcare / Surgical / Medical Ai / Intelligence Healthcare
+4,115,9,124,7.3,92.7,11.5,T4: Answers / Rag / Retrieval / Bard
+5,33,76,109,69.7,30.3,0.43,T5: Medical Image / Radiologists / Chest / Auc
+6,23,43,66,65.2,34.8,0.52,T6: Personalized Medicine / Genomic / Drug Discovery / Wearable
+7,42,12,54,22.2,77.8,3.23,T7: Dan / Yang / Ini / Dalam

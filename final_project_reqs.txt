@@ -1,0 +1,732 @@
+Final Individual Project
+Research Through Data Visualisation
+
+Thai Hoa Ngo, MSc
+hoatn@neu.edu.vn
+Developed with generative AI assistance from ChatGPT (OpenAI).
+Faculty of Data Science and Artificial Intelligence
+College of Technology, National Economics University
+
+Your Challenge: Explore, Understand, Explain
+
+Explore
+
+Understand
+
+Explain
+
+Find a meaningful problem
+you genuinely want to
+investigate.
+
+Learn a technique and use
+evidence to answer your
+own questions.
+
+Make the method and
+findings understandable to a
+new audience.
+
+You do not need the most complex technique.
+You need a question, a defensible process, and a clear explanation.
+
+Use words and data visualisations to explain your reasoning
+and to communicate the evidence behind your findings.
+
+FDA NEU
+
+2/27
+
+Choose Your Own Research Path
+You choose
+1. Topic – What are you curious about?
+
+3. Dataset – What evidence is available?
+
+2. Research questions – What will
+you investigate?
+
+4. Technique – What method can help?
+
+We assess your ability to use data visualisations to achieve the following objectives:
+1. Visual Design – Select and design appropriate, accurate, and readable visualisations.
+2. Visual Evidence – Explore data and reveal meaningful patterns, comparisons,
+or relationships.
+3. Visual Storytelling – Connect visual evidence to research questions and communicate
+findings clearly.
+FDA NEU
+
+3/27
+
+The Research Challenge
+
+From Research Question to Evidence
+Research
+question
+
+Data and
+evidence
+
+Selected
+method
+
+Conclusions
+
+Research
+findings
+
+Analysis
+and checks
+
+Visualisation supports the entire research process
+1. Explore
+
+2. Explain
+
+3. Validate
+
+4. Communicate
+
+Understand data;
+discover patterns
+and anomalies.
+
+Illustrate how the
+selected technique
+works.
+
+Check assumptions
+and analytical
+results.
+
+Present findings and
+support conclusions.
+
+Distributions, scatter
+plots
+
+Conceptual
+diagrams, worked
+examples
+
+Diagnostic plots,
+residual plots
+
+FDA NEU
+
+Comparison charts,
+annotated figures
+
+4/27
+
+Explain Your Technique and Findings
+Explain your selected technique
+
+Visualise and communicate your findings
+
+Help someone unfamiliar understand:
+
+Each visual should do a job:
+
+1. What problem does it solve?
+2. Why does it fit your RQs?
+3. What data does it need?
+4. How does it work, in principle?
+5. What do its outputs mean?
+
+1. Show relevant distributions or
+differences.
+2. Reveal a finding linked to an RQ.
+3. Make comparisons easy and accurate.
+4. Help the audience interpret the
+evidence.
+
+Show your understanding and how you made it, not just AI-generated content.
+
+FDA NEU
+
+5/27
+
+Deliverables and Research Process
+
+Three Required Deliverables
+
+1. Research Paper
+
+2. Defence Slides
+
+3. Reproducible Work
+
+IEEE conference-style paper
+
+PDF Latex or PPTX
+
+Data sources + analysis files
+
+Up to 3,000 words
+
+Visual-first presentation
+
+README with instructions
+
+Report your research
+questions, methodology,
+findings, and conclusions.
+
+Explain your method and
+findings clearly through
+words and visuals.
+
+Enable others to inspect
+and reproduce your analysis.
+
+FDA NEU
+
+6/27
+
+Deliverable 1: Research Paper
+IEEE conference-style format
+
+Suggested paper structure
+
+• Maximum 3,000 words for main text
+
+1. Abstract and keywords
+
+• References and appendices
+
+2. Introduction, Literature Review, and
+Research Questions
+
+excluded
+
+• Figures and tables integrated into the
+argument
+
+• Sources cited consistently
+
+3. Methodology: data and technique
+4. Results and visual evidence
+5. Discussion and conclusion
+6. References
+
+Quality standard
+Methods should be grounded in credible sources; procedures and key checks must be clear
+enough to review.
+FDA NEU
+
+7/27
+
+Deliverable 2: Oral Defence
+Present as if the examiner has never encountered your technique.
+
+Problem
+and RQs
+
+Technique
+explained visually
+
+Key findings
+and figures
+
+Conclusion
+and limits
+
+During presentation and Q&A
+Explain what you did, why you did it, and what the evidence does (and does not) show.
+
+FDA NEU
+
+8/27
+
+Deliverable 3: Reproducible Work
+Submit the evidence trail
+
+• Data files or accessible source links
+• Code, notebooks, .pbix, or other
+analysis files
+
+• README: steps to reproduce results
+
+A reviewer should be able to answer
+Which data were used?
+Which steps generated the figures?
+Which assumptions and checks matter?
+
+• Dependencies and key references
+
+FDA NEU
+
+9/27
+
+Research Process and Checkpoints
+1. Proposal – RQs, potential dataset, technique, initial references.
+Please fill in the proposal form and submit it to the course instructor for approval.
+2. Method and data – confirm suitability, access, and a feasible workflow.
+3. Preliminary results – first analysis, initial visuals, relevant checks.
+4. Final submission – paper, defence slides, reproducible work.
+Approval prevents wasted effort
+The question, data, and technique must fit together before you invest in the full analysis.
+
+FDA NEU
+
+10/27
+
+Assessment and Performance Standards
+
+Assessment Rubric: Four Criteria
+Assessment dimension
+
+Weight
+
+1. Research Questions & Methodology
+
+25%
+
+2. Technique Understanding & Explanation
+
+25%
+
+3. Data Visualisation
+
+30%
+
+4. Academic Writing, Presentation & Defence
+
+20%
+
+Total
+
+100%
+
+We assess the quality of your thinking, evidence, visualisations, and communication.
+
+FDA NEU
+
+11/27
+
+Scorecard (1/2): Research & Technique
+Assessment item
+
+Max.
+
+I. Research Questions & Methodology
+Clear, meaningful, and feasible research questions answerable with data
+Appropriate data and method; sound procedures, checks, and justified conclusions
+
+25
+10
+15
+
+II. Technique Understanding & Explanation
+Correct understanding of the technique’s purpose, logic, process, and outputs
+Clear explanation using words, diagrams, and examples for a new audience
+
+25
+15
+10
+
+Subtotal
+
+50
+
+FDA NEU
+
+Score
+
+12/27
+
+Scorecard (2/2): Visuals & Communication
+Assessment item
+
+Max.
+
+III. Data Visualisation
+Visual Design – Appropriate, accurate, and readable charts with effective design
+Visual Evidence – Reveal meaningful patterns, comparisons, and relationships
+in data
+Visual Storytelling – Connect visual evidence to RQs and communicate
+findings clearly
+
+30
+10
+10
+
+IV. Writing, Presentation & Defence
+Academic Writing – Well-structured paper, appropriate references, figures,
+and tables
+Oral Presentation – Clear, logical, and engaging explanation of the research
+and findings
+Oral Defence – Accurate, evidence-based answers and understanding of
+research limitations
+
+20
+5
+
+Subtotal
+
+50
+
+Score
+
+10
+
+10
+5
+
+Final Score = Total Points / 10
+FDA NEU
+
+13/27
+
+Before You Submit
+1. Can I clearly explain my research question and method?
+2. Do my visuals provide evidence for my findings?
+3. Are my research procedures grounded and verifiable?
+4. Is my paper clearly written, structured, and referenced?
+5. Can I defend what I did and what I concluded?
+Make your research understandable and trustworthy.
+
+FDA NEU
+
+14/27
+
+APPENDIX
+Suggested Technique Families
+Suggestions only; choose any technique that fits your research questions.
+
+Family A: Measurement & Psychometrics
+Aim: Measure concepts that cannot be observed directly and evaluate measurement quality.
+Established & Practical
+
+• EFA: Discover underlying factors in observed
+variables.
+
+• CFA: Test a proposed measurement
+structure.
+
+Advanced Research
+
+• SEM: Examine relationships involving latent
+constructs.
+
+• Measurement Invariance: Test whether
+measurement is comparable across groups.
+
+• IRT / Rasch: Model latent traits using item
+responses.
+
+Applications: Customer satisfaction, brand perception, employee engagement, psychological traits,
+competency assessment.
+
+FDA NEU
+
+15/27
+
+Family B: Representation & Profiling
+Aim: Simplify complex datasets, explore their structure, and identify meaningful groups.
+Established & Practical
+
+• PCA: Reduce correlated variables to
+principal components.
+
+• K-means: Identify groups of similar
+observations.
+
+Contemporary Directions
+
+• UMAP: Visualise complex high-dimensional
+structure.
+
+• HDBSCAN: Discover clusters and distinguish
+noise.
+
+• Hierarchical Clustering: Explore nested
+group structures.
+
+Applications: Customer segmentation, market profiling, patient subgroups, product clustering,
+behavioural analysis.
+
+FDA NEU
+
+16/27
+
+Family C: Predictive Machine Learning
+Aim: Predict outcomes and investigate how observed variables relate to predictions.
+Established & Practical
+
+• Linear / Logistic Regression: Predict
+numerical or binary outcomes.
+
+• Random Forest: Combine decision trees for
+prediction.
+
+Contemporary Directions
+
+• TabPFN: Explore foundation models for
+tabular prediction.
+
+• Deep Learning / Transformers: Model
+complex or sequential data.
+
+• XGBoost / LightGBM: Build powerful
+tree-based predictive models.
+
+Applications: Customer churn, credit risk, sales prediction, disease risk, demand forecasting.
+
+FDA NEU
+
+17/27
+
+Family D: Temporal, Sequence & Process Analytics
+Aim: Understand how events, behaviours, and processes develop over time.
+Established & Practical
+
+• Time-series / ARIMA: Analyse and forecast
+temporal patterns.
+
+• Survival Analysis / Cox: Study time until an
+event occurs.
+
+Contemporary Directions
+
+• TimesFM / Chronos: Explore pretrained
+time-series forecasting models.
+
+• Advanced Sequence Models: Analyse
+complex sequences and transitions.
+
+• Process Mining: Discover actual workflows
+from event logs.
+
+Applications: Sales trends, customer journeys, equipment failure, patient pathways, business
+processes.
+
+FDA NEU
+
+18/27
+
+Family E: Knowledge & Competency Modelling
+Aim: Estimate skill mastery and understand how competencies develop through repeated practice.
+Established Research
+
+• BKT: Update estimated skill mastery after
+each response.
+
+• PFA: Model performance using previous
+successes and failures.
+
+Contemporary Directions
+
+• Deep Knowledge Tracing: Model changing
+mastery using neural networks.
+
+• Transformer-based Knowledge Tracing:
+Model mastery from interaction sequences.
+
+Applications: Professional training, adaptive testing, skill development, certification, personalised
+learning.
+
+FDA NEU
+
+19/27
+
+Family F: Social & Network Analytics
+Aim: Understand relationships, connections, and the structure of networks.
+Established & Practical
+
+• Centrality Measures: Identify influential or
+bridging nodes.
+
+• Community Detection: Discover connected
+groups.
+
+Contemporary Directions
+
+• Graph Neural Networks: Learn from
+connected data.
+
+• Dynamic Network Analysis: Examine
+changing relationships over time.
+
+• Network Visualisation: Reveal relationships
+and network structure.
+
+Applications: Social media, organisational networks, supply chains, collaboration, online communities.
+
+FDA NEU
+
+20/27
+
+Family G: NLP, Text & Discourse Analytics
+Aim: Discover themes, meaning, opinions, and patterns in text.
+Established & Practical
+
+• TF-IDF: Identify distinctive terms in
+documents.
+
+• Sentiment Analysis: Analyse sentiment
+expressed in text.
+
+Contemporary Directions
+
+• Sentence Embeddings / BERTopic: Explore
+semantic similarities and topics.
+
+• LLM-assisted Text Analysis: Classify or code
+text with validation.
+
+• LDA Topic Modelling: Discover recurring
+themes.
+
+Applications: Customer reviews, public opinion, survey responses, interviews, market research.
+
+FDA NEU
+
+21/27
+
+Family H: Multimodal Analytics
+Aim: Analyse and combine information from images, video, audio, text, or sensors.
+Established & Practical
+
+• Computer Vision: Analyse visual content.
+• Speech / Audio Analysis: Extract information
+from sound.
+
+• Multimodal Fusion: Combine features or
+
+Contemporary Directions
+
+• Vision-Language Models: Connect images
+and language.
+
+• Multimodal Transformers: Model
+relationships across data modalities.
+
+model outputs.
+
+Applications: Healthcare, transport, customer experience, media analysis, manufacturing, workplace
+safety.
+
+FDA NEU
+
+22/27
+
+Family I: Explainable, Reliable & Responsible AI
+Aim: Understand model predictions and assess whether they are reliable and fair.
+Established & Practical
+
+• Feature Importance / SHAP: Explain model
+predictions.
+
+• Calibration: Evaluate the reliability of
+predicted probabilities.
+
+Contemporary Directions
+
+• Conformal Prediction: Quantify uncertainty
+using prediction sets or intervals.
+
+• Fairness Auditing: Evaluate potential
+disparities using fairness criteria.
+
+• Subgroup Analysis: Examine performance
+differences across groups.
+
+Applications: Credit scoring, medical prediction, hiring, risk assessment, automated decisions.
+
+FDA NEU
+
+23/27
+
+Family J: Recommender Systems & Personalised AI
+Aim: Recommend content, products, or actions based on user needs and preferences.
+Established & Practical
+
+• Content-based Recommendation:
+Recommend from item characteristics.
+
+• Collaborative Filtering: Recommend from
+user–item interactions.
+
+Contemporary Directions
+
+• Embedding-based Recommenders: Use
+learned representations for matching.
+
+• RAG / LLM Personalisation: Provide
+context-grounded assistance.
+
+• Matrix Factorisation: Discover latent user
+preferences.
+
+Applications: E-commerce, streaming platforms, personalised content, customer support, digital
+services.
+
+FDA NEU
+
+24/27
+
+Family K: Causal Inference & Impact Evaluation
+Aim: Estimate whether an intervention causes a change, rather than merely correlates with it.
+Established & Practical
+
+• A/B Testing / RCT: Estimate effects through
+random assignment.
+
+• Difference-in-Differences: Compare
+changes between groups.
+
+Contemporary Directions
+
+• Doubly Robust Estimation: Combine
+treatment and outcome models.
+
+• Causal Forests: Estimate effects across
+different subgroups.
+
+• Regression Discontinuity: Exploit treatment
+assignment thresholds.
+
+Applications: Marketing campaigns, policy evaluation, clinical interventions, business experiments.
+
+FDA NEU
+
+25/27
+
+Family L: Prescriptive Analytics & Decision AI
+Aim: Identify actions that support better decisions under objectives and constraints.
+Established & Practical
+
+• Linear Optimisation: Find solutions under
+specified constraints.
+
+• Resource Allocation: Distribute limited
+resources.
+
+Contemporary Directions
+
+• Contextual Bandits: Select actions using
+context.
+
+• Reinforcement Learning: Learn sequential
+decision policies.
+
+• Multi-Armed Bandits: Balance exploration
+and exploitation.
+
+Applications: Inventory, pricing, logistics, resource planning, personalised interventions.
+
+FDA NEU
+
+26/27
+
+Thank you for your attention!
+Thai Hoa Ngo, MSc
+hoatn@neu.edu.vn
+Developed with generative AI assistance from ChatGPT (OpenAI).
+
+Faculty of Data Science and Artificial Intelligence
+College of Technology, National Economics University
+
+

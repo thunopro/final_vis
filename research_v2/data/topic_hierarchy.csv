@@ -1,0 +1,21 @@
+Parent_ID,Parent_Name,Topics,Child_Left_ID,Child_Left_Name,Child_Right_ID,Child_Right_Name,Distance
+40,academic_students_chatgpt_writing_education,"[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",38,students_education_learning_academic_writing,39,scientific_review_publishing_peer_peer review,0.9497078064053895
+39,scientific_review_publishing_peer_peer review,"[3, 6, 7, 9, 10, 11, 14, 16, 19]",36,scientific_review_peer_peer review_publishing,29,detection_plagiarism detection_text_plagiarism_generated,0.6230733559127073
+38,students_education_learning_academic_writing,"[0, 1, 2, 4, 5, 8, 12, 13, 15, 17, 18, 20]",37,students_writing_education_learning_academic writing,35,assessment_integrity_academic integrity_legal_higher education,0.5253784372136919
+37,students_writing_education_learning_academic writing,"[0, 1, 2, 4, 5, 12, 17, 20]",34,students_writing_academic writing_learning_education,17,nursing_medical education_medical_nursing education_nursing students,0.4949683616078349
+36,scientific_review_peer_peer review_publishing,"[3, 6, 7, 9, 10, 14, 19]",19,bibliometric_citation_trends_scholarly_publications,33,scientific_peer_peer review_review_publishing,0.4875311142519191
+35,assessment_integrity_academic integrity_legal_higher education,"[8, 13, 15, 18]",31,assessment_integrity_academic integrity_higher education_higher,18,legal_copyright_law_art_creative,0.48138151601288776
+34,students_writing_academic writing_learning_education,"[0, 1, 2, 4, 5, 12, 20]",20,plagiarism_fraud_dishonesty_behavior_cheating,28,students_writing_academic writing_learning_education,0.466381750851579
+33,scientific_peer_peer review_review_publishing,"[3, 6, 7, 9, 10, 14]",30,scientific_publishing_medical_journals_chatgpt,32,peer review_peer_review_reviewers_machine learning,0.4411543472038104
+32,peer review_peer_review_reviewers_machine learning,"[6, 9]",6,peer review_peer_review_reviewers_reviewer,9,machine learning_machine_ml_clinical_search,0.3983196050446923
+31,assessment_integrity_academic integrity_higher education_higher,"[8, 13, 15]",15,assessment_assessments_genai_authentic_grading,27,academic integrity_integrity_governance_higher education_higher,0.38114357504997426
+30,scientific_publishing_medical_journals_chatgpt,"[3, 7, 10, 14]",25,medical_journals_clinical_medicine_healthcare,24,scientific_publishing_scholarly_researchers_publishers,0.3744726283196728
+29,detection_plagiarism detection_text_plagiarism_generated,"[11, 16]",16,generated_detection_text_texts_generated text,11,plagiarism detection_detection_plagiarism_code_similarity,0.34433060390341264
+28,students_writing_academic writing_learning_education,"[0, 1, 2, 4, 5, 12]",23,education_learning_higher education_higher_students,26,writing_academic writing_english_efl_students,0.3380211867808861
+27,academic integrity_integrity_governance_higher education_higher,"[8, 13]",8,academic integrity_integrity_cheating_academic_misconduct,13,governance_higher education_institutional_ethical_higher,0.3330986925067383
+26,writing_academic writing_english_efl_students,"[0, 2, 12]",21,writing_academic writing_english_students_feedback,12,language_english_english language_language education_teachers,0.3109192539809363
+25,medical_journals_clinical_medicine_healthcare,"[10, 14]",10,medical_healthcare_patient_clinical_chatgpt,14,journals_medical_abstracts_journal_scientific,0.3001959867429167
+24,scientific_publishing_scholarly_researchers_publishers,"[3, 7]",3,publishing_scholarly_scientific_publishers_authorship,7,chatgpt_scientific_chatbots_scientific writing_text,0.2844790511207512
+23,education_learning_higher education_higher_students,"[1, 4, 5]",5,genai_generative_gai_generative genai_adoption,22,chatgpt_education_learning_students_educational,0.24506115464033698
+22,chatgpt_education_learning_students_educational,"[1, 4]",4,learning_education_educational_students_teachers,1,chatgpt_chatbots_education_students_learning,0.20017751523881577
+21,writing_academic writing_english_students_feedback,"[0, 2]",2,chatgpt_writing_academic writing_english_efl,0,writing_academic writing_feedback_tools_students,0.17996316939384382

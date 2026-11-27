@@ -1,0 +1,210 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}}
+
+\begin{document}
+
+\title{From Text Mining to Classroom Policy: A Dynamic BERTopic Analysis of AI-in-Research Scholarship Before and After ChatGPT}
+
+\author{\IEEEauthorblockN{Khac Thu}
+\IEEEauthorblockA{\textit{Faculty of Data Science and Artificial Intelligence}\\
+\textit{College of Technology, National Economics University}\\
+Hanoi, Vietnam}}
+
+\maketitle
+
+\begin{abstract}
+The public release of ChatGPT on 30 November 2022 made generative AI (GenAI) a writing and research tool for ordinary scholars. This paper asks how the scholarly literature \emph{about} AI in research and academic writing changed in response. We collected 4{,}012 English-language publications (2019--2025) with abstracts from OpenAlex and modelled them with BERTopic (MiniLM embeddings, UMAP, HDBSCAN, class-based TF-IDF) and dynamic topics over time. Annual output roughly doubled, from a stable 419--456 works per year (2019--2022) to 881 in 2023, and the open-access share rose from 80.4\% to 88.1\%. BERTopic recovered eight topics whose composition differs strongly between eras ($\chi^2(7)=725$, $p<10^{-100}$, Cram\'er's $V=0.43$). The largest gain is \emph{GenAI in education} (11.7\%\,$\rightarrow$\,43.3\% of each era's output), while \emph{machine translation/NLP} research shrinks (20.7\%\,$\rightarrow$\,5.2\%). A complementary dictionary analysis shows that risk vocabulary grew faster than opportunity vocabulary: mentions of critical-thinking/over-reliance rose $13\times$, integrity/plagiarism $7.8\times$, and hallucination $5.6\times$, against $1.5$--$3.4\times$ for efficiency, feedback, and language support. For novice researchers, the evidence describes a literature that has moved from building AI tools to governing their use. These are changes in published discourse, not causal effects of ChatGPT.
+\end{abstract}
+
+\begin{IEEEkeywords}
+generative AI, ChatGPT, BERTopic, dynamic topic modeling, scientometrics, academic writing, research integrity, OpenAlex
+\end{IEEEkeywords}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+Before late 2022, AI appeared in scholarly work mostly as a specialist instrument: parsers, translators, citation extractors, and image classifiers built and evaluated by computer scientists. ChatGPT changed who uses AI and for what. Within weeks, researchers were using a general-purpose chatbot to draft text, summarise literature, and write code. Journals then had to decide whether a language model could be an author~\cite{thorp2023,cope2023}. Commentaries quickly set out research priorities~\cite{vandis2023}, educational opportunities and risks~\cite{kasneci2023,cotton2024}, and multidisciplinary implications~\cite{dwivedi2023}. Others documented concrete failures such as fabricated references~\cite{alkaissi2023}, abstracts that fool reviewers~\cite{gao2023}, and detectors that are biased against non-native writers~\cite{liang2023detect}.
+
+Most of this evidence comes from individual opinion pieces, small surveys, or keyword counts. Much less is known about how the \emph{whole} body of scholarship on AI-in-research reorganised itself. Did new themes appear, did old ones fade, and did the conversation tilt towards opportunity or towards risk? Topic models are designed for this kind of question. Classical Latent Dirichlet Allocation (LDA)~\cite{blei2003} treats documents as bags of words, which struggles with short, jargon-dense abstracts. BERTopic~\cite{grootendorst2022} instead clusters contextual sentence embeddings, then labels each cluster with interpretable keywords. It also supports topic trajectories over time and has outperformed LDA in qualitative comparisons on short texts~\cite{egger2022}.
+
+This study applies BERTopic to OpenAlex~\cite{priem2022} records and answers three research questions:
+\begin{itemize}
+\item \textbf{RQ1 (Exploration).} How did the volume, openness, and disciplinary profile of publications about AI in academic research and writing evolve from 2019 to 2025?
+\item \textbf{RQ2 (Technique).} Which research themes does BERTopic identify, and how did their prevalence change before versus after ChatGPT's release?
+\item \textbf{RQ3 (Interpretation).} What do these shifts suggest about the opportunities and challenges of GenAI for novice researchers and first-time authors?
+\end{itemize}
+
+%======================================================================
+\section{Data and Method}
+%======================================================================
+\subsection{Data Collection and Screening}
+Records were retrieved from the OpenAlex \texttt{/works} API. The query was restricted to English-language works published between 1 January 2019 and 31 December 2025. It combined OpenAlex topics on academic writing and publishing, scholarly communication, AI in education, AI in healthcare and education, and NLP techniques with the AI concept filter. Abstracts are stored by OpenAlex as inverted indices and were reconstructed into plain text. We removed duplicate work IDs and works whose abstracts had fewer than 30 words. The final corpus has $N=4{,}012$ works (median abstract length 173 words): 2{,}371 articles, 596 conference papers, 371 reviews, 220 editorials, and 143 book chapters. Works dated on or before 30 November 2022 form the \emph{pre-ChatGPT} era ($n=1{,}707$), and later works form the \emph{post-ChatGPT} era ($n=2{,}305$).
+
+\subsection{BERTopic Pipeline}
+BERTopic~\cite{grootendorst2022} turns a corpus into topics in five modular steps (Fig.~\ref{fig:pipeline}).
+\textbf{(1) Embedding.} The title and abstract of each work are encoded with the sentence-transformer \texttt{all-MiniLM-L6-v2}~\cite{reimers2019,wang2020}. Each document becomes a unit-normalised 384-dimensional vector, so abstracts with similar meaning lie close together even when they use different words.
+\textbf{(2) Reduction.} UMAP~\cite{mcinnes2018} projects these vectors to 5 dimensions (cosine metric, 15 neighbours, $\text{min\_dist}=0$, seed 42) while preserving local neighbourhoods. This step is needed because density-based clustering degrades in high-dimensional spaces.
+\textbf{(3) Clustering.} HDBSCAN~\cite{campello2013} (minimum cluster size 25, minimum samples 10) finds dense regions of arbitrary shape and does not require the number of topics in advance. Documents in no dense region are labelled as outliers (topic $-1$) instead of being forced into a cluster.
+\textbf{(4) Representation.} All documents in cluster $c$ are concatenated into one ``class document''. Each term $t$ is then scored with class-based TF-IDF:
+\begin{equation}
+W_{t,c} = \mathrm{tf}_{t,c}\cdot\log\!\left(1+\frac{A}{f_t}\right),
+\end{equation}
+where $\mathrm{tf}_{t,c}$ is the frequency of $t$ in class $c$, $f_t$ its frequency across all classes, and $A$ the average number of words per class. The highest-scoring uni- and bi-grams (English stop-words removed, $\text{min\_df}=3$) become the topic's label.
+\textbf{(5) Dynamics.} The fitted topics are held fixed, and c-TF-IDF is recomputed inside 14 time bins (\texttt{topics\_over\_time}, with global and evolutionary tuning). This tracks how each topic's frequency and vocabulary drift.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.05cm, text width=2.38cm, fill=#1},
+  box/.default=white,
+  lab/.style={font=\scriptsize\itshape, text=black!60, align=center},
+  ar/.style={-{Stealth[length=4pt]}, thick}]
+\node[box=black!6] (d) {\textbf{OpenAlex corpus}\\4,012 titles + abstracts\\2019--2025};
+\node[box=blue!8, right=0.34cm of d] (e) {\textbf{1. Embed}\\all-MiniLM-L6-v2\\$\rightarrow$ 384-D vectors};
+\node[box=blue!8, right=0.34cm of e] (u) {\textbf{2. Reduce}\\UMAP, cosine\\$\rightarrow$ 5-D manifold};
+\node[box=blue!8, right=0.34cm of u] (h) {\textbf{3. Cluster}\\HDBSCAN (min 25)\\8 topics + outliers};
+\node[box=blue!8, right=0.34cm of h] (c) {\textbf{4. Represent}\\c-TF-IDF (1--2-grams)\\keywords per topic};
+\node[box=orange!12, right=0.34cm of c] (t) {\textbf{5. Over time}\\14 bins; era split\\at 30 Nov 2022};
+\foreach \a/\b in {d/e,e/u,u/h,h/c,c/t} \draw[ar] (\a) -- (\b);
+\node[lab, below=0.08cm of e] {semantic similarity};
+\node[lab, below=0.08cm of u] {keeps neighbourhoods};
+\node[lab, below=0.08cm of h] {no preset $k$; noise $=-1$};
+\node[lab, below=0.08cm of c] {human-readable labels};
+\node[lab, below=0.08cm of t] {trend + era comparison};
+\end{tikzpicture}
+\caption{BERTopic pipeline used in this study. Steps 1--3 decide \emph{which} documents belong together; step 4 explains \emph{what} each group is about; step 5 measures \emph{when} it is discussed.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Analyses and Checks}
+For RQ1 we count works per year and compare open-access (OA) shares and OpenAlex fields between eras. For RQ2 we compare each topic's share of its era's output, so that the larger post-ChatGPT corpus does not inflate the counts. A $\chi^2$ test on the topic$\times$era table (outliers excluded) measures whether topic composition depends on era. For RQ3, topics alone are too coarse to separate optimistic from critical framing, so we add a transparent dictionary analysis. We define ten regular-expression markers for opportunity and risk themes found in prior literature~\cite{kasneci2023,dwivedi2023,cotton2024,alkaissi2023} and compute the share of abstracts in each era that mention each marker. Each marker is tested with a $\chi^2$ test; all ten remain significant after Bonferroni correction ($\alpha=0.005$). Quality checks include the outlier rate (3.1\%), manual reading of the three most representative documents per topic, and inspection of top-cited works within each topic. All scripts, intermediate CSV files, and figure code are provided in the project repository.
+
+%======================================================================
+\section{Results}
+%======================================================================
+\subsection{RQ1: Volume, Openness, and Disciplinary Profile}
+Fig.~\ref{fig:volume} shows a step change rather than a gradual trend. Output was flat at 427, 444, 456, and 419 works for 2019--2022 (mean 437). It then jumped to 881 in 2023 (+110\% over 2022), followed by 810 in 2024 and 575 in 2025. The decline in 2025 should be read cautiously: OpenAlex indexing and abstract availability lag for recent works. Over the same period the corpus became more open. The OA share rose from 80.4\% to 88.1\% ($\chi^2(1)=43.8$, $p<10^{-10}$), matching the field's reliance on preprints and fast gold-OA journals.
+
+The disciplinary profile changed even more. Computer Science fell from 20.9\% to 5.4\% of each era's output, Medicine fell from 17.8\% to 12.3\%, and Social Sciences (including education and library science) rose from 61.3\% to 82.3\%. The leading venues changed accordingly. Before ChatGPT they were ACL, EMNLP, and NAACL. Afterwards they were \emph{Computers and Education: Artificial Intelligence}, \emph{Frontiers in Education}, and \emph{Education Sciences}. Only 0.4\% of pre-era abstracts mention ChatGPT, LLMs, or GenAI, against 46.8\% of post-era abstracts. Together with the venue change, this suggests that the post-2022 surge is driven mainly by new GenAI writing rather than by growth of the earlier research streams.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_volume.pdf}
+\caption{Publications per year (bars; the 2022 bar is split at 30 Nov) and open-access share (line). Output doubles in the first full year after ChatGPT.}
+\label{fig:volume}
+\end{figure}
+
+\subsection{RQ2: Research Themes and Their Shift}
+BERTopic produced eight topics plus 126 outliers (Table~\ref{tab:topics}). T0, the largest cluster (1{,}692 works), gathers papers on journals, peer review, editors, and manuscript submission, i.e., the publishing system itself. T1 (1{,}199) concerns GenAI in teaching and higher education. T2 (472) is classical computational linguistics such as machine translation, parsing, and low-resource languages. T4 (124) collects LLM question-answering and retrieval-augmented generation (RAG), including medical exam benchmarks~\cite{kung2023,singhal2023}. The remaining topics cover clinical AI (T3), medical imaging (T5), and precision medicine (T6). T7 is a small cluster of Indonesian-language abstracts, which we discuss as a data-quality finding below.
+
+\begin{table}[t]
+\centering
+\caption{BERTopic Topics, Top c-TF-IDF Terms, and Share of Each Era's Output}
+\label{tab:topics}
+\setlength{\tabcolsep}{2.5pt}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{3.0cm} r r r@{}}
+\toprule
+Topic & Top terms (c-TF-IDF) & $n$ & Pre\,\% & Post\,\% \\
+\midrule
+T0 Publishing & journals, peer review, editors, scholarly, manuscripts & 1692 & 48.7 & 37.4\\
+T1 Education & educational, teaching, genai, higher education, literacy & 1199 & 11.7 & \textbf{43.3}\\
+T2 MT / NLP & machine translation, multilingual, parsing, low resource & 472 & 20.7 & 5.2\\
+T3 Clinical AI & ai healthcare, surgical, medical devices, liability & 170 & 6.8 & 2.3\\
+T4 LLM QA / RAG & answers, rag, retrieval, bard, augmented generation & 124 & 0.5 & \textbf{5.0}\\
+T5 Imaging & medical image, radiologists, chest, auc & 109 & 4.5 & 1.4\\
+T6 Precision med. & personalized medicine, genomic, drug discovery & 66 & 2.5 & 1.0\\
+T7 Indonesian & dan, yang, ini, dalam, guru, mahasiswa & 54 & 0.7 & 1.8\\
+$-1$ Outliers & -- & 126 & 3.9 & 2.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Topic composition depends strongly on era ($\chi^2(7)=725$, $p<10^{-100}$, Cram\'er's $V=0.43$). Fig.~\ref{fig:trend} shows the trajectories. T1 was already growing before ChatGPT (4.4\% in 2019 to 21.7\% in 2022), reflecting earlier AI-in-education work. It then accelerated to 56.7\% of all 2024 works. T2 declined steadily from 29.3\% to 2.4\%. This decline begins in 2021, so it cannot be attributed to ChatGPT alone, but it continues afterwards. T4 is the clearest sign of something new: it was almost absent before 2023 (under 1\% per year) and reached 6.5\% in 2023. T0 dips while GenAI-in-education dominates (25.1\% in 2024) and rebounds in 2025 (53.0\%). One possible explanation is that GenAI questions (disclosure, AI-assisted review, authorship) are being absorbed into the mainstream publishing conversation, but the present data cannot settle this.
+
+Fig.~\ref{fig:era} summarises the change as percentage-point (pp) differences between eras. The literature moved \emph{towards} education (+31.6\,pp) and LLM applications (+4.5\,pp). It moved \emph{away from} machine translation/NLP ($-$15.5\,pp), the publishing-system cluster ($-$11.3\,pp), and clinical and imaging AI ($-$4.5 and $-$3.0\,pp). In short, the field shifted from \emph{building} language technology to \emph{using and regulating} it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_topic_trend.pdf}
+\caption{Yearly share of the four most dynamic topics. GenAI-in-education (T1) overtakes the publishing cluster (T0) after 2022, while machine translation/NLP (T2) fades.}
+\label{fig:trend}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_era_shift.pdf}
+\caption{Topic share of each era's output, pre- vs.\ post-ChatGPT, sorted by change in percentage points (pp). Shares are normalised within era, so the larger post-ChatGPT corpus does not inflate the counts.}
+\label{fig:era}
+\end{figure}
+
+\subsection{RQ3: Opportunities and Challenges for Novice Researchers}
+Fig.~\ref{fig:markers} reports the dictionary markers. Every marker increased after ChatGPT, which is expected for a fast-growing topic. Risk markers, however, rose much faster than opportunity markers. The largest relative increases are \emph{critical thinking / over-reliance} (0.6\%\,$\rightarrow$\,7.8\%, $\times$13.3), \emph{integrity / plagiarism} (1.2\%\,$\rightarrow$\,9.2\%, $\times$7.8), and \emph{hallucination / accuracy} (1.0\%\,$\rightarrow$\,5.6\%, $\times$5.6). In absolute terms, \emph{ethics} (22.0\%) and \emph{policy / guidelines} (20.1\%) are now mentioned in roughly one post-ChatGPT abstract in five. Opportunity markers also grew: \emph{efficiency / productivity} reached 16.1\% ($\times$2.1) and \emph{feedback} 11.1\% ($\times$3.4). Mentions of EFL and non-native writers tripled but remain rare (2.8\%).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_markers.pdf}
+\caption{Share of abstracts mentioning opportunity and risk markers, by era. Labels give the post/pre ratio. All differences: $\chi^2$ test, $p<0.001$.}
+\label{fig:markers}
+\end{figure}
+
+Read alongside the topic results, these markers point to three implications for first-time authors.
+\emph{(i) The tool is legitimate, but conditions apply.} The most-cited post-ChatGPT papers in T0 and T1 ask whether AI can help scientific writing and teaching, not whether it should be banned. Efficiency and feedback are the most commonly claimed benefits. Language support, which is often cited as the main equity argument for non-native authors, is present but thinly studied. This matters because detectors themselves can penalise such writers~\cite{liang2023detect}.
+\emph{(ii) Accuracy is now the author's responsibility.} The fast growth of hallucination vocabulary matches documented cases of fabricated references~\cite{alkaissi2023}. A novice, who is least able to recognise a plausible but false citation, carries the full risk.
+\emph{(iii) Rules are being written now.} Policy, ethics, authorship, and disclosure vocabulary have all at least doubled. This matches publisher and COPE positions that AI cannot be an author and that its use must be disclosed~\cite{thorp2023,cope2023}. Novices therefore enter a field whose norms are still changing, and must check the current policy of their target venue.
+
+From these findings we derive a simple working rule for novice authors: \emph{verify} every AI-suggested fact and reference against the primary source, \emph{disclose} the tool, version, and role, and \emph{own} the final text, since accountability cannot be delegated.
+
+%======================================================================
+\section{Discussion and Limitations}
+%======================================================================
+The three analyses tell a consistent story. The volume, venue, and field shifts (RQ1), the topic shifts (RQ2), and the risk-heavy vocabulary (RQ3) all show that after 2022 the AI-in-research literature changed audience. It moved from NLP engineers to educators, editors, and policy-makers, and its central question changed from ``how do we build it?'' to ``how should we use it?''. This agrees with qualitative accounts of the post-ChatGPT debate~\cite{vandis2023,dwivedi2023}. The contribution here is to show the shift at corpus scale, with reproducible measures.
+
+Several limitations bound these conclusions. \emph{First}, the design is descriptive. The era split coincides with ChatGPT's release, but the T1 and T2 trends had begun earlier, so we claim association, not causation. \emph{Second}, the corpus reflects the OpenAlex query: works without indexed abstracts are excluded, and the topic filters shape which communities appear. The low 2025 count probably reflects indexing lag. \emph{Third}, one BERTopic run with one seed gives one partition. T0 is broad (42\% of works), and the topic count is sensitive to HDBSCAN's minimum cluster size. T7 shows that the language filter let some Indonesian abstracts through; these form a separate cluster and do not contaminate the English topics, but a dedicated language-detection step would be cleaner. \emph{Fourth}, the dictionary markers are simple regular expressions. They count mentions, not stance: an abstract that \emph{rejects} hallucination concerns still matches. Future work should test robustness across seeds and cluster sizes, add multilingual embeddings, and use stance classification to separate endorsement from critique.
+
+%======================================================================
+\section{Conclusion}
+%======================================================================
+Using BERTopic on 4{,}012 OpenAlex abstracts, we found that scholarship on AI in academic research doubled in volume after ChatGPT. It moved from computer-science venues to education and publishing venues, and its topic structure changed substantially ($V=0.43$): GenAI in education rose from 12\% to 43\% of output while machine translation/NLP fell from 21\% to 5\%. Risk vocabulary such as over-reliance, integrity, and hallucination grew three to six times faster than opportunity vocabulary. For novice researchers, the literature points to a usable but strictly conditioned tool: verify, disclose, and take ownership.
+
+\section*{Data and Code Availability}
+Data were retrieved from the public OpenAlex API (\url{https://api.openalex.org/works}). The cleaned corpus, topic assignments, BERTopic training script, and the script that produces every figure and statistic in this paper (\texttt{paper\_ieee/make\_figures.py}) are included in the project repository.
+
+\section*{Use of Generative AI}
+Generative AI assistants were used for code drafting and language editing. All analyses were executed, and all numbers checked, against the project data by the author, who takes full responsibility for the content.
+
+\begin{thebibliography}{00}
+\bibitem{thorp2023} H.~H. Thorp, ``ChatGPT is fun, but not an author,'' \textit{Science}, vol.~379, no.~6630, p.~313, 2023.
+\bibitem{cope2023} Committee on Publication Ethics, ``Authorship and AI tools: COPE position statement,'' 2023. [Online]. Available: \url{https://publicationethics.org/cope-position-statements/ai-author}
+\bibitem{vandis2023} E.~A.~M. van Dis, J.~Bollen, W.~Zuidema, R.~van Rooij, and C.~L. Bockting, ``ChatGPT: Five priorities for research,'' \textit{Nature}, vol.~614, no.~7947, pp.~224--226, 2023.
+\bibitem{kasneci2023} E.~Kasneci \textit{et al.}, ``ChatGPT for good? On opportunities and challenges of large language models for education,'' \textit{Learn. Individ. Differ.}, vol.~103, Art.~no.~102274, 2023.
+\bibitem{cotton2024} D.~R.~E. Cotton, P.~A. Cotton, and J.~R. Shipway, ``Chatting and cheating: Ensuring academic integrity in the era of ChatGPT,'' \textit{Innov. Educ. Teach. Int.}, vol.~61, no.~2, pp.~228--239, 2024.
+\bibitem{dwivedi2023} Y.~K. Dwivedi \textit{et al.}, ```So what if ChatGPT wrote it?' Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy,'' \textit{Int. J. Inf. Manage.}, vol.~71, Art.~no.~102642, 2023.
+\bibitem{alkaissi2023} H.~Alkaissi and S.~I. McFarlane, ``Artificial hallucinations in ChatGPT: Implications in scientific writing,'' \textit{Cureus}, vol.~15, no.~2, Art.~no.~e35179, 2023.
+\bibitem{gao2023} C.~A. Gao \textit{et al.}, ``Comparing scientific abstracts generated by ChatGPT to real abstracts with detectors and blinded human reviewers,'' \textit{npj Digit. Med.}, vol.~6, Art.~no.~75, 2023.
+\bibitem{liang2023detect} W.~Liang, M.~Yuksekgonul, Y.~Mao, E.~Wu, and J.~Zou, ``GPT detectors are biased against non-native English writers,'' \textit{Patterns}, vol.~4, no.~7, Art.~no.~100779, 2023.
+\bibitem{blei2003} D.~M. Blei, A.~Y. Ng, and M.~I. Jordan, ``Latent Dirichlet allocation,'' \textit{J. Mach. Learn. Res.}, vol.~3, pp.~993--1022, 2003.
+\bibitem{grootendorst2022} M.~Grootendorst, ``BERTopic: Neural topic modeling with a class-based TF-IDF procedure,'' arXiv:2203.05794, 2022.
+\bibitem{egger2022} R.~Egger and J.~Yu, ``A topic modeling comparison between LDA, NMF, Top2Vec, and BERTopic to demystify Twitter posts,'' \textit{Front. Sociol.}, vol.~7, Art.~no.~886498, 2022.
+\bibitem{priem2022} J.~Priem, H.~Piwowar, and R.~Orr, ``OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts,'' arXiv:2205.01833, 2022.
+\bibitem{reimers2019} N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \textit{Proc. EMNLP-IJCNLP}, 2019, pp.~3982--3992.
+\bibitem{wang2020} W.~Wang, F.~Wei, L.~Dong, H.~Bao, N.~Yang, and M.~Zhou, ``MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers,'' in \textit{Adv. Neural Inf. Process. Syst.}, vol.~33, 2020, pp.~5776--5788.
+\bibitem{mcinnes2018} L.~McInnes, J.~Healy, and J.~Melville, ``UMAP: Uniform manifold approximation and projection for dimension reduction,'' arXiv:1802.03426, 2018.
+\bibitem{campello2013} R.~J.~G.~B. Campello, D.~Moulavi, and J.~Sander, ``Density-based clustering based on hierarchical density estimates,'' in \textit{Proc. PAKDD}, LNCS vol.~7819, 2013, pp.~160--172.
+\bibitem{kung2023} T.~H. Kung \textit{et al.}, ``Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models,'' \textit{PLOS Digit. Health}, vol.~2, no.~2, Art.~no.~e0000198, 2023.
+\bibitem{singhal2023} K.~Singhal \textit{et al.}, ``Large language models encode clinical knowledge,'' \textit{Nature}, vol.~620, pp.~172--180, 2023.
+\end{thebibliography}
+
+\end{document}
