@@ -129,7 +129,7 @@ for i, r in p2.iterrows():
     if i:
         ax.annotate("", xy=(x + 0.01, 0.55), xytext=(x - 0.04, 0.55), arrowprops={"arrowstyle": "->", "color": INK2})
         ax.text(x - 0.015, 0.12, f"-{r.removed:,}", ha="center", fontsize=8, color=INK2)
-ax.set_title("P1. Data preparation: from raw snapshot to analysis set", loc="left", fontsize=11)
+ax.set_title("Data preparation: from raw snapshot to analysis set", loc="left", fontsize=11)
 fig.tight_layout(); fig.savefig(FIG / "P1_cleaning_flow.png", dpi=200); plt.close(fig)
 
 # P2 missingness
@@ -139,7 +139,7 @@ ax.barh(q.column, q["missing_%"], color=[BLUE if u != "not used" else GREY for u
 for y, v in enumerate(q["missing_%"]):
     ax.text(v + 1, y, f"{v:.1f}%", va="center", fontsize=8, color=INK)
 ax.set_xlim(0, 105); ax.set_xlabel("Missing or empty values (% of 3,224,635 papers)")
-ax.set_title("P2. Missing values per column (blue = used in analysis)", loc="left", fontsize=11)
+ax.set_title("Missing values per column (blue = used in analysis)", loc="left", fontsize=11)
 fig.tight_layout(); fig.savefig(FIG / "P2_missing_values.png", dpi=200); plt.close(fig)
 
 # P3 validation
@@ -151,6 +151,6 @@ for i, r in p4.iterrows():
     ax.text(i, max(r.official_arxiv_stats, r.this_dataset_clean) / 1000 + 4, f"{r['match_%']:.1f}%", ha="center", fontsize=8, color=INK)
 ax.set_xticks(x, p4.year); ax.set_ylabel("Papers per year (thousands)")
 ax.legend(frameon=False, fontsize=8, loc="upper left")
-ax.set_title("P3. Validation: dataset vs arXiv's official yearly counts", loc="left", fontsize=11)
+ax.set_title("Validation: dataset vs arXiv's official yearly counts", loc="left", fontsize=11)
 fig.tight_layout(); fig.savefig(FIG / "P3_validation.png", dpi=200); plt.close(fig)
 print("done")

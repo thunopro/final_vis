@@ -48,7 +48,7 @@ Paper: `paper/main.tex`. Slides: `slides/slides.tex`. Compile both with `tectoni
 | 1 Profiling & preparation | `src/12_profiling_preparation.py` | P1 cleaning flow, P2 missing values, P3 validation vs official counts; tables P1–P4; `data/processed/arxiv_clean.parquet` (1,983,132 papers) |
 | 2 EDA | `src/13_eda.py` | E1 monthly total, E2 seasonality, E3 field composition, E4 distributions, E5 by field; tables E1–E3 |
 | 3 Technique | `src/14_technique_diagram.py` | D1 technique diagram (overview, study windows, worked example) |
-| 4 Results | `src/17_rq_volume_fields_authors.py` | Q1a–Q1b (RQ1), Q2a–Q2c (RQ2), Q3a–Q3b (RQ3), S1 six-indicator synthesis; tables Q1a–Q3b, S1 |
+| 4 Results | `src/17_rq_volume_fields_authors.py` | Q1a–Q1b (RQ1), Q2a–Q2c (RQ2), Q3a–Q3b (RQ3), S1 six-indicator synthesis; tables Q1a–Q3b, Q1c (window growth by field), Q2e (all categories ranked by growth), S1 |
 
 Written notes: `notes/EDA_NOTES.md` (Describe → Notice → Limit → Check), `notes/00_PROJECT_LOG.md` (decisions by date).
 

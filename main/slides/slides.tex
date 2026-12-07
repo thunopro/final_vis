@@ -1,8 +1,8 @@
 \documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
-% Talk built around the research questions: each RQ is stated on its own slide, then answered by tables.
-% Tables are generated from outputs/tables/*.csv by make_tables.py (no hand-typed numbers).
-% Type: Lato Black (headlines, numbers) + Lato Medium (text). Colour: white ground, ink, slate;
-% pale yellow tint = after ChatGPT; yellow slab = the key number of the slide.
+% Data Visualisation defence. Each RQ is stated, then answered with charts (headline = the answer);
+% one summary table at the end. Tables come from make_tables.py, figures from make_slide_figs.py.
+% Type: Lato Black + Lato Medium. Colour: white ground, ink, slate; yellow slab = key number;
+% pale yellow tint = after ChatGPT. Chart colours: blue/green/orange/gold = fields only.
 \usepackage{fontspec}
 \setsansfont{Lato}[UprightFont=* Medium, BoldFont=* Black, ItalicFont=* Medium Italic, BoldItalicFont=* Black Italic, Numbers={Lining,Monospaced}]
 \newfontfamily\light{Lato Light}
@@ -12,9 +12,9 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{adjustbox}
-\newcommand{\fittable}[1]{\adjustbox{max width=\linewidth}{#1}}
 \usepackage{tikz}
 \graphicspath{{fig/}{../outputs/figures/}}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
 
 \definecolor{ink}{HTML}{101418}
 \definecolor{slate}{HTML}{5b6573}
@@ -27,23 +27,22 @@
 \setbeamercolor{normal text}{fg=ink,bg=white}
 \setbeamercolor{frametitle}{fg=ink}
 \setbeamercolor{structure}{fg=ink}
-\setbeamerfont{frametitle}{size=\fontsize{19}{22}}
+\setbeamerfont{frametitle}{size=\fontsize{17}{20}}
 \setbeamersize{text margin left=0.9cm,text margin right=0.9cm}
 \newcommand{\rqtag}{}
-\setbeamertemplate{frametitle}{\vspace{0.45cm}\ifx\rqtag\empty\vspace{0.1cm}\else{\normalsize\color{cblue}\rqtag}\par\vspace{0.08cm}\fi\parbox{\textwidth}{\raggedright\bfseries\insertframetitle}\par\vspace{0.1cm}}
+\setbeamertemplate{frametitle}{\vspace{0.4cm}\ifx\rqtag\empty\vspace{0.1cm}\else{\normalsize\color{cblue}\rqtag}\par\vspace{0.06cm}\fi\parbox{\textwidth}{\raggedright\bfseries\insertframetitle}\par\vspace{0.05cm}}
 \setbeamertemplate{footline}{%
  \begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=south east,inner sep=0,text=slate] at ([xshift=-0.9cm,yshift=0.35cm]current page.south east){\fontsize{7.5}{9}\selectfont\insertframenumber};
+  \node[anchor=south east,inner sep=0,text=slate] at ([xshift=-0.9cm,yshift=0.3cm]current page.south east){\fontsize{7.5}{9}\selectfont\insertframenumber};
  \end{tikzpicture}}
 \newcommand{\RQ}[2]{\textbf{#1}\quad #2}
 \newcommand{\slab}[1]{\colorbox{hi}{\strut\,\bfseries #1\,}}
 \newcommand{\fignote}[1]{{\footnotesize\color{slate}#1}}
-\newcommand{\tablefont}{\fontsize{11}{15}\selectfont}
-\renewcommand{\arraystretch}{1.25}
-\setlength{\tabcolsep}{7pt}
-\newcommand{\legend}{\fignote{\colorbox{tint}{\strut\;after ChatGPT\;}\quad \slab{key number}\quad *2026 = January--September}}
+\newcommand{\answer}[2]{\colorbox{hi}{\strut\bfseries\,Answer #1\,}\;{\normalsize #2}}
+\newcommand{\fittable}[1]{\adjustbox{max width=\linewidth}{#1}}
+% one chart, as large as the slide allows
+\newcommand{\chart}[2][6.0cm]{\begin{center}\includegraphics[height=#1,width=\linewidth,keepaspectratio]{#2}\end{center}}
 
-% section opener: the research question, large
 \newcommand{\rqslide}[3]{%
 {\renewcommand{\rqtag}{}
 \begin{frame}
@@ -55,142 +54,159 @@
 
 \begin{document}
 
-% 1 ==================================================================
+% ---------------------------------------------------------------- opening
 {\setbeamertemplate{footline}{}
 \begin{frame}
-\vspace{1.1cm}
-{\fontsize{40}{42}\selectfont\bfseries arXiv after ChatGPT}\\[0.35cm]
-{\fontsize{17}{21}\selectfont\light Volume, fields and authors of 1.98 million papers, 2016–2026}\\[1.6cm]
+\vspace{1.0cm}
+{\fontsize{34}{38}\selectfont\bfseries Research on arXiv\\ before and after ChatGPT}\\[0.35cm]
+{\fontsize{17}{21}\selectfont\light Volume, fields and authorship of 1.98 million papers, Dec 2016 – Sep 2026}\\[1.3cm]
 {\normalsize\bfseries Nguyễn Khắc Thụ}\\[0.1cm]
 {\small\color{slate} 11248480 \quad AI 66A \quad Data Visualisation, National Economics University}
 \end{frame}}
 
-% 2 ==================================================================
 \begin{frame}{Three research questions}
 \vspace{0.4cm}
-\renewcommand{\arraystretch}{1.6}
-\begin{tabular}{@{}p{1.4cm}p{2.3cm}p{9.6cm}@{}}
-\textcolor{cblue}{\bfseries\Large RQ1} & {\Large\bfseries Volume} & {\Large\mdseries\fontsize{14}{17}\selectfont How did the number of new arXiv papers change after ChatGPT?}\\
-\textcolor{cblue}{\bfseries\Large RQ2} & {\Large\bfseries Fields} & {\Large\mdseries\fontsize{14}{17}\selectfont How did the mix of fields and categories, including cross-listing, change?}\\
-\textcolor{cblue}{\bfseries\Large RQ3} & {\Large\bfseries Authors} & {\Large\mdseries\fontsize{14}{17}\selectfont How did the number of authors per paper change?}\\
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}p{1.4cm}p{2.3cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
+\textcolor{cblue}{\bfseries\Large RQ1} & {\Large\bfseries Volume} & {\fontsize{14}{17}\selectfont How did the number of new arXiv papers change after ChatGPT?}\\
+\textcolor{cblue}{\bfseries\Large RQ2} & {\Large\bfseries Fields} & {\fontsize{14}{17}\selectfont How did the mix of fields and categories, including cross-listing, change?}\\
+\textcolor{cblue}{\bfseries\Large RQ3} & {\Large\bfseries Authors} & {\fontsize{14}{17}\selectfont How did the number of authors per paper change?}\\
 \end{tabular}\\[0.6cm]
-\fignote{ChatGPT was released on 30 Nov 2022. We compare 36 months before with 36 months after, on every arXiv paper.}
+\fignote{ChatGPT released 30 Nov 2022. Descriptive comparison of 36 months before and 36 months after, on every arXiv paper. No causal claim.}
 \end{frame}
 
-% 3 ==================================================================
-\begin{frame}{Data and method}
-\vspace{0.2cm}
-\renewcommand{\arraystretch}{1.3}
-{\fontsize{10}{13}\selectfont
-\begin{tabular}{@{}p{2.6cm}p{10.6cm}@{}}
-\toprule
-\bfseries Data & arXiv Dataset (Cornell University, CC0), snapshot Oct 2026: 3,224,635 records\\
-\bfseries Cleaning & remove 93 duplicates and 6,093 withdrawn papers, keep Dec 2016 -- Sep 2026: \textbf{1,983,132 papers}\\
-\bfseries Check & yearly counts match arXiv's official statistics: 99.8--100.3\%\\
-\bfseries Windows & before Dec 2019 -- Nov 2022 \quad vs \quad after Dec 2022 -- Nov 2025 (36 months each, same calendar months)\\
-\bfseries Measures & papers per month, field shares (\%), cross-listed (\%), authors per paper\\
-\bfseries Statistics & counts, \%, percentage points (pp), median, Mann--Whitney U test\\
-\bottomrule
-\end{tabular}}
-\end{frame}
-
-% 4 ==================================================================
-\begin{frame}{Method: monthly series, compared in equal 36-month windows}
-\vspace{0.1cm}
-\centering
-\includegraphics[width=0.84\linewidth]{D1_technique_diagram.pdf}
-\end{frame}
-
-% ================= RQ1 =================
-\rqslide{RQ1}{Volume}{How did the number of new arXiv papers change after ChatGPT?}
-
-\renewcommand{\rqtag}{\RQ{RQ1 Volume}{How did the number of new papers change?}}
-\begin{frame}{Growth fell to 2\% in 2021--22, then rose to 16.5\% a year}
-\vspace{0.1cm}
+% ---------------------------------------------------------------- part 1: profiling and preparation
+\begin{frame}{Preparation: 3.2 million records become 1.98 million papers}
+\chart[2.6cm]{P1_cleaning_flow.png}
+\vspace{-0.3cm}
 \begin{columns}[c]
-\column{0.5\textwidth}
-{\fontsize{9.5}{11}\selectfont\renewcommand{\arraystretch}{1.0}\input{tables/rq1_years}}
-\column{0.42\textwidth}
-{\color{slate}Before ChatGPT}\\
-{\fontsize{22}{24}\selectfont\bfseries\textcolor{corange}{+1.9\% \;+2.4\%}}\\[0.1cm]
-{\small\color{slate}2021, 2022}\\[0.5cm]
-{\color{slate}After ChatGPT}\\
-{\fontsize{22}{24}\selectfont\bfseries +12.5\% \;\slab{+16.5\%}}\\[0.1cm]
-{\small\color{slate}2023, 2024 and 2025}
+\column{0.52\textwidth}
+\includegraphics[width=\linewidth]{P2_missing_values.png}
+\column{0.44\textwidth}\small
+Columns we use have \textbf{no missing values}.\\[0.2cm]
+{\color{slate}Kept as real: 5,001 papers with more than 100 authors (physics collaborations).\\[0.1cm]
+Limit: withdrawn papers found by text, so a few may remain.}
 \end{columns}
 \end{frame}
 
-\begin{frame}{After ChatGPT: 5,100 more papers every month}
-\vspace{0.3cm}
-\centering
-{\tablefont\fittable{\input{tables/rq1_windows}}}\\[0.35cm]
-\raggedright
-{\large\bfseries Answer RQ1.}\;{\large Volume re-accelerated: +33.8\% between windows, and 29,532 papers a month in 2026.}\\[0.3cm]
-\legend
+\begin{frame}{Validation: our counts match arXiv's statistics (99.8--100.3\%)}
+\chart[6.2cm]{P3_validation.png}
+\fignote{Source: arXiv monthly submission statistics (arxiv.org/stats), 2017--2025.}
 \end{frame}
 
-% ================= RQ2 =================
+% ---------------------------------------------------------------- part 2: EDA
+\begin{frame}{EDA: steady growth, a quiet January, a busy October}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\includegraphics[width=\linewidth]{E1_monthly_total.png}\\
+\fignote{Grey: monthly papers. Line: 12-month moving average.}
+\column{0.48\textwidth}
+\includegraphics[width=\linewidth]{E2_seasonality.png}\\
+\fignote{So we compare windows with the same calendar months.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{EDA: author counts are very skewed, and fields differ}
+\chart[3.0cm]{E4_distributions.png}
+\chart[2.9cm]{E5_by_field.png}
+\vspace{-0.4cm}
+\fignote{Median 3 authors, mean 5.3, maximum 3,435. So we report medians and shares, field by field.}
+\end{frame}
+
+% ---------------------------------------------------------------- part 3: technique
+\begin{frame}{Technique (Family D): from raw records to three answers}
+\chart[6.4cm]{D1a_pipeline.png}
+\end{frame}
+
+\begin{frame}{Equal 36-month windows, and one paper as an example}
+\vspace{-0.2cm}
+\chart[3.0cm]{D1b_windows.png}
+\vspace{-0.55cm}
+\chart[3.0cm]{D1c_example.png}
+\vspace{-0.4cm}
+\fignote{Statistics: counts, \% with denominators, percentage points, median, Mann--Whitney U test on monthly values.}
+\end{frame}
+
+% ---------------------------------------------------------------- part 4: results
+\rqslide{RQ1}{Volume}{How did the number of new arXiv papers change after ChatGPT?}
+
+\renewcommand{\rqtag}{\RQ{RQ1 Volume}{How did the number of new papers change?}}
+\begin{frame}{Growth slowed to 2\% in 2021--22, then reached 16.5\%}
+\chart[6.2cm]{Q1a_yearly_papers.png}
+\end{frame}
+
+\begin{frame}{Papers per month: 15,110 before, 20,211 after}
+\chart[4.5cm]{Q1b_monthly_windows.png}
+\answer{RQ1}{Volume kept growing: \textbf{+33.8\%} after ChatGPT vs \textbf{+30.7\%} in the window before.}\\[0.1cm]
+\fignote{\hspace{2.1cm}The new part is the jump after the 2021--22 slowdown. Mann--Whitney $p<0.001$.}
+\end{frame}
+
 \rqslide{RQ2}{Fields}{How did the mix of fields and categories, including cross-listing, change?}
 
 \renewcommand{\rqtag}{\RQ{RQ2 Fields}{How did the mix of fields and categories change?}}
-\begin{frame}{Computer science grew to nearly half of arXiv}
-\vspace{0.4cm}
-\centering
-{\tablefont\fittable{\input{tables/rq2_fields}}}\\[0.35cm]
-\raggedright\legend
+\begin{frame}{CS rose from 21\% to 48\% of papers, at its old pace}
+\chart[5.4cm]{Q2a_field_mix.png}
+\fignote{CS papers grew +74\% in the window before ChatGPT and +73\% in the window after.}
 \end{frame}
 
-\begin{frame}{AI categories grew fastest}
-\vspace{0.2cm}
-\centering
-{\fontsize{10}{13}\selectfont\renewcommand{\arraystretch}{1.12}\fittable{\input{tables/rq2_categories}}}\\[0.3cm]
-\raggedright\fignote{Papers in the 36-month window before and after ChatGPT. Top: largest gains in share; bottom: largest losses.}
+\begin{frame}{Inside CS, AI categories gained the most share}
+\chart[5.4cm]{Q2b_category_change.png}
+\fignote{Of the 70 categories with at least 2,000 papers before, the 11 fastest-growing are all CS, led by cs.AI (+166\%) and cs.CL (+125\%).}
 \end{frame}
 
-\begin{frame}{Fewer papers now span several categories}
-\vspace{0.4cm}
-\centering
-{\tablefont\fittable{\input{tables/rq2_cross}}}\\[0.35cm]
-\raggedright
-{\large\bfseries Answer RQ2.}\;{\large CS kept rising, growth moved into AI categories, and cross-listing fell in every field.}\\[0.3cm]
-\legend
+\begin{frame}{Cross-listing has fallen since 2024, in every field}
+\chart[4.4cm]{Q2c_crosslisting.png}
+\answer{RQ2}{CS kept its pace; growth went into AI categories; less cross-listing.}\\[0.1cm]
+\fignote{\hspace{2.1cm}Same months, Jan--Sep: 54.4\% cross-listed in 2025, 50.9\% in 2026.}
 \end{frame}
 
-% ================= RQ3 =================
 \rqslide{RQ3}{Authors}{How did the number of authors per paper change?}
 
 \renewcommand{\rqtag}{\RQ{RQ3 Authors}{How did the number of authors per paper change?}}
-\begin{frame}{Teams of 4--9 authors became the most common; single authors returned in 2026}
-\vspace{0.4cm}
-\centering
-{\tablefont\fittable{\input{tables/rq3_teams}}}\\[0.35cm]
-\raggedright\legend
+\begin{frame}{Teams of 4--9 authors are now the most common}
+\chart[6.2cm]{Q3a_team_size.png}
 \end{frame}
 
-\begin{frame}{By field: large CS teams doubled, single authors rose everywhere}
-\vspace{0.3cm}
-\centering
-{\fontsize{10}{12}\selectfont\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{6pt}\fittable{\input{tables/rq3_fields}}}\\[0.3cm]
-\raggedright
-\vspace{-0.1cm}{\large\bfseries Answer RQ3.}\;{\large Teams grew (median 3 $\rightarrow$ 4, Mann--Whitney $p<0.001$) and split: big CS teams rose, single authors came back.}
+\begin{frame}{Large CS teams tripled; single authors rebounded}
+\chart[4.2cm]{Q3b_solo_and_large_teams.png}
+\answer{RQ3}{Teams grew (median 3 $\rightarrow$ 4): more large CS teams; more single authors in 2026.}\\[0.1cm]
+\fignote{\hspace{2.1cm}Same months, Jan--Sep: 10.8\% in 2025 vs 14.8\% in 2026.}
 \end{frame}
 
-% ================= Answers =================
+% ---------------------------------------------------------------- synthesis and conclusion
 \renewcommand{\rqtag}{}
+\begin{frame}{Synthesis: what sped up, carried on, or reversed}
+\chart[6.4cm]{S1_six_indicators.png}
+\end{frame}
+
 \begin{frame}{Answers to the three research questions}
 \vspace{0.1cm}
-\renewcommand{\arraystretch}{1.2}
-{\fontsize{10}{13}\selectfont
-\begin{tabular}{@{}p{1.1cm}p{5.4cm}p{7.2cm}@{}}
-\toprule
- & \bfseries Answer & \bfseries Key numbers (before $\rightarrow$ after)\\
-\midrule
-\textcolor{cblue}{\bfseries RQ1} & Submissions re-accelerated & growth 2\% $\rightarrow$ 12--17\% a year;\newline 15,110 $\rightarrow$ \slab{20,211} papers a month\\
-\textcolor{cblue}{\bfseries RQ2} & CS kept rising; AI categories grew fastest; cross-listing fell & CS 35\% $\rightarrow$ \slab{48\%} (2022--26);\newline cs.AI +166\%, cs.CL +125\%;\newline cross-listed 55.7\% $\rightarrow$ 50.9\%\\
-\textcolor{cblue}{\bfseries RQ3} & Bigger teams, and more single authors in 2026 & median 3 $\rightarrow$ \slab{4} authors;\newline CS 10+ authors 2.4\% $\rightarrow$ 5.6\%;\newline single author 10.9\% $\rightarrow$ 14.8\%\\
-\bottomrule
-\end{tabular}}\\[0.35cm]
-\fignote{Limits: descriptive, not causal; arXiv only (about 7\% of world output); 2026 covers January--September.}
+\centering
+{\fontsize{11}{14}\selectfont\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{9pt}\fittable{\input{tables/answers}}}\\[0.3cm]
+\raggedright\fignote{Windows of 36 months; *2026 covers Dec 2025 -- Sep 2026. \colorbox{tint}{\strut after ChatGPT} \quad \slab{key change}}
+\end{frame}
+
+\begin{frame}{Limits and sources}
+\begin{columns}[T]
+\column{0.48\textwidth}
+{\bfseries What this study cannot say}\\[0.25cm]
+\small
+\textbf{Cause.} Post-COVID recovery, AI funding and moderation also changed.\\[0.15cm]
+\textbf{All of science.} arXiv holds about 6.9\% as many papers as the world's S\&E articles (NSB 2026).\\[0.15cm]
+\textbf{A full 2026.} Data end in September; 2026 signals need a full year.\\[0.15cm]
+\textbf{Quality.} Counts measure output, not quality.
+\column{0.48\textwidth}
+{\bfseries Sources}\\[0.25cm]
+\scriptsize\color{slate}
+Cornell University, arXiv Dataset (Kaggle), CC0.\\[0.08cm]
+arXiv, Monthly submission statistics.\\[0.08cm]
+National Science Board, \emph{Science and Engineering Indicators 2026}.\\[0.08cm]
+Kobak et al., \emph{Science Advances} 11, 2025.\\[0.08cm]
+Liang et al., COLM 2024, arXiv:2404.01268.\\[0.08cm]
+Wuchty, Jones \& Uzzi, \emph{Science} 316, 2007.\\[0.08cm]
+Hyndman \& Athanasopoulos, \emph{FPP} 3rd ed., 2021.\\[0.08cm]
+Mann \& Whitney, \emph{Ann. Math. Stat.} 18, 1947.
+\end{columns}
 \end{frame}
 
 {\setbeamertemplate{footline}{}
@@ -198,7 +214,7 @@
 \vspace{1.6cm}
 {\fontsize{40}{42}\selectfont\bfseries Thank you}\\[0.4cm]
 {\fontsize{17}{21}\selectfont\light Questions welcome}\\[1.8cm]
-{\small\color{slate}Data: arXiv Dataset, Cornell University (CC0). Code and steps: README.md}
+{\small\color{slate}Code, data steps and paper: github repository and README.md}
 \end{frame}}
 
 \end{document}

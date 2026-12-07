@@ -16,7 +16,7 @@ from paths import PROCESSED, OUT
 TAB, FIG = OUT / "tables", OUT / "figures"
 INK, INK2 = "#191919", "#666666"
 COL = {"Computer science": "#257de0", "Physics": "#00b894", "Mathematics": "#f47230", "Other fields": "#d28e05"}
-BEF, AFT = "#b9b9b9", "#257de0"
+BEF, AFT = "#b9b9b9", "#191919"
 CHATGPT = pd.Timestamp("2022-11-30")
 E, B, A, X = "earlier (Dec16-Nov19)", "before (Dec19-Nov22)", "after (Dec22-Nov25)", "extension (Dec25-Sep26)"
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#bbbbbb",
@@ -78,16 +78,16 @@ out.update(Q1a=q1, Q1b=q1b)
 fig, ax = plt.subplots(figsize=(8, 4.2))
 colors = [BEF if y <= 2022 else AFT for y in yrs]
 bars = ax.bar(yrs, yr.values / 1000, color=colors, width=0.7)
-bars[-1].set_alpha(0.45)
+bars[-1].set_facecolor("white"); bars[-1].set_edgecolor(AFT); bars[-1].set_hatch("///")
 for y_, v, g in zip(yrs, yr.values, q1["growth vs previous year %"]):
     ax.text(y_, v / 1000 + 4, f"{v/1000:.0f}k" + (f"\n{g:+.1f}%" if pd.notna(g) else ""), ha="center", fontsize=8, color=INK)
-ax.text(2026, yr[2026] / 1000 / 2, "Jan-Sep\nonly", ha="center", fontsize=7.5, color=INK)
+ax.text(2026, yr[2026] / 1000 / 2, "Jan-Sep\nonly", ha="center", fontsize=7.5, color=INK, bbox={"fc": "white", "ec": "none", "pad": 1})
 ax.axvline(2022.5, color=INK2, lw=1, ls="--"); ax.text(2022.55, 330, "ChatGPT\n(Nov 2022)", fontsize=8, color=INK2, va="top")
 ax.set_ylim(0, 340); ax.set_xticks(yrs); ax.grid(axis="x", visible=False)
 ax.set_ylabel("Papers per year (thousands)")
 ax.legend([plt.Rectangle((0, 0), 1, 1, color=BEF), plt.Rectangle((0, 0), 1, 1, color=AFT)], ["2017-2022 (before)", "2023-2026 (after)"],
           frameon=False, fontsize=8, loc="upper left")
-ax.set_title("Q1a. Papers per year and growth vs previous year", loc="left", fontsize=11)
+ax.set_title("Papers per year and growth vs previous year", loc="left", fontsize=11)
 save(fig, "Q1a_yearly_papers.png")
 
 # Q1b: monthly counts with period means
@@ -98,7 +98,7 @@ for s, lab in [(e, "earlier"), (b, "before"), (a, "after"), (x, "2026")]:
     ax.text(s.index[len(s) // 2], s.mean() / 1000 + 1.3, f"{lab}: {s.mean()/1000:.1f}k/month", ha="center", fontsize=8, color=INK)
 ax.set_ylim(0); year_ticks(ax)
 ax.set_ylabel("New papers per month (thousands)")
-ax.set_title("Q1b. Monthly papers with the average of each 36-month window", loc="left", fontsize=11)
+ax.set_title("Monthly papers with the average of each 36-month window", loc="left", fontsize=11)
 chatgpt(ax)
 save(fig, "Q1b_monthly_windows.png")
 
@@ -147,7 +147,7 @@ ax.set_xticks(yrs); ax.set_ylim(0, 100); ax.grid(visible=False)
 ax.set_ylabel("Share of papers in the year (%)")
 ax.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in COL.values()], list(COL), frameon=False, fontsize=8,
           loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=4)
-ax.set_title("Q2a. Field mix by year (dashed: ChatGPT, Nov 2022; 2026 = Jan-Sep)", loc="left", fontsize=11)
+ax.set_title("Field mix by year (dashed: ChatGPT, Nov 2022; 2026 = Jan-Sep)", loc="left", fontsize=11)
 save(fig, "Q2a_field_mix.png")
 
 # Q2b: categories with largest share change
@@ -160,7 +160,7 @@ ax.axvline(0, color=INK2, lw=0.8); ax.grid(axis="y", visible=False); ax.tick_par
 ax.set_xlim(q["change pp"].min() - 1.3, q["change pp"].max() + 1.3)
 ax.set_xlabel("Change in share of all papers, after vs before ChatGPT (percentage points)")
 ax.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in COL.values()], list(COL), frameon=False, fontsize=8, loc="lower right")
-ax.set_title("Q2b. Categories with the largest share changes", loc="left", fontsize=11)
+ax.set_title("Categories with the largest share changes", loc="left", fontsize=11)
 save(fig, "Q2b_category_change.png")
 
 # Q2c: cross-listing by year
@@ -173,7 +173,7 @@ for f in [*COL, "All"]:
 ax.axvline(2022.5, color=INK2, lw=1, ls="--")
 ax.set_xticks(yrs); ax.set_xlim(2016.6, 2028.3); ax.set_ylim(35, 80)
 ax.set_ylabel("% of papers listed in 2+ categories")
-ax.set_title("Q2c. Cross-listing (multi-category papers) by year and field", loc="left", fontsize=11)
+ax.set_title("Cross-listing (multi-category papers) by year and field", loc="left", fontsize=11)
 save(fig, "Q2c_crosslisting.png")
 
 # ============================================================ RQ3 authors
@@ -209,7 +209,7 @@ ax.set_xticks(yrs); ax.set_ylim(0, 100); ax.grid(visible=False)
 ax.set_ylabel("Share of papers in the year (%)")
 ax.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in TC.values()], [f"{k} authors" if k != "1 author" else k for k in TC],
           frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=4)
-ax.set_title("Q3a. Team size: share of papers by number of authors (dashed: ChatGPT)", loc="left", fontsize=11)
+ax.set_title("Team size: share of papers by number of authors (dashed: ChatGPT)", loc="left", fontsize=11)
 save(fig, "Q3a_team_size.png")
 
 # Q3b: solo-author share and 10+ share by field and year (two panels)
@@ -224,12 +224,27 @@ for ax, tb, ttl in [(a1, solo, "a. Single-author papers (%)"), (a2, big, "b. Pap
     ax.axvline(2022.5, color=INK2, lw=1, ls="--")
     ax.set_xticks(yrs[::2]); ax.set_xlim(2016.6, 2029.3); ax.set_ylim(0)
     ax.set_title(ttl, loc="left", fontsize=10)
-fig.suptitle("Q3b. Small and large teams by field (dashed: ChatGPT; 2026 = Jan-Sep)", x=0.01, ha="left", fontsize=11)
+fig.suptitle("Small and large teams by field (dashed: ChatGPT; 2026 = Jan-Sep)", x=0.01, ha="left", fontsize=11)
 save(fig, "Q3b_solo_and_large_teams.png")
 
 pd.set_option("display.width", 250, "display.max_columns", 30)
 for k, v in out.items():
     print(f"\n=== {k}\n{v.to_string(index=False)}")
+
+# Q2e: all categories with >= 2,000 papers before, ranked by growth (checks "fastest growing")
+cc = d[d.period.isin([B, A])].groupby(["primary", "period"]).size().unstack(fill_value=0)
+cc = cc[cc[B] >= 2000].rename(columns={B: "papers before", A: "papers after"})[["papers before", "papers after"]]
+cc["growth %"] = ((cc["papers after"] / cc["papers before"] - 1) * 100).round(1)
+cc = cc.sort_values("growth %", ascending=False).reset_index()
+cc.insert(0, "rank", range(1, len(cc) + 1))
+cc.to_csv(TAB / "Q2e_category_growth_rank.csv", index=False)
+print("Q2e top 5:", cc.head(5).primary.tolist(), "of", len(cc))
+fw = d.groupby(["field", "period"]).size().unstack()
+fg = pd.DataFrame({"earlier->before %": ((fw[B] / fw[E] - 1) * 100).round(1), "before->after %": ((fw[A] / fw[B] - 1) * 100).round(1)})
+per_n = d.period.value_counts()
+fg.loc["All"] = [round((per_n[B] / per_n[E] - 1) * 100, 1), round((per_n[A] / per_n[B] - 1) * 100, 1)]
+fg.rename_axis("field").reset_index().to_csv(TAB / "Q1c_window_growth_by_field.csv", index=False)
+print(fg)
 
 # ============================================================ synthesis: six indicators by year
 cs_big = big["Computer science"]
@@ -240,7 +255,7 @@ ind = [("New papers per month, yearly average (thousands)", ppm, "accelerated", 
        ("Single-author papers (%)", ts["1 author"], "reversed (2026)", ".1f"),
        ("Papers with 4-9 authors (%)", ts["4-9"], "trend continued", ".1f"),
        ("CS papers with 10+ authors (%)", cs_big, "accelerated", ".1f")]
-TAG = {"accelerated": "#257de0", "reversed": "#f47230", "reversed (2026)": "#f47230", "trend continued": "#7a8699"}
+TAG = {"accelerated": "#191919", "reversed": "#c2255c", "reversed (2026)": "#c2255c", "trend continued": "#9a9a9a"}
 fig, axs = plt.subplots(2, 3, figsize=(12, 6.2))
 for ax, (ttl, s, tag, fmt) in zip(axs.flat, ind):
     s = s.reindex(yrs)
@@ -255,7 +270,7 @@ for ax, (ttl, s, tag, fmt) in zip(axs.flat, ind):
     ax.set_xticks([2017, 2019, 2021, 2023, 2025]); ax.tick_params(labelsize=8)
     ax.set_title(ttl, loc="left", fontsize=9.5)
     ax.text(0.02, 0.05, tag, transform=ax.transAxes, fontsize=8.5, weight="bold", color=TAG[tag])
-fig.suptitle("S1. Six indicators before and after ChatGPT (dashed: ChatGPT, Nov 2022; coloured: after; 2026 = Jan-Sep)",
+fig.suptitle("Six indicators before and after ChatGPT (dashed: ChatGPT, Nov 2022; coloured: after; 2026 = Jan-Sep)",
              x=0.01, ha="left", fontsize=11)
 save(fig, "S1_six_indicators.png")
 s1 = pd.DataFrame({t: s.reindex(yrs).round(2).values for t, s, _, _ in ind}, index=yrs).rename_axis("year").reset_index()

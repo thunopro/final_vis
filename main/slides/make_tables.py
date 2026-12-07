@@ -172,3 +172,40 @@ Field & Before & \cellcolor{tint}After & Before & \cellcolor{tint}After & 2026* 
 \bottomrule
 \end{tabular}""")
 print("tables:", sorted(p.name for p in OUT.glob("*.tex")))
+
+# ---------- Answers: one basis for every row (36-month window before, after, and Dec 2025 - Sep 2026)
+P = Path(__file__).resolve().parents[1] / "data" / "processed" / "arxiv_clean.parquet"
+dd = pd.read_parquet(P, columns=["period", "field", "primary", "is_cross", "n_authors"])
+Bp, Ap, Xp = "before (Dec19-Nov22)", "after (Dec22-Nov25)", "extension (Dec25-Sep26)"
+w = pd.read_csv(T / "Q1b_monthly_by_period.csv").set_index("period")
+def by(fn):
+    return [fn(dd[dd.period == p_]) for p_ in (Bp, Ap, Xp)]
+cs = lambda g: g[g.field == "Computer science"]
+ind = [
+    ("RQ1", "New papers per month", [n(w.loc[p_, "mean per month"]) for p_ in (Bp, Ap, Xp)], 1),
+    ("RQ2", "Computer science share (\\%)", by(lambda g: pct((g.field == "Computer science").mean() * 100)), 1),
+    ("RQ2", "cs.AI + cs.CL papers per month", [n(dd[dd.period == p_].primary.isin(["cs.AI", "cs.CL"]).sum() / m_) for p_, m_ in ((Bp, 36), (Ap, 36), (Xp, 10))], None),
+    ("RQ2", "Cross-listed papers (\\%)", by(lambda g: pct(g.is_cross.mean() * 100)), 2),
+    ("RQ3", "Median authors per paper", by(lambda g: f"{g.n_authors.median():.0f}"), 1),
+    ("RQ3", "Single-author papers (\\%)", by(lambda g: pct((g.n_authors == 1).mean() * 100)), 2),
+    ("RQ3", "CS papers with 10+ authors (\\%)", by(lambda g: pct((cs(g).n_authors >= 10).mean() * 100)), 1),
+]
+rows, last = [], None
+for rq, lab_, v, k in ind:
+    if last and rq != last:
+        rows.append(r"\midrule")
+    v = list(v)
+    if k is not None:
+        v[k] = HI(v[k])
+    rq_cell = rf"\textcolor{{cblue}}{{\bfseries {rq}}}" if rq != last else ""
+    rows.append(f"{rq_cell} & {lab_} & {v[0]} & {AFTER}{v[1]} & {v[2]}\\\\")
+    last = rq
+write("answers", r"""\begin{tabular}{@{}llrrr@{}}
+\toprule
+ & Indicator & Before & \cellcolor{tint}After & 2026*\\
+ & & {\scriptsize Dec 19 -- Nov 22} & \cellcolor{tint}{\scriptsize Dec 22 -- Nov 25} & {\scriptsize Dec 25 -- Sep 26}\\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}""")
+print("answers table written")

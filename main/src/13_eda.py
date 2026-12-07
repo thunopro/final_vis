@@ -68,7 +68,7 @@ ax.plot(mon.index, mon.rolling(12, center=True).mean() / 1000, color=BLUE, label
 ax.set_ylabel("New papers per month (thousands)"); ax.set_ylim(0)
 ax.xaxis.set_major_locator(mdates.YearLocator()); ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
 ax.legend(frameon=False, fontsize=8, loc="upper left")
-ax.set_title("E1. Monthly arXiv submissions, all fields", loc="left", fontsize=11)
+ax.set_title("Monthly arXiv submissions, all fields", loc="left", fontsize=11)
 save(fig, "E1_monthly_total.png")
 
 # E2: seasonality - each month relative to its year's average
@@ -81,7 +81,7 @@ ax.boxplot([s.loc[s.m == k, "rel"] for k in range(1, 13)], tick_labels=["Jan", "
            widths=0.5, medianprops={"color": BLUE, "lw": 2}, showfliers=True)
 ax.axhline(100, color=INK2, lw=0.8, ls="--")
 ax.set_ylabel("Papers in month\n(% of that year's monthly average)")
-ax.set_title("E2. Seasonality: submissions by calendar month, 2017-2025", loc="left", fontsize=11)
+ax.set_title("Seasonality: submissions by calendar month, 2017-2025", loc="left", fontsize=11)
 save(fig, "E2_seasonality.png")
 
 # E3: composition - fields + top 15 categories
@@ -98,7 +98,7 @@ for y, v in enumerate(tt["share_%"]):
     a2.text(v + 0.1, y, f"{v:.1f}%", va="center", fontsize=8, color=INK)
 a2.set_xlabel("% of all papers (primary category)"); a2.grid(axis="y", visible=False); a2.tick_params(axis="y", labelsize=8)
 a2.set_title("b. 15 largest primary categories (colour = field group)", loc="left", fontsize=10)
-fig.suptitle("E3. What is on arXiv? Field composition", x=0.01, ha="left", fontsize=11)
+fig.suptitle("What is on arXiv? Field composition", x=0.01, ha="left", fontsize=11)
 save(fig, "E3_composition.png")
 
 # E4: distributions of authors and abstract length
@@ -116,7 +116,7 @@ a2.axvline(md, color=INK, lw=1, ls="--"); a2.text(md + 8, a2.get_ylim()[1] * 0.9
 a2.set_xlabel("Abstract length in words (400+ grouped at 400)"); a2.set_ylabel("Papers")
 a2.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v/1000:.0f}k"))
 a2.set_title("b. Abstract length: near-symmetric, few above 300 words", loc="left", fontsize=10)
-fig.suptitle("E4. Distributions of paper characteristics", x=0.01, ha="left", fontsize=11)
+fig.suptitle("Distributions of paper characteristics", x=0.01, ha="left", fontsize=11)
 save(fig, "E4_distributions.png")
 
 # E5: medians by field (boxplots)
@@ -129,7 +129,7 @@ for ax, v, lab in [(a1, "n_authors", "Authors per paper"), (a2, "abs_words", "Ab
     ax.invert_yaxis(); ax.set_xlabel(lab + " (outliers hidden)")
 a1.set_title("a. Authors per paper by field", loc="left", fontsize=10)
 a2.set_title("b. Abstract length by field", loc="left", fontsize=10); a2.set_yticklabels([])
-fig.suptitle("E5. Paper characteristics differ by field", x=0.01, ha="left", fontsize=11)
+fig.suptitle("Paper characteristics differ by field", x=0.01, ha="left", fontsize=11)
 save(fig, "E5_by_field.png")
 
 print("\nfigures written")
