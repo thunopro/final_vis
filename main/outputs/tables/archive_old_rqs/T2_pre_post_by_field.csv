@@ -1,0 +1,6 @@
+field,earlier_total,pre_total,post_total,growth_earlier_to_pre_%,growth_pre_to_post_%,pre_monthly_median,post_monthly_median,share_pre_%,share_post_%,MannWhitney_p_monthly_counts,share_change_pp
+All,416475,544130,727958,30.65,33.78,15189.0,20299.5,100.0,100.0,0.0,0.0
+Computer science,102461,178216,309152,73.94,73.47,4872.5,8533.0,32.75,42.47,0.0,9.72
+Mathematics,95410,104544,117725,9.57,12.61,2934.5,3286.5,19.21,16.17,0.0,-3.04
+Physics,186952,207025,233634,10.74,12.85,5734.0,6307.0,38.05,32.09,0.0,-5.95
+Other fields,31652,54345,67447,71.7,24.11,1471.0,1831.5,9.99,9.27,0.0,-0.72

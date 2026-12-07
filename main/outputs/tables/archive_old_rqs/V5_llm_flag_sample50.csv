@@ -1,0 +1,51 @@
+id,primary,title
+2510.02906,q-fin.CP,FinReflectKG -- MultiHop: Financial QA Benchmark for Reasoning with Knowledge Graph Evidence
+2409.11650,cs.LG,Art and Science of Quantizing Large-Scale Models: A Comprehensive Overview
+2510.08120,cs.CL,Interpreting LLM-as-a-Judge Policies via Verifiable Global Explanations
+2505.12402,cs.CR,Automated Profile Inference with Language Model Agents
+2401.01286,cs.CL,A Comprehensive Study of Knowledge Editing for Large Language Models
+2404.16260,cs.IR,OmniSearchSage: Multi-Task Multi-Entity Embeddings for Pinterest Search
+2507.04069,cs.CL,Beyond Independent Passages: Adaptive Passage Combination Retrieval for Retrieval Augmented Open-Domain Question Answering
+2410.02627,cs.SE,Preparing for Super-Reactivity: Early Fault-Detection in the Development of Exceedingly Complex Reactive Systems
+2510.15993,q-fin.PM,Aligning Language Models with Investor and Market Behavior for Financial Recommendations
+2512.02393,cs.SE,Process-Centric Analysis of Agentic Software Systems
+2502.01563,cs.CL,Massive Values in Self-Attention Modules are the Key to Contextual Knowledge Understanding
+2509.26165,cs.CV,Human-MME: A Holistic Evaluation Benchmark for Human-Centric Multimodal Large Language Models
+2412.02735,cs.SE,CPP-UT-Bench: Can LLMs Write Complex Unit Tests in C++?
+2311.10763,cs.CL,Comparing Generalization in Learning with Limited Numbers of Exemplars: Transformer vs. RNN in Attractor Dynamics
+2504.10187,cs.CL,DeepTrans: Deep Reasoning Translation via Reinforcement Learning
+2505.20993,cs.CL,Who Reasons in the Large Language Models?
+2503.23242,cs.CL,Beyond speculation: Measuring the growing presence of LLM-generated texts in multilingual disinformation
+2402.15833,cs.CL,Prompt Perturbation Consistency Learning for Robust Language Models
+2506.11078,cs.CL,RoE-FND: A Case-Based Reasoning Approach with Dual Verification for Fake News Detection via LLMs
+2311.09071,cs.CL,How Vocabulary Sharing Facilitates Multilingualism in LLaMA?
+2503.16503,cs.HC,AIDetection: A Generative AI Detection Tool for Educators Using Syntactic Matching of Common ASCII Characters As Potential 'AI Traces' Within Users' Internet Browser
+2402.07448,cs.CL,AraSpider: Democratizing Arabic-to-SQL
+2512.14121,cs.CV,SportsGPT: An LLM-driven Framework for Interpretable Sports Motion Assessment and Training Guidance
+2511.15767,cs.LG,TB or Not TB: Coverage-Driven Direct Preference Optimization for Verilog Stimulus Generation
+2405.12084,cs.CL,"Distributional Semantics, Holism, and the Instability of Meaning"
+2408.06281,cs.CL,MovieSum: An Abstractive Summarization Dataset for Movie Screenplays
+2505.18475,cs.LG,A Survey of Large Language Models for Data Challenges in Graphs
+2509.23219,cs.LG,WirelessMathBench-XL: An Auditable Benchmark for Wireless Mathematical Reasoning
+2509.04499,cs.CL,DeepTRACE: Auditing Deep Research AI Systems for Tracking Reliability Across Citations and Evidence
+2502.16069,cs.AI,Curie: Toward Rigorous and Automated Scientific Experimentation with AI Agents
+2406.18379,cs.CR,MALSIGHT: Exploring Malicious Source Code and Benign Pseudocode for Iterative Binary Malware Summarization
+2510.27401,cs.HC,"""Koyi Sawaal Nahi Hai"": Reimagining Maternal Health Chatbots for Collective, Culturally Grounded Care"
+2511.21757,cs.CY,Medical Malice: A Dataset for Context-Aware Safety in Healthcare LLMs
+2503.06291,cs.CL,IteRABRe: Iterative Recovery-Aided Block Reduction
+2512.12544,cs.CL,HyperEdit: Unlocking Instruction-based Text Editing in LLMs via Hypernetworks
+2412.11517,cs.CL,DART: An AIGT Detector using AMR of Rephrased Text
+2511.07587,cs.AI,Beyond Fact Retrieval: Episodic Memory for RAG with Generative Semantic Workspaces
+2512.22737,cs.CL,WeDLM: Reconciling Diffusion Language Models with Standard Causal Attention for Fast Inference
+2405.03726,q-bio.GN,sc-OTGM: Single-Cell Perturbation Modeling by Solving Optimal Mass Transport on the Manifold of Gaussian Mixtures
+2404.07963,cs.CY,EduAgent: Generative Student Agents in Learning
+2506.04565,cs.MA,From Standalone LLMs to Integrated Intelligence: A Survey of Compound Al Systems
+2502.01387,cs.AI,TeLL-Drive: Enhancing Autonomous Driving with Teacher LLM-Guided Deep Reinforcement Learning
+2511.06360,cs.CV,AesTest: Measuring Aesthetic Intelligence from Perception to Production
+2506.16659,cs.LG,Memory-Efficient LLM Pretraining via Minimalist Optimizer Design
+2507.07247,cs.LG,Attentions Under the Microscope: A Comparative Study of Resource Utilization for Variants of Self-Attention
+2503.16739,cs.HC,Since U Been Gone: Augmenting Context-Aware Transcriptions for Re-engaging in Immersive VR Meetings
+2501.16857,cs.SE,Comparing Human and LLM Generated Code: The Jury is Still Out!
+2402.07876,cs.LG,Policy Improvement using Language Feedback Models
+2512.03086,cs.PL,Beyond Code Pairs: Dialogue-Based Data Generation for LLM Code Translation
+2506.06091,cs.CL,MIRIAD: Augmenting LLMs with millions of medical query-response pairs

@@ -1,0 +1,17 @@
+primary,primary_name,field,papers before,papers after,share before %,share after %,change pp
+cs.CV,Computer Vision and Pattern Recognition,Computer science,37882,69227,6.96,9.51,2.55
+cs.CL,Computation and Language,Computer science,18832,42289,3.46,5.81,2.35
+cs.LG,Machine Learning,Computer science,37722,61326,6.93,8.43,1.49
+cs.AI,Artificial Intelligence,Computer science,6081,16156,1.12,2.22,1.1
+cs.RO,Robotics,Computer science,9589,19620,1.76,2.7,0.93
+cs.HC,Human-Computer Interaction,Computer science,3828,9793,0.7,1.35,0.64
+cs.SE,Software Engineering,Computer science,4397,8769,0.81,1.21,0.4
+cs.CR,Cryptography and Security,Computer science,7828,13103,1.44,1.8,0.36
+cs.IR,Information Retrieval,Computer science,3477,6425,0.64,0.88,0.24
+quant-ph,Quantum Physics,Physics,21172,30034,3.89,4.13,0.24
+hep-ph,High Energy Physics - Phenomenology,Physics,14742,15761,2.71,2.17,-0.54
+cond-mat.mes-hall,Mesoscale and Nanoscale Physics,Physics,10154,10133,1.87,1.39,-0.47
+hep-th,High Energy Physics - Theory,Physics,11497,11960,2.11,1.64,-0.47
+cs.IT,Information Theory,Computer science,7523,7125,1.38,0.98,-0.4
+astro-ph.SR,Solar and Stellar Astrophysics,Physics,7887,8065,1.45,1.11,-0.34
+math.AP,Analysis of PDEs,Mathematics,11840,13403,2.18,1.84,-0.33

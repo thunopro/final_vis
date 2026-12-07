@@ -1,0 +1,7 @@
+Item,Description
+Source,"OpenAlex scholarly index (api.openalex.org/works), open CC0 metadata"
+Unit,One scholarly work (journal article or review) with title + abstract
+Query,"15 scholarly-practice phrases × AI terms, title/abstract search"
+Filters,"2019–2025, English, has abstract, type article/review"
+Retrieved,"2026-12-07; 18,784 records → 7,874 included works"
+Variables,"title, abstract, publication date, source, OpenAlex field, keywords, citations"

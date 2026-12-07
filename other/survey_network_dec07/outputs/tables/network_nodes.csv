@@ -1,0 +1,25 @@
+wave,task,use_rate,strength,strength_lo,strength_hi,affinity,community
+W1,Academic writing,0.5497,4.8934,4.8321,4.9518,0.1124,Academic & research
+W1,Professional writing,0.3024,4.0639,3.9847,4.1402,0.1705,Writing craft
+W1,Creative writing,0.2912,3.9325,3.8483,4.0119,0.1212,Writing craft
+W1,Proofreading,0.4176,4.6439,4.5694,4.7106,0.1589,Writing craft
+W1,Brainstorming,0.5993,4.9511,4.8892,5.0101,0.0739,Academic & research
+W1,Translating,0.3981,4.2841,4.2166,4.3495,0.0184,Academic & research
+W1,Summarizing,0.5461,5.0084,4.9489,5.0737,0.1641,Academic & research
+W1,Calculating,0.314,3.9842,3.9037,4.0562,0.1289,Problem-solving & study
+W1,Study assistance,0.4424,4.7365,4.6609,4.8095,0.1731,Problem-solving & study
+W1,Personal assistance,0.4359,4.5662,4.4992,4.6352,0.0712,Problem-solving & study
+W1,Research assistance,0.5465,4.9479,4.8905,5.012,0.1347,Academic & research
+W1,Coding assistance,0.3515,4.237,4.1567,4.3022,0.0979,Problem-solving & study
+W2,Academic writing,0.6494,5.6806,5.6342,5.7319,0.0889,Academic & research
+W2,Professional writing,0.3914,4.7666,4.6986,4.8307,0.1471,Writing craft
+W2,Creative writing,0.3468,4.4067,4.3333,4.4781,0.1135,Writing craft
+W2,Proofreading,0.508,5.3768,5.3198,5.4395,0.1465,Writing craft
+W2,Brainstorming,0.6702,5.7723,5.7245,5.8244,0.0882,Academic & research
+W2,Translating,0.5163,5.0699,5.0191,5.1351,0.0135,Academic & research
+W2,Summarizing,0.6687,5.8602,5.8087,5.9104,0.144,Academic & research
+W2,Calculating,0.4181,4.7966,4.73,4.8629,0.1047,Problem-solving & study
+W2,Study assistance,0.5908,5.6584,5.6027,5.7194,0.1462,Problem-solving & study
+W2,Personal assistance,0.5232,5.2937,5.2351,5.3618,0.0553,Problem-solving & study
+W2,Research assistance,0.6232,5.73,5.6804,5.7859,0.1387,Academic & research
+W2,Coding assistance,0.3766,4.5642,4.5002,4.6413,0.0734,Problem-solving & study

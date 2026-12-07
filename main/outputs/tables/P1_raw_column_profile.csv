@@ -1,0 +1,15 @@
+column,type,missing_or_empty,missing_%,example,used_for
+id,string,0,0.0,0905.0034,"key, duplicate check"
+submitter,string,15185,0.47,Jonathan Sparling,not used
+authors,string,0,0.0,Jonathan Sparling,not used
+title,string,0,0.0,On the $\theta$-split side of the local relative trace formu,LLM mentions
+comments,string,910620,28.24,"35 pages, revised and expanded, with corrected weight factor",withdrawn check
+journal-ref,string,2253420,69.88,None,not used
+doi,string,1883554,58.41,None,not used
+report-no,string,3030813,93.99,None,not used
+categories,string,0,0.0,math.RT,field (RQ1-RQ3)
+license,string,452787,14.04,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,not used
+abstract,string,0,0.0,The author derives an expression for one side of the local r,"LLM mentions, style words, length"
+versions,list<element: struct<version: ,0,0.0,"[{'version': 'v1', 'created': 'Fri, 01 May 2009 01:52:14 GMT",submission date v1 (all RQs)
+update_date,timestamp[ms],0,0.0,2026-10-23 00:00:00,not used
+authors_parsed,list<element: list<element: st,0,0.0,"[['Sparling', 'Jonathan', '']]",authors per paper

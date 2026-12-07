@@ -1,0 +1,6 @@
+Check,W1 before,W1 after,W2 before,W2 after
+Rows,"23,218","15,633","22,963","19,176"
+Countries,109,100,120,109
+Q18 missing cells,structural,0,structural,0
+Q18 out-of-range,0,0,0,0
+Exact duplicates,30,0,127,0

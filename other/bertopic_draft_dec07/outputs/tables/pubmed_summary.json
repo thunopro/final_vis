@@ -1,0 +1,22 @@
+{
+ "all": {
+  "pre_mean_per_year": 2219501,
+  "post_mean_per_year": 2393110,
+  "ratio": 1.08
+ },
+ "ai": {
+  "pre_mean_per_year": 44962,
+  "post_mean_per_year": 101835,
+  "ratio": 2.26
+ },
+ "genai": {
+  "pre_mean_per_year": 8,
+  "post_mean_per_year": 8740,
+  "ratio": 1028.24
+ },
+ "ai_research": {
+  "pre_mean_per_year": 55,
+  "post_mean_per_year": 637,
+  "ratio": 11.53
+ }
+}

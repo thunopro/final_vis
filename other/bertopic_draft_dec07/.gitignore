@@ -1,0 +1,6 @@
+data/processed/emb_*.npy
+outputs/model/
+__pycache__/
+*.aux
+*.log
+submission/

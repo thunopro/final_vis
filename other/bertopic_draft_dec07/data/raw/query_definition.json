@@ -1,0 +1,23 @@
+{
+ "api": "https://api.openalex.org/works",
+ "ai_query": "(\"artificial intelligence\" OR \"generative AI\" OR \"large language model\" OR ChatGPT OR \"natural language processing\" OR \"machine learning\" OR chatbot)",
+ "phrases": [
+  "academic writing",
+  "scientific writing",
+  "research writing",
+  "peer review",
+  "scholarly publishing",
+  "academic publishing",
+  "scientific publishing",
+  "scholarly communication",
+  "research integrity",
+  "academic integrity",
+  "research ethics",
+  "authorship",
+  "plagiarism",
+  "scientific literature",
+  "literature screening"
+ ],
+ "filter": "publication_year:2019-2025,language:en,has_abstract:true,type:article|review",
+ "retrieved": "2026-12-07"
+}

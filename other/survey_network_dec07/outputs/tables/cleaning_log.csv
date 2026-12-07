@@ -1,0 +1,6 @@
+Issue,Evidence,Decision,Reason,Rows affected (W1/W2)
+Exact duplicate rows,duplicated() on all columns,Drop,No ID; identical rows are not new students,30 / 127
+Non-users / no answer,"Q13≠1 (W1), Q13a≠1 (W2)",Exclude,Q18 asked only of users,"7,190 / 3,153"
+Incomplete Q18,any of 12 items missing,Exclude (no imputation),<1% missing; network needs all 12,365 / 507
+Ordinal 1–5 codes,Likert frequency,Derive X = 1 if ≥3,Co-use needs yes/no; ≥4 tested,0 / 0
+Implausible age,87 / 2 outside 18–100,"Keep rows, do not use Q3",Not an analysis variable,0 / 0

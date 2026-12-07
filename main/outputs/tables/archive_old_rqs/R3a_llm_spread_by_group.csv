@@ -1,0 +1,9 @@
+group,papers,before %,after %,extension %,LLM papers after,MW p (monthly before vs after),months to 1%,months to 5%,months to 10%
+Computer science,728260,0.43,19.672,27.246,60776,0.0,1.0,6.0,11.0
+Quantitative finance,9120,0.076,5.313,6.144,168,0.0,6.0,16.0,
+Quantitative biology,22654,0.029,3.627,5.002,295,0.0,6.0,31.0,
+Economics,12631,0.027,2.298,4.199,124,0.0,6.0,43.0,
+Electrical eng. & systems,80478,0.011,1.807,3.729,597,0.0,12.0,,
+Statistics,52678,0.007,0.996,2.642,176,0.0,25.0,,
+Physics,711377,0.007,0.184,0.537,429,0.0,,,
+Mathematics,365934,0.002,0.061,0.347,72,0.0,,,

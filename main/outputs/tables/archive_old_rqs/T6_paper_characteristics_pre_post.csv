@@ -1,0 +1,4 @@
+variable,pre_median[IQR],post_median[IQR],pre_mean,post_mean,n_pre,n_post,MannWhitney_p
+n_authors,3 [2-5],4 [2-5],5.19,5.64,544130,727958,0.0
+abs_words,155 [114-199],164 [126-202],157.35,163.93,544130,727958,0.0
+n_cats,2 [1-2],2 [1-2],1.88,1.86,544130,727958,1.436763692906681e-40

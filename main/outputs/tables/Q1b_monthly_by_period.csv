@@ -1,0 +1,5 @@
+period,months,papers,mean per month,median per month,min,max,growth vs previous window %,MW p vs previous window (monthly counts)
+earlier (Dec16-Nov19),36,416245,11562,11577.0,8879,14642,,
+before (Dec19-Nov22),36,543969,15110,15184.0,11941,17650,30.7,7.226488960050925e-12
+after (Dec22-Nov25),36,727603,20211,20296.0,13703,27448,33.8,5.259731824850136e-10
+extension (Dec25-Sep26),10,295315,29532,29801.5,24114,39258,,

@@ -1,0 +1,14 @@
+\scriptsize
+\begin{tabular}{p{3.2cm}p{3.2cm}r}
+\toprule
+\textbf{Issue} & \textbf{Decision} & \textbf{Rows removed} \\
+\midrule
+Same work from several queries & Keep one per OpenAlex id & 2,651 \\
+Duplicate DOI / title & Keep first record & 149 \\
+Retracted work & Exclude & 0 \\
+Abstract $<$50 words / no date & Exclude (no imputation of text) & 80 \\
+No AI term & Exclude (screening) & 179 \\
+No scholarly-practice term & Exclude (screening) & 5,215 \\
+Neither concept in title & Exclude (off-focus) & 2,636 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,8 @@
+check,result
+primary codes with full name,150 of 150
+papers whose primary code has a name,100.00%
+papers with >1 category (cross-listed),53.2%
+papers with 0 parsed authors,0
+"papers with >100 authors (kept, use median)",5001 (max 3435)
+abstracts <20 words (kept),4325
+papers per period: earlier / before / after / extension,"416,245 / 543,969 / 727,603 / 295,315"

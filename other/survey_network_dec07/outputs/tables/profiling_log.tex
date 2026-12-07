@@ -1,0 +1,15 @@
+\scriptsize
+\begin{tabular}{p{1.9cm}p{5.2cm}p{3.6cm}p{3.3cm}}
+\toprule
+\textbf{Check} & \textbf{Evidence (W1/W2)} & \textbf{Interpretation} & \textbf{Next action} \\
+\midrule
+Structure & 1 row = 1 response; 174/180 columns; Q18 stored as float64 & Wide survey table, codes not labels & Map codes to labels in config.py \\
+Variable meaning & Q18 wording and 1–5 coding identical in both questionnaires; Q13 changed format & Q18 comparable; user filter must be harmonised & W1 Q13=1, W2 Q13a=1 \\
+Completeness & Q18 missing among users $\leq$0.81\% per item; non-users skip Q18 by design & Missing is small and mostly structural & Keep complete Q18 cases \\
+Uniqueness & 30/127 exact duplicate rows (mostly empty); no respondent ID & Person-level uniqueness cannot be confirmed & Drop exact duplicates; state limit \\
+Validity & Q18 out-of-range codes: 0/0; age range 2–2006 (birth years typed) & Q18 valid; age unreliable & Q18 used; age not used \\
+Consistency & Non-users who still answered Q18: 2/2; straight-liners 4.0\%/4.7\% & Skip logic mostly respected; uniform answers may be low effort & Exclude non-users; test without straight-liners \\
+Distribution & Q18 skewed to Never for coding (51\%/46\% Never) & Means hide piles at 1; ordinal data & Report \% $\geq$ Sometimes; $\geq$4 as sensitivity \\
+Coverage/timing & 100/109 countries; top-10 = 48\%/46\%; Bachelor 83\%/77\% & Convenience sample, not a census; both waves after ChatGPT launch & Country-capped robustness check \\
+\bottomrule
+\end{tabular}

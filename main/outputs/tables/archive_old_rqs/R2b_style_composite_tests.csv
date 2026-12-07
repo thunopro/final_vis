@@ -1,0 +1,7 @@
+field,before median %,after median %,extension median %,change pp (after-before),MW p before vs after,change pp (extension-after),MW p after vs extension,peak month (3-mo avg)
+All,14.2343,32.8187,22.1152,18.5844,0.0,-10.7035,0.0018,2025-04
+Computer science,21.6266,47.682,28.0414,26.0555,0.0,-19.6406,0.0001,2025-03
+Mathematics,3.477,7.5773,5.5677,4.1003,0.0,-2.0096,0.0023,2025-03
+Physics,12.0342,22.6942,19.7927,10.6601,0.0,-2.9016,0.0858,2025-03
+Other fields,17.2597,37.3633,22.4921,20.1036,0.0,-14.8712,0.0002,2025-02
+"All, papers NOT mentioning LLMs",14.221,30.4681,20.9956,16.2471,0.0,-9.4724,0.0012,2025-04

@@ -1,0 +1,25 @@
+wave,task,Writing craft,Academic & research,Problem-solving & study
+W1,Academic writing,0.0,100.0,0.3
+W1,Professional writing,100.0,0.0,0.0
+W1,Creative writing,100.0,0.0,0.0
+W1,Proofreading,100.0,0.0,0.0
+W1,Brainstorming,54.2,45.8,0.3
+W1,Translating,4.4,83.8,0.3
+W1,Summarizing,0.0,100.0,0.3
+W1,Calculating,0.0,0.0,99.6
+W1,Study assistance,0.0,0.0,99.6
+W1,Personal assistance,0.0,1.2,98.8
+W1,Research assistance,0.0,100.0,0.3
+W1,Coding assistance,0.0,0.0,99.6
+W2,Academic writing,0.0,99.8,1.0
+W2,Professional writing,100.0,0.1,0.0
+W2,Creative writing,100.0,0.1,0.0
+W2,Proofreading,100.0,0.1,0.0
+W2,Brainstorming,24.6,75.3,0.8
+W2,Translating,0.2,85.3,0.9
+W2,Summarizing,0.2,99.6,0.9
+W2,Calculating,0.0,0.0,98.7
+W2,Study assistance,0.0,0.0,98.7
+W2,Personal assistance,0.0,3.7,96.2
+W2,Research assistance,0.0,99.8,1.0
+W2,Coding assistance,0.0,0.0,98.7

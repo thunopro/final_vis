@@ -1,0 +1,25 @@
+wave,item,label,missing_pct_among_users
+W1,Q18a,Academic writing,0.49381172646580823
+W1,Q18b,Professional writing,0.5625703212901613
+W1,Q18c,Creative writing,0.6188273534191774
+W1,Q18d,Proofreading,0.6688336042005251
+W1,Q18e,Brainstorming,0.6750843855481936
+W1,Q18f,Translating,0.6000750093761721
+W1,Q18g,Summarizing,0.681335166895862
+W1,Q18h,Calculating,0.6500812601575197
+W1,Q18i,Study assistance,0.7063382922865358
+W1,Q18j,Personal assistance,0.6938367295911989
+W1,Q18k,Research assistance,0.6563320415051882
+W1,Q18l,Coding assistance,0.5875734466808351
+W2,Q18a,Academic writing,0.6299852664736066
+W2,Q18b,Professional writing,0.6299852664736066
+W2,Q18c,Creative writing,0.6909515825839557
+W2,Q18d,Proofreading,0.7011126352690139
+W2,Q18e,Brainstorming,0.6147436874460195
+W2,Q18f,Translating,0.6096631611034903
+W2,Q18g,Summarizing,0.6757100035563685
+W2,Q18h,Calculating,0.6604684245287812
+W2,Q18i,Study assistance,0.6350657928161357
+W2,Q18j,Personal assistance,0.7112736879540721
+W2,Q18k,Research assistance,0.762078951379363
+W2,Q18l,Coding assistance,0.7214347406391302

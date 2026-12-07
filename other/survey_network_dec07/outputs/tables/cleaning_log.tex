@@ -1,0 +1,12 @@
+\scriptsize
+\begin{tabular}{p{2.4cm}p{3.0cm}p{2.6cm}p{3.6cm}l}
+\toprule
+\textbf{Issue} & \textbf{Evidence} & \textbf{Decision} & \textbf{Reason} & \textbf{Rows affected (W1/W2)} \\
+\midrule
+Exact duplicate rows & duplicated() on all columns & Drop & No ID; identical rows are not new students & 30 / 127 \\
+Non-users / no answer & Q13$\neq$1 (W1), Q13a$\neq$1 (W2) & Exclude & Q18 asked only of users & 7,190 / 3,153 \\
+Incomplete Q18 & any of 12 items missing & Exclude (no imputation) & <1\% missing; network needs all 12 & 365 / 507 \\
+Ordinal 1–5 codes & Likert frequency & Derive X = 1 if $\geq$3 & Co-use needs yes/no; $\geq$4 tested & 0 / 0 \\
+Implausible age & 87 / 2 outside 18–100 & Keep rows, do not use Q3 & Not an analysis variable & 0 / 0 \\
+\bottomrule
+\end{tabular}

@@ -2,3 +2,23 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+
+# large / re-downloadable data (see main/README.md and main/src/00_download_data.py)
+*.parquet
+*.npy
+*.jsonl
+**/data/cache/
+main/data/interim/
+main/data/raw/**
+!main/data/raw/*/
+!main/data/raw/arxiv_metadata/SHA256SUMS
+!main/data/raw/arxiv_metadata/README_source.md
+!main/data/raw/arxiv_monthly_submissions/*.csv
+!main/data/raw/arxiv_taxonomy/*.html
+# LaTeX build files
+*.aux
+*.log
+*.nav
+*.snm
+*.toc
+*.out

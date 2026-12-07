@@ -1,0 +1,309 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\usepackage{unicode-math}
+\setmathfont{DejaVu Math TeX Gyre}
+\setmonofont{Liberation Mono}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../outputs/figures/}}
+\newcommand{\T}{../outputs/tables/}
+
+\begin{document}
+
+\title{Which ChatGPT Uses Go Together?\\ A Null-Model Co-occurrence Network of Students' Tasks in Two Global Survey Waves (2023--2025)}
+
+\author{\IEEEauthorblockN{Nguyễn Khắc Thụ}
+\IEEEauthorblockA{Student ID: 11248480 \quad Class: AI 66A\\
+Faculty of Data Science and Artificial Intelligence\\
+National Economics University, Hanoi, Vietnam}}
+
+\maketitle
+
+\begin{abstract}
+Surveys of students' ChatGPT use usually report one bar per task and hide which tasks students combine. Using two public waves of the Global ChatGPT Student Survey (2023--24: $n=15{,}633$ users, 100 countries; 2024--25: $n=19{,}176$, 109 countries), we profile and prepare the data, explore twelve self-reported tasks, and build a weighted co-occurrence network whose edges are kept only when co-use exceeds a degree-preserving null model (1,000 randomised matrices, $z>3.29$); Louvain communities are detected on this backbone. Reported use rose for all twelve tasks (+2.5 to +14.8 percentage points). Both waves show the same three clusters---\emph{writing craft}, \emph{academic \& research}, \emph{problem-solving \& study}---(adjusted Rand index 1.00), and brainstorming bridges writing and research. Four validation checks (null-model, bootstrap, robustness, algorithm stability) show that the writing-craft and problem-solving clusters are robust while the academic cluster is the loosest and most sensitive. Results describe co-reported use in convenience samples; they are not causal.
+\end{abstract}
+
+\begin{IEEEkeywords}
+ChatGPT, higher education, data profiling, exploratory data analysis, co-occurrence network, null model, community detection
+\end{IEEEkeywords}
+
+% ==================================================================
+\section{Introduction}
+Within two years of its public release in November 2022, ChatGPT became a routine study tool for many students \cite{kasneci2023,ravselj2025}. Most evidence on \emph{how} students use it comes from frequency tables. Frequencies answer ``how common is each task?'' but not ``which tasks go together?''. The second question matters for teaching and integrity policy: guidance should address the combined workflows students actually follow.
+
+A co-occurrence network shows ``what goes with what'', but a naive network of survey answers mostly repeats popularity: common tasks co-occur with everything and heavy users tick many boxes. We therefore keep only pairs that are co-used \emph{more than expected by chance} under a null model that fixes each student's number of tasks and each task's number of users \cite{gotelli2000,strona2014}.
+
+The study follows four visual stages---data profiling \& preparation, EDA, technique architecture, results \& validation---and three linked questions:
+\begin{itemize}
+\item \textbf{RQ1 (explore).} How often do students in two global survey waves use ChatGPT for twelve tasks, and how did reported use differ between 2023--24 and 2024--25?
+\item \textbf{RQ2 (technique).} Which tasks are co-used more than chance, and which clusters do they form?
+\item \textbf{RQ3 (explain \& validate).} How did this structure differ between waves, and is it robust to sampling, threshold, country, response-quality and field-composition choices?
+\end{itemize}
+
+% ==================================================================
+\section{Related Work}
+Ravšelj et al.\ \cite{ravselj2025} report the first survey wave: students mainly used ChatGPT for brainstorming, summarising and finding research articles. Kasneci et al.\ \cite{kasneci2023} review opportunities and risks of large language models in education. Both analyse tasks one at a time. Jaccard similarity \cite{jaccard1912} measures the overlap of two sets and node strength generalises degree to weighted networks \cite{barrat2004}. Ecologists showed that co-occurrence must be judged against a null model with fixed row and column totals \cite{gotelli2000,strona2014}; backbone extraction keeps only salient edges of a dense weighted network \cite{serrano2009}. Communities are measured by modularity \cite{newman2006} and found by the Louvain method \cite{blondel2008}; partitions are compared with the adjusted Rand index \cite{hubert1985}. We combine these established tools for a two-wave comparison of students' ChatGPT task profiles.
+
+% ==================================================================
+\section{Data Profiling and Preparation}
+\subsection{Dataset card and semantic types}
+Table~\ref{tab:card} summarises the source. Both questionnaires contain the same item Q18, ``How often do you use ChatGPT for the following tasks?'', with twelve tasks rated 1~=~Never to 5~=~Always; we verified that wording and coding are identical \cite{data_w1,data_w2}. Table~\ref{tab:dict} lists the variables used with their semantic types. Q18 is stored as a float but is \emph{ordinal}, so codes are never averaged as interval data; they are binarised (Section~\ref{sec:tech}).
+
+\begin{table*}[t]
+\caption{Dataset card}\label{tab:card}
+\centering\input{\T dataset_card.tex}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Data dictionary: variables used, storage type and semantic type}\label{tab:dict}
+\centering\input{\T data_dictionary.tex}
+\end{table*}
+
+\subsection{Profiling: eight checks}
+We profiled the raw files with the eight checks of the course framework: structure, variable meaning, completeness, uniqueness, validity, consistency, distribution and coverage/timing. Table~\ref{tab:prof} records the evidence, interpretation and next action for each. Four findings shaped the analysis. (i)~Q18 missingness among users is below 1\% per item, and non-users skip Q18 by design, so missing data are mostly structural. (ii)~There is no respondent ID, so person-level uniqueness cannot be confirmed; only exact duplicate rows can be removed. (iii)~Q18 codes are all valid (1--5), whereas age contains impossible values (e.g.\ 2 and 2006, typed birth years), so age is not used. (iv)~4.0\% and 4.7\% of users give the same answer to all twelve items (straight-lining), and coverage is uneven (top-10 countries $\approx$ 46--48\%), which motivates two robustness checks.
+
+\begin{table*}[t]
+\caption{Profiling log for the eight checks (evidence for Wave 1 / Wave 2)}\label{tab:prof}
+\centering\input{\T profiling_log.tex}
+\end{table*}
+
+\subsection{Preparation: cleaning log and before/after validation}
+Each preparation decision is recorded in a cleaning log (Table~\ref{tab:clean}) with evidence, reason and rows affected, and its effect is verified in a before/after table (Table~\ref{tab:ba}). Fig.~\ref{fig:flow} shows the resulting sample flow: 15,633 (Wave~1) and 19,176 (Wave~2) analysable users. No values were imputed; listwise deletion removed 365 and 507 users with incomplete Q18.
+
+\begin{table*}[t]
+\caption{Cleaning log: each decision with its evidence, reason and rows affected}\label{tab:clean}
+\centering\input{\T cleaning_log.tex}
+\end{table*}
+
+\begin{table}[t]
+\caption{Before/after validation of the prepared data}\label{tab:ba}
+\centering\input{\T before_after.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{F01_sample_flow.pdf}
+\caption{Sample flow: 46,181 raw responses become 34,809 analysable users after removing duplicates, non-users and incomplete Q18.}
+\label{fig:flow}
+\end{figure}
+
+% ==================================================================
+\section{Exploratory Data Analysis (RQ1)}
+Each figure is read as \emph{describe $\rightarrow$ notice $\rightarrow$ limit $\rightarrow$ check next}; Table~\ref{tab:eda} summarises the readings.
+
+\emph{Univariate.} The five-point distributions (Appendix Fig.~\ref{fig:likert}) are skewed: about half of users never use ChatGPT for coding, so means would hide a pile at 1. We therefore report the share using a task at least ``Sometimes'', with its denominator.
+
+\emph{Bivariate (task $\times$ wave).} Use was higher in Wave~2 for every task (Fig.~\ref{fig:dumb}), from +2.5 percentage points (coding) to +14.8 (study assistance); effect sizes are small (Cohen's $h$ 0.05--0.30). Brainstorming, summarising, academic writing and research assistance lead in both waves. Students also combined more tasks: the median rose from five to six of twelve (Appendix Fig.~\ref{fig:breadth}).
+
+\emph{Multivariate (one contextual variable).} Adding field of study (Fig.~\ref{fig:field}) shows that writing tasks vary little across fields, whereas coding is far more common in applied sciences (51\% vs.\ 24\% in social sciences, Wave~1). Field composition could therefore create an apparent problem-solving cluster; this is tested in Section~\ref{sec:val}.
+
+\begin{table}[t]
+\caption{EDA reading record (describe/notice $\rightarrow$ limit $\rightarrow$ check next)}\label{tab:eda}
+\centering\scriptsize
+\begin{tabular}{p{2.5cm}p{2.4cm}p{2.5cm}}
+\toprule
+\textbf{Finding} & \textbf{Limit} & \textbf{Check next}\\
+\midrule
+All 12 tasks rose (+2.5 to +14.8 pp) & Different students per wave; small $h$ & Compare structure, not just levels (RQ3)\\
+Median 5$\rightarrow$6 tasks per student & Heavy users inflate raw co-use & Null model keeping breadth fixed\\
+Coding 51\% applied vs 24\% social & Field mix differs by wave & Re-run network in one field (V3d)\\
+Coding $\approx$50\% ``Never'' & Ordinal, skewed & Binarise $\geq$3; test $\geq$4 (V3a)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{F05_usage_dumbbell.pdf}
+\caption{Use rose for every task. Share of users using ChatGPT for each task at least ``Sometimes'', with 95\% intervals; $n=15{,}633$ and $19{,}176$.}
+\label{fig:dumb}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{F06b_field_heatmap.pdf}
+\caption{Field of study shifts coding and calculating; writing tasks vary little. Cell = \% of the field's users (n under each column).}
+\label{fig:field}
+\end{figure}
+
+% ==================================================================
+\section{Technique: Null-Model Co-occurrence Network}\label{sec:tech}
+We explain the technique through five questions.
+
+\emph{What problem does it solve?} Frequencies cannot show which tasks are combined; a raw co-occurrence network mostly repeats popularity. The technique isolates combinations that students prefer beyond chance.
+
+\emph{Why does it fit the RQs?} RQ2 asks which tasks go together and how they group; RQ3 compares this structure across waves. A network with communities answers both directly.
+
+\emph{What data does it need?} A student $\times$ task 0/1 matrix per wave: here $15{,}633\times12$ and $19{,}176\times12$.
+
+\emph{How does it work?} Fig.~\ref{fig:arch} shows the architecture and Fig.~\ref{fig:tech} a worked toy example. (1)~Binarise: $X_{ri}=1$ if student $r$ uses task $i$ at least ``Sometimes'' ($\geq3$; fixed before analysis). (2)~Co-use: $C=X^{\top}X$ and Jaccard $J_{ij}=C_{ij}/(n_i+n_j-C_{ij})$, the share of students using either task who use both. (3)~Null model: 1,000 random matrices with the same row sums (tasks per student) and column sums (users per task), generated by column-pair swaps as in the curveball algorithm \cite{strona2014}, give $\bar J^{null}_{ij}$ and $SD^{null}_{ij}$. (4)~Test: $z_{ij}=(J_{ij}-\bar J^{null}_{ij})/SD^{null}_{ij}$; an edge enters the backbone if $z_{ij}>3.29$ (two-sided $p<.001$, close to Bonferroni for 66 pairs), weighted by the excess $J_{ij}-\bar J^{null}_{ij}$. (5)~Outputs: Louvain communities \cite{blondel2008} on the backbone with modularity $Q$ \cite{newman2006}, and node strength $s_i=\sum_j J_{ij}$ \cite{barrat2004}.
+
+\emph{What do the outputs mean?} A community is a set of tasks that students combine more often than their popularity predicts; a high-strength task is co-used with many others. Neither implies sequence, causality or educational value.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{F07a_architecture.pdf}
+\caption{Technique architecture with the real inputs and outputs of this study. Blue = method steps, orange = outputs, dashed green = validation checks V1--V4.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{F07_technique_diagram.pdf}
+\caption{Worked example of the five steps on a toy matrix (5 students $\times$ 4 tasks; illustrative numbers, not survey data).}
+\label{fig:tech}
+\end{figure*}
+
+% ==================================================================
+\section{Results and Findings (RQ2, RQ3)}
+\emph{Why a backbone is needed.} Raw Jaccard ranged from 0.32 to 0.65 and every pair was linked. The null expectation alone explains most raw co-use ($r=0.91$ and $0.95$; Fig.~\ref{fig:null}). Only 20 (Wave~1) and 21 (Wave~2) of 66 pairs exceed chance; 28 and 26 fall below it.
+
+\emph{Three clusters (RQ2).} The backbone splits into three communities (Fig.~\ref{fig:net}; $Q=0.44$ and $0.40$):
+\begin{itemize}
+\item \textbf{Writing craft}: proofreading, professional and creative writing. This is the tightest cluster (mean within-cluster $z=13$ and $15$); proofreading--professional writing reaches $z=16.7$ and $19.6$.
+\item \textbf{Problem-solving \& study}: calculating, coding, study and personal assistance (mean within-cluster $z=7.8$ and $6.8$); calculating--study assistance $z=17.1$ and $17.7$.
+\item \textbf{Academic \& research}: academic writing, research assistance, summarising, translating and brainstorming. It is the loosest cluster (mean within-cluster $z\approx2$); its core pair is academic writing--research assistance ($z=11.5$ and $14.7$).
+\end{itemize}
+Translating is co-used \emph{less} than chance with academic writing, research and coding ($z$ down to $-9.7$ and $-12.3$; Appendix Fig.~\ref{fig:z}).
+
+\emph{Change between waves (RQ3).} The partition is identical in both waves (ARI = 1.00), edge $z$-scores correlate at 0.95 and strength ranks at $\rho=0.97$. Every task's strength rose with non-overlapping bootstrap intervals (Fig.~\ref{fig:str}); this partly reflects higher use rates (Fig.~\ref{fig:dumb}). In short, the network became denser, not differently organised.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{F08_networks.pdf}
+\caption{Three clusters in both waves. Edges only where co-use exceeds the null model ($z>3.29$); width = excess Jaccard; node size = share of users; colour = Louvain community; identical layout in both panels.}
+\label{fig:net}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{F10_strength.pdf}
+\caption{Every task became more connected. Node strength with 95\% bootstrap intervals (500 resamples).}
+\label{fig:str}
+\end{figure}
+
+% ==================================================================
+\section{Model Validation}\label{sec:val}
+Four pre-specified checks test whether the findings depend on chance, sampling or analytic choices (Table~\ref{tab:val}).
+
+\begin{table*}[t]
+\caption{Validation summary (Wave 1 / Wave 2). ARI = agreement with the main partition (1 = identical); $\rho$ = Spearman correlation of node strength with the main run.}\label{tab:val}
+\centering\footnotesize
+\begin{tabular}{p{2.6cm}p{5.6cm}p{3.0cm}p{5.0cm}}
+\toprule
+\textbf{Check} & \textbf{Question} & \textbf{Result} & \textbf{Verdict}\\
+\midrule
+V1 Null model & Is raw co-use just popularity and breadth? & $r=0.91$ / $0.95$; 20 / 21 edges kept & Backbone needed; structure is beyond chance\\
+V2 Bootstrap (500$\times$) & Do clusters survive resampling students? & Cores together in 96--100\% & Stable; brainstorming is the bridge\\
+V3a Strict threshold ($\geq$4) & Do clusters depend on the binarisation cut? & ARI 0.32 / 0.50; $\rho$ 0.97 / 0.94 & Writing \& problem-solving hold; academic splits\\
+V3b Country cap ($\leq$300) & Do large countries drive the result? & ARI 0.74 / 0.74; $\rho\geq0.99$ & Only brainstorming moves\\
+V3c No straight-liners & Do low-effort answers drive it? & ARI 1.00 / 1.00; $\rho$ 1.00 & No change\\
+V3d Social Sciences only & Is problem-solving a field-mix artefact? & ARI 0.84 / 1.00; $\rho$ 0.94 / 0.98 & Problem-solving holds within one field; only translating separates (W1)\\
+V4 Algorithm & Same partition for other seeds / waves? & 100/100 seeds identical; W1 vs W2 ARI 1.00 & Not a random-seed artefact\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{V1 Null-model check.} Fig.~\ref{fig:null} plots observed against expected Jaccard; points on the diagonal are fully explained by popularity and breadth. The backbone keeps only the blue points above it.
+
+\emph{V2 Bootstrap.} Resampling students 500 times, the writing-craft trio and the problem-solving quartet were grouped together in 96--100\% of resamples (Fig.~\ref{fig:boot}). Brainstorming was split 54\% writing / 46\% academic in Wave~1 and leaned 75\% academic in Wave~2; translating joined the academic cluster in 84--85\%.
+
+\emph{V3 Robustness and V4 algorithm.} Fig.~\ref{fig:rob} shows membership under each alternative. The writing-craft and problem-solving cores are stable; the academic cluster---already the loosest---is the part that changes, mainly under the stricter threshold. Removing straight-liners changes nothing (ARI 1.00). Within Social Sciences alone, where coding is least common, the problem-solving cluster still appears (ARI 0.84 and 1.00; only translating separates in Wave~1), so it is not an artefact of field mix. Louvain returned the same partition for all 100 seeds (V4).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{F11_null_model_check.pdf}
+\caption{V1: most raw co-use is explained by the null model; only pairs above the diagonal enter the backbone (66 pairs per wave).}
+\label{fig:null}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{F12b_bootstrap_membership.pdf}
+\caption{V2: share of 500 bootstrap resamples in which each uncertain task is grouped with each core.}
+\label{fig:boot}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{F13_robustness.pdf}
+\caption{V3: community membership of every task under alternative specifications, with ARI and $\rho$ against the main run.}
+\label{fig:rob}
+\end{figure*}
+
+% ==================================================================
+\section{Discussion}
+Table~\ref{tab:align} aligns each research question with its method, evidence and finding.
+
+\begin{table}[t]
+\caption{Alignment of RQs, method, evidence and finding}\label{tab:align}
+\centering\scriptsize
+\begin{tabular}{p{0.5cm}p{1.6cm}p{1.6cm}p{3.4cm}}
+\toprule
+\textbf{RQ} & \textbf{Method} & \textbf{Evidence} & \textbf{Finding}\\
+\midrule
+RQ1 & Rates, 95\% CI, $h$ & Fig.~\ref{fig:dumb}, \ref{fig:field} & Use rose for all 12 tasks; field shifts coding\\
+RQ2 & Null-model backbone, Louvain & Fig.~\ref{fig:net}, \ref{fig:null} & Three clusters; translating apart\\
+RQ3 & ARI, bootstrap, V3, V4 & Fig.~\ref{fig:str}--\ref{fig:rob}, Tab.~\ref{tab:val} & Same clusters, denser network; academic cluster least robust\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{What the network adds.} Frequencies say that use grew for all tasks; the network shows that growth did not reorganise how tasks are combined. Students used more tasks within three stable profiles. As an interpretation, these profiles suggest different needs: polishing text (writing craft), producing coursework from sources (academic \& research), and practising problems (problem-solving \& study). Integrity guidance that targets only ``AI writing'' may therefore miss the problem-solving profile. Translation is co-used less than expected with academic tasks, suggesting a language-support pattern worth studying separately.
+
+\emph{Limitations.} (1)~Both waves are convenience samples dominated by some countries; results describe respondents, not all students worldwide. (2)~Q18 is self-reported; binarisation loses information and the academic cluster depends on the threshold. (3)~Both waves are after ChatGPT's release and use different students, so changes are between groups, not within individuals. (4)~Co-occurrence is not sequence or causation. (5)~Bootstrap reuses the full-sample null moments, slightly understating uncertainty for borderline edges.
+
+% ==================================================================
+\section{Conclusion}
+Across 34,809 student ChatGPT users in two global survey waves, profiling and preparation produced comparable, documented samples; EDA showed that reported use rose for all twelve tasks; and a co-occurrence network tested against a degree-preserving null model revealed three task profiles---writing craft, academic \& research, problem-solving \& study---that are identical in both waves. Validation shows that the writing-craft and problem-solving profiles are robust, while the academic profile is the loosest and should be interpreted with care.
+
+\section*{Reproducibility and AI-use statement}
+Data, code and a README are in the project repository; \texttt{python src/run\_all.py} regenerates every table and figure from the raw files with fixed seeds. Generative AI (Claude) was used to help write code and draft text; the author checked all analyses, numbers, figures and references and takes responsibility for them.
+
+\begin{thebibliography}{99}
+\bibitem{kasneci2023} E. Kasneci \emph{et al.}, ``ChatGPT for good? On opportunities and challenges of large language models for education,'' \emph{Learning and Individual Differences}, vol. 103, p. 102274, 2023.
+\bibitem{ravselj2025} D. Ravšelj \emph{et al.}, ``Higher education students' perceptions of ChatGPT: A global study of early reactions,'' \emph{PLOS ONE}, vol. 20, no. 2, p. e0315011, 2025.
+\bibitem{data_w1} D. Ravšelj, A. Aristovnik, D. Keržič, N. Tomaževič, L. Umek, N. Brezovar \emph{et al.}, ``Higher Education Students' Early Perceptions of ChatGPT: Global Survey Data,'' Mendeley Data, V2, 2025, doi: 10.17632/ymg9nsn6kn.2.
+\bibitem{data_w2} A. Aristovnik, D. Ravšelj, D. Keržič, N. Tomaževič, L. Umek, N. Brezovar \emph{et al.}, ``Higher Education Students' Evolving Perceptions of ChatGPT: Global Survey Data from the Academic Year 2024--2025,'' Mendeley Data, V2, 2025, doi: 10.17632/nv2343nwsb.2.
+\bibitem{jaccard1912} P. Jaccard, ``The distribution of the flora in the alpine zone,'' \emph{New Phytologist}, vol. 11, no. 2, pp. 37--50, 1912.
+\bibitem{barrat2004} A. Barrat, M. Barthélemy, R. Pastor-Satorras, and A. Vespignani, ``The architecture of complex weighted networks,'' \emph{PNAS}, vol. 101, no. 11, pp. 3747--3752, 2004.
+\bibitem{gotelli2000} N. J. Gotelli, ``Null model analysis of species co-occurrence patterns,'' \emph{Ecology}, vol. 81, no. 9, pp. 2606--2621, 2000.
+\bibitem{strona2014} G. Strona, D. Nappo, F. Boccacci, S. Fattorini, and J. San-Miguel-Ayanz, ``A fast and unbiased procedure to randomize ecological binary matrices with fixed row and column totals,'' \emph{Nature Communications}, vol. 5, p. 4114, 2014.
+\bibitem{serrano2009} M. Á. Serrano, M. Boguñá, and A. Vespignani, ``Extracting the multiscale backbone of complex weighted networks,'' \emph{PNAS}, vol. 106, no. 16, pp. 6483--6488, 2009.
+\bibitem{newman2006} M. E. J. Newman, ``Modularity and community structure in networks,'' \emph{PNAS}, vol. 103, no. 23, pp. 8577--8582, 2006.
+\bibitem{blondel2008} V. D. Blondel, J.-L. Guillaume, R. Lambiotte, and E. Lefebvre, ``Fast unfolding of communities in large networks,'' \emph{J. Stat. Mech.}, P10008, 2008.
+\bibitem{hubert1985} L. Hubert and P. Arabie, ``Comparing partitions,'' \emph{Journal of Classification}, vol. 2, pp. 193--218, 1985.
+\end{thebibliography}
+
+% ==================================================================
+\onecolumn
+\appendix
+\section*{Appendix: additional profiling and EDA figures}
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\textwidth]{F04_likert_profile.pdf}
+\caption{Univariate: full five-point distribution of Q18 by wave.}\label{fig:likert}
+\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.6\textwidth]{F06_breadth.pdf}
+\caption{Number of tasks used per student.}\label{fig:breadth}
+\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\textwidth]{F03_composition.pdf}
+\caption{Coverage: composition of the analytic samples.}\label{fig:comp}
+\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.55\textwidth]{F02_missingness.pdf}
+\caption{Completeness: item missingness among ChatGPT users.}\label{fig:missing}
+\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\textwidth]{F09_zscore_heatmap.pdf}
+\caption{Edge $z$-scores against the null model, ordered by community.}\label{fig:z}
+\end{figure}
+
+\end{document}

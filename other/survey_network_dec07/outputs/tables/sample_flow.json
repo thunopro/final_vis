@@ -1,0 +1,28 @@
+{
+  "W1": {
+    "raw": 23218,
+    "after_dedup": 23188,
+    "users": 15998,
+    "non_users_or_missing": 7190,
+    "partial_q18": 316,
+    "all_q18_missing": 49,
+    "analytic": 15633,
+    "countries_raw": 109,
+    "countries_analytic": 100,
+    "duplicate_rows": 30,
+    "out_of_range_q18": 0
+  },
+  "W2": {
+    "raw": 22963,
+    "after_dedup": 22836,
+    "users": 19683,
+    "non_users_or_missing": 3153,
+    "partial_q18": 445,
+    "all_q18_missing": 62,
+    "analytic": 19176,
+    "countries_raw": 120,
+    "countries_analytic": 109,
+    "duplicate_rows": 127,
+    "out_of_range_q18": 0
+  }
+}

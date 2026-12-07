@@ -1,0 +1,8 @@
+Variable,dtype,Semantic type,Role
+title / abstract,text,Unstructured text,Model input (title. abstract)
+publication_date,string,Temporal (day),Pre/Post split at 30 Nov 2022
+publication_year,int,Temporal (ordinal),Topics over time (yearly)
+field,string,Nominal (26 fields),EDA context variable
+source,string,Nominal (high card.),Coverage check
+cited_by_count,int,Count (ratio),Profile only (not used)
+is_retracted,bool,Binary,Exclusion filter

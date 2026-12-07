@@ -1,0 +1,243 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% Design: assertion-evidence talk. Headline = the finding; one picture or one number per slide; few words.
+% Type: Lato Black (headlines, numbers) + Lato (text). Colour: white ground, ink #101418, slate #5b6573,
+% one warm-yellow slab (#ffd84a) behind the single key figure of a slide; chart colours as in the paper.
+\usepackage{fontspec}
+\setsansfont{Lato}[UprightFont=* Medium, BoldFont=* Black, ItalicFont=* Medium Italic, BoldItalicFont=* Black Italic]
+\newfontfamily\light{Lato Light}
+\usepackage{unicode-math}
+\setmathfont{DejaVu Math TeX Gyre}
+\setmonofont{Liberation Mono}
+\usepackage{graphicx}
+\usepackage{tikz}
+\graphicspath{{fig/}{../outputs/figures/}}
+
+\definecolor{ink}{HTML}{101418}
+\definecolor{slate}{HTML}{5b6573}
+\definecolor{rule}{HTML}{d9dde2}
+\definecolor{hi}{HTML}{ffd84a}
+\definecolor{cblue}{HTML}{257de0}
+\definecolor{corange}{HTML}{f47230}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{structure}{fg=ink}
+\setbeamerfont{frametitle}{size=\fontsize{21}{24}}
+\setbeamertemplate{frametitle}{\vspace{0.55cm}\hspace*{0.05cm}\parbox{0.92\paperwidth}{\raggedright\bfseries\insertframetitle}\par\vspace{0.1cm}}
+\setbeamersize{text margin left=0.9cm,text margin right=0.9cm}
+\newcommand{\where}{}
+\setbeamertemplate{footline}{%
+ \begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0,text=slate] at ([xshift=0.95cm,yshift=0.35cm]current page.south west){\fontsize{7.5}{9}\selectfont\where};
+  \node[anchor=south east,inner sep=0,text=slate] at ([xshift=-0.9cm,yshift=0.35cm]current page.south east){\fontsize{7.5}{9}\selectfont\insertframenumber};
+ \end{tikzpicture}}
+\newcommand{\bignum}[1]{{\fontsize{46}{48}\selectfont\bfseries #1}}
+\newcommand{\midnum}[1]{{\fontsize{30}{32}\selectfont\bfseries #1}}
+\newcommand{\slab}[1]{\colorbox{hi}{\strut\,#1\,}}
+\newcommand{\fignote}[1]{{\small\color{slate}#1}}
+
+\begin{document}
+
+% 1 ==================================================================
+{\setbeamertemplate{footline}{}
+\begin{frame}
+\vspace{1.1cm}
+{\fontsize{40}{42}\selectfont\bfseries arXiv after ChatGPT}\\[0.35cm]
+{\fontsize{17}{21}\selectfont\light More papers, more AI, bigger teams,\\ and the return of the single author}\\[1.6cm]
+{\normalsize\bfseries Nguyễn Khắc Thụ}\\[0.1cm]
+{\small\color{slate} 11248480 \quad AI 66A \quad Data Visualisation, National Economics University}
+\end{frame}}
+
+% 2 ==================================================================
+\renewcommand{\where}{Question}
+\begin{frame}{We know AI changed how papers are written.\\ Did it change what gets published?}
+\vspace{0.7cm}
+\begin{columns}[T]
+\column{0.3\textwidth}
+\midnum{Volume}\\[0.25cm]
+{\color{slate}How many new papers?}
+\column{0.3\textwidth}
+\midnum{Fields}\\[0.25cm]
+{\color{slate}Which fields grew, and do papers still span several?}
+\column{0.3\textwidth}
+\midnum{Authors}\\[0.25cm]
+{\color{slate}How many people sign a paper?}
+\end{columns}
+\vfill
+\fignote{Before vs after ChatGPT (30 Nov 2022). Every paper on arXiv, Dec 2016 -- Sep 2026.}
+\vspace{0.6cm}
+\end{frame}
+
+% 3 ==================================================================
+\renewcommand{\where}{Data}
+\begin{frame}{3.2 million records become 1.98 million clean papers}
+\vspace{0.4cm}
+\centering
+\includegraphics[width=\linewidth]{P1_cleaning_flow.png}\\[0.6cm]
+\begin{columns}[c]
+\column{0.42\textwidth}
+\midnum{\slab{99.8--100.3\%}}\\[0.15cm]
+{\color{slate}match with arXiv's own yearly counts}
+\column{0.5\textwidth}
+\includegraphics[width=\linewidth]{P3_validation.png}
+\end{columns}
+\end{frame}
+
+% 4 ==================================================================
+\renewcommand{\where}{Exploring}
+\begin{frame}{Two things to handle: January is quiet,\\ and a few papers have thousands of authors}
+\vspace{0.3cm}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\includegraphics[width=\linewidth]{E2_seasonality.png}\\[0.1cm]
+\fignote{So we compare the same calendar months.}
+\column{0.49\textwidth}
+\includegraphics[width=\linewidth]{E4_distributions.png}\\[0.1cm]
+\fignote{So we use medians and shares, not means.}
+\end{columns}
+\end{frame}
+
+% 5 ==================================================================
+\renewcommand{\where}{Method}
+\begin{frame}{Method: monthly series, compared in equal 36-month windows}
+\vspace{0.1cm}
+\centering
+\includegraphics[width=0.84\linewidth]{D1_technique_diagram.pdf}
+\end{frame}
+
+% 6 ==================================================================
+\begin{frame}{One paper becomes one row. Rows become monthly shares.}
+\vspace{0.6cm}
+\begin{columns}[c]
+\column{0.4\textwidth}
+{\ttfamily\small arXiv 2511.14688\\[0.1cm]
+18 Nov 2025\\[0.1cm]
+cs.CL cs.AI\\[0.1cm]
+3 authors}\\[0.5cm]
+{\color{slate}$\downarrow$}\\[0.3cm]
+{\small CS \quad after \quad cross-listed \quad 2--3 authors}
+\column{0.55\textwidth}
+{\color{slate}CS papers with 10 or more authors}\\[0.3cm]
+\bignum{2.38\%}\;{\color{slate}\midnum{$\rightarrow$}}\;\bignum{\slab{5.61\%}}\\[0.3cm]
+\fignote{4,239 of 178,167 before \quad 17,335 of 308,944 after}
+\end{columns}
+\end{frame}
+
+% 7 ==================================================================
+\renewcommand{\where}{Volume}
+\begin{frame}{Growth stalled in 2021--22, then jumped to 16.5\% a year}
+\vspace{0.2cm}
+\begin{columns}[c]
+\column{0.68\textwidth}
+\includegraphics[width=\linewidth]{Q1a_yearly_papers.png}
+\column{0.28\textwidth}
+{\color{slate}papers per month}\\[0.2cm]
+\midnum{15,110}\\[0.05cm]
+{\small\color{slate}before}\\[0.35cm]
+\midnum{\slab{20,211}}\\[0.05cm]
+{\small\color{slate}after}\\[0.35cm]
+\midnum{29,532}\\[0.05cm]
+{\small\color{slate}2026}
+\end{columns}
+\end{frame}
+
+% 8 ==================================================================
+\renewcommand{\where}{Fields}
+\begin{frame}{Computer science is now half of arXiv, rising at its old pace}
+\vspace{0.2cm}
+\begin{columns}[c]
+\column{0.68\textwidth}
+\includegraphics[width=\linewidth]{Q2a_field_mix.png}
+\column{0.28\textwidth}
+\bignum{\slab{48\%}}\\[0.15cm]
+{\color{slate}of new papers in 2026, up from 21\% in 2017}
+\end{columns}
+\end{frame}
+
+% 9 ==================================================================
+\begin{frame}{Inside computer science, AI categories took the growth}
+\vspace{0.2cm}
+\begin{columns}[c]
+\column{0.68\textwidth}
+\includegraphics[width=\linewidth]{Q2b_category_change.png}
+\column{0.28\textwidth}
+\midnum{+166\%}\\[0.05cm]{\small\color{slate}cs.AI, Artificial Intelligence}\\[0.4cm]
+\midnum{\slab{+125\%}}\\[0.05cm]{\small\color{slate}cs.CL, language models}\\[0.4cm]
+\midnum{+4\%}\\[0.05cm]{\small\color{slate}hep-th, for comparison}
+\end{columns}
+\end{frame}
+
+% 10 =================================================================
+\begin{frame}{Fewer papers now span several fields}
+\vspace{0.2cm}
+\begin{columns}[c]
+\column{0.68\textwidth}
+\includegraphics[width=\linewidth]{Q2c_crosslisting.png}
+\column{0.28\textwidth}
+\midnum{57.4\%}\\[0.05cm]{\small\color{slate}cross-listed, 2020}\\[0.4cm]
+\midnum{\slab{50.9\%}}\\[0.05cm]{\small\color{slate}2026, falling in every field}
+\end{columns}
+\end{frame}
+
+% 11 =================================================================
+\renewcommand{\where}{Authors}
+\begin{frame}{Four to nine authors is now the most common team}
+\vspace{0.2cm}
+\begin{columns}[c]
+\column{0.68\textwidth}
+\includegraphics[width=\linewidth]{Q3a_team_size.png}
+\column{0.28\textwidth}
+{\color{slate}median authors}\\[0.2cm]
+\bignum{3 {\color{slate}$\rightarrow$} \slab{4}}
+\end{columns}
+\end{frame}
+
+% 12 =================================================================
+\begin{frame}{Big CS teams tripled. Single authors came back in 2026.}
+\vspace{0.2cm}
+\centering
+\includegraphics[width=0.96\linewidth]{Q3b_solo_and_large_teams.png}\\[0.35cm]
+\begin{columns}[T]
+\column{0.45\textwidth}\centering
+\midnum{10.9\% $\rightarrow$ \slab{14.8\%}}\\{\small\color{slate}single-author papers, 2024 to 2026}
+\column{0.45\textwidth}\centering
+\midnum{2.8\% $\rightarrow$ 7.8\%}\\{\small\color{slate}CS papers with 10+ authors, 2022 to 2026}
+\end{columns}
+\end{frame}
+
+% 13 =================================================================
+\renewcommand{\where}{Summary}
+\begin{frame}{Two trends sped up, two carried on, two reversed}
+\vspace{0.1cm}
+\centering
+\includegraphics[width=0.8\linewidth]{S1_six_indicators.png}
+\end{frame}
+
+% 14 =================================================================
+\renewcommand{\where}{Conclusion}
+\begin{frame}{What changed after ChatGPT}
+\vspace{0.5cm}
+\begin{columns}[T]
+\column{0.58\textwidth}
+{\large\bfseries More papers.}\\[0.05cm]{\color{slate}Growth went from 2\% to 12--17\% a year.}\\[0.45cm]
+{\large\bfseries More AI.}\\[0.05cm]{\color{slate}cs.AI and cs.CL more than doubled; fewer papers cross fields.}\\[0.45cm]
+{\large\bfseries Teams split.}\\[0.05cm]{\color{slate}Large CS teams tripled; single authors returned.}
+\column{0.36\textwidth}
+{\small\bfseries What this does not show}\\[0.2cm]
+{\small\color{slate}Cause. COVID recovery and AI funding changed too.\\[0.15cm]
+Science as a whole. arXiv is about 7\% of world output.\\[0.15cm]
+A full 2026. Data end in September.}
+\end{columns}
+\end{frame}
+
+% 15 =================================================================
+{\setbeamertemplate{footline}{}
+\begin{frame}
+\vspace{1.6cm}
+{\fontsize{40}{42}\selectfont\bfseries Thank you}\\[0.4cm]
+{\fontsize{17}{21}\selectfont\light Questions welcome}\\[1.8cm]
+{\small\color{slate}Data: arXiv Dataset, Cornell University (CC0). Code and steps: README.md}
+\end{frame}}
+
+\end{document}

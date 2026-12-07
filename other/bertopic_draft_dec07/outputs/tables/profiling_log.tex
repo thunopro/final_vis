@@ -1,0 +1,15 @@
+\scriptsize
+\begin{tabular}{p{1.6cm}p{4.6cm}p{1.8cm}}
+\toprule
+\textbf{Check} & \textbf{Evidence} & \textbf{Action} \\
+\midrule
+Structure & Nested JSON; abstract stored as inverted index; 18,784 rows from 15 queries & Rebuild abstracts; flatten \\
+Variable meaning & publication\_date = first online date; year $\neq$ date-year in 0 works & Split Pre/Post on date \\
+Completeness & No DOI 7.4\%; no field 0.2\%; no keywords 0.0\%; short/empty abstract 81 & Require $\geq$50-word abstract \\
+Uniqueness & 12.2\% of works hit $>$1 query; 0 DOI and 149 title duplicates & Dedupe by id, DOI, title \\
+Validity & 0 retracted; 0 boiler-plate abstracts; 0 unparsable dates & Exclude \\
+Consistency & Keyword search also matches off-topic uses (e.g. 'peer-reviewed literature') & Screening rule + manual audit \\
+Distribution & Abstract length median 222 words (p99 2506); citations median 4, max 6,110 & Not used as weights \\
+Coverage/timing & Volume rises steeply; 9.2\% of dates are 1 Jan (year-only dates); top-10 sources 5.9\% & Normalise by all works; yearly bins \\
+\bottomrule
+\end{tabular}

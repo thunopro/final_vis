@@ -1,0 +1,19 @@
+{
+ "query": "(\"Artificial Intelligence\"[MeSH] OR \"Natural Language Processing\"[MeSH] OR \"Generative Artificial Intelligence\"[MeSH] OR chatgpt[tiab] OR \"large language model\"[tiab] OR \"large language models\"[tiab] OR \"generative AI\"[tiab] OR \"artificial intelligence\"[tiab] OR \"machine learning\"[tiab] OR \"natural language processing\"[tiab]) AND (\"Writing\"[Majr] OR \"Publishing\"[Majr] OR \"Peer Review, Research\"[Majr] OR \"Authorship\"[Majr] OR \"Plagiarism\"[Majr] OR \"Scientific Misconduct\"[Majr] OR \"Editorial Policies\"[Majr] OR \"Periodicals as Topic\"[Majr] OR \"scientific writing\"[ti] OR \"academic writing\"[ti] OR \"medical writing\"[ti] OR \"peer review\"[ti] OR \"scientific publishing\"[ti] OR \"academic publishing\"[ti] OR \"scholarly publishing\"[ti] OR plagiarism[ti] OR authorship[ti] OR \"research integrity\"[ti] OR \"scientific integrity\"[ti] OR \"academic integrity\"[ti] OR \"scientific manuscripts\"[ti] OR \"scientific papers\"[ti] OR \"research papers\"[ti] OR \"scientific abstracts\"[ti] OR \"journal editors\"[ti] OR \"scientific literature\"[ti] OR ((systematic review*[ti] OR \"literature review\"[ti]) AND (screening[ti] OR automat*[ti]))) AND hasabstract AND english[la]",
+ "years": [
+  2019,
+  2026
+ ],
+ "search_counts": {
+  "2019": 65,
+  "2020": 83,
+  "2021": 91,
+  "2022": 122,
+  "2023": 193,
+  "2024": 253,
+  "2025": 467,
+  "2026": 581
+ },
+ "retrieved": "2026-12-07",
+ "n_records": 1854
+}

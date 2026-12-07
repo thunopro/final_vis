@@ -1,0 +1,4 @@
+variable,n,mean,sd,min,Q1,median,Q3,P99,max,skewness
+Authors per paper,1983132,5.34,27.47,1,2.0,3.0,5.0,26.0,3435,36.11
+Abstract length (words),1983132,159.86,58.54,1,119.0,159.0,200.0,286.0,864,0.02
+Categories per paper,1983132,1.82,0.98,1,1.0,2.0,2.0,5.0,9,1.28

@@ -1,0 +1,315 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{Liberation Sans}
+\usepackage{unicode-math}
+\setmathfont{DejaVu Math TeX Gyre}
+\setmonofont{Liberation Mono}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\graphicspath{{../outputs/figures/}}
+
+% ---------- visual style ----------
+\definecolor{ink}{HTML}{191919}
+\definecolor{ink2}{HTML}{666666}
+\definecolor{wone}{HTML}{257de0}
+\definecolor{wtwo}{HTML}{f47230}
+\definecolor{aqua}{HTML}{00a888}
+\definecolor{bg}{HTML}{f1f4f8}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamercolor{structure}{fg=wone}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\color{wone}\rule{0.9ex}{0.9ex}}}
+\setbeamertemplate{frametitle}{\vspace{0.2cm}\insertframetitle\par\vspace{-0.15cm}{\color{wone}\rule{1.2cm}{2pt}}\vspace{-0.2cm}}
+\setbeamertemplate{footline}{\hspace{0.4cm}{\color{ink2}\scriptsize Nguyễn Khắc Thụ $\cdot$ Which ChatGPT uses go together?}\hfill{\color{ink2}\scriptsize\insertframenumber}\hspace{0.4cm}\vspace{0.2cm}}
+
+% roadmap: highlight the current part (1..4)
+\newcommand{\roadmap}[1]{%
+ \begin{tikzpicture}[overlay,remember picture]
+ \node[anchor=south east,inner sep=0] at ([xshift=-0.9cm,yshift=0.12cm]current page.south east){%
+  \scriptsize\sffamily
+  \foreach \i/\t in {1/Profiling \& prep,2/EDA,3/Technique,4/Results \& validation}{%
+   \ifnum\i=#1\colorbox{wone}{\color{white}\textbf{\i\,\t}}\else\colorbox{bg}{\color{ink2}\i\,\t}\fi\,}};
+ \end{tikzpicture}}
+\newcommand{\takeaway}[1]{\vspace{-0.05cm}\begin{center}\colorbox{bg}{\parbox{0.95\linewidth}{\centering\small #1}}\end{center}}
+\newcommand{\dnlc}[4]{{\small\textbf{\color{wone}Describe} #1\\[0.12cm]\textbf{\color{wone}Notice} #2\\[0.12cm]\textbf{\color{wtwo}Limit} #3\\[0.12cm]\textbf{\color{aqua}Check next} #4}}
+
+\begin{document}
+
+% 1 ==================================================================
+\begin{frame}[plain]
+\vspace{1.0cm}
+{\Huge\bfseries Which ChatGPT Uses\\[0.15cm] Go Together?}\\[0.35cm]
+{\large\color{ink2} A null-model co-occurrence network of students' tasks\\ in two global survey waves (2023--24 vs 2024--25)}\\[0.8cm]
+{\color{wone}\rule{2cm}{3pt}}\\[0.3cm]
+\textbf{Nguyễn Khắc Thụ} \quad$\cdot$\quad 11248480 \quad$\cdot$\quad AI 66A\\
+{\small\color{ink2} Final Individual Project -- Data Visualisation -- National Economics University}
+\end{frame}
+
+% 2 ==================================================================
+\begin{frame}{Frequencies show \emph{how much}, not \emph{what goes with what}}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\begin{itemize}\small
+\item Surveys report \textbf{one bar per task}.
+\item Students \textbf{combine} tasks: summarise, draft, search\,\dots
+\item Teachers need the \textbf{combinations}, not only a ranking.
+\end{itemize}
+\vspace{0.25cm}
+{\small\color{ink2}Data: Global ChatGPT Student Survey, 2 public waves, 12 tasks (Q18), identical wording.}
+\column{0.53\textwidth}
+\small
+\textbf{\color{wone}RQ1 -- Explore}\; How often are the 12 tasks used, and how did it change between waves?\\[0.2cm]
+\textbf{\color{wone}RQ2 -- Technique}\; Which tasks are co-used \emph{more than chance}, and which clusters form?\\[0.2cm]
+\textbf{\color{wone}RQ3 -- Explain \& validate}\; Did the structure change? Is it robust?
+\end{columns}
+\vspace{0.35cm}
+\begin{center}\scriptsize
+\colorbox{bg}{\textbf{1} Profiling \& preparation} $\rightarrow$ \colorbox{bg}{\textbf{2} EDA (RQ1)} $\rightarrow$ \colorbox{bg}{\textbf{3} Technique} $\rightarrow$ \colorbox{bg}{\textbf{4} Results \& validation (RQ2--3)}
+\end{center}
+\end{frame}
+
+% 3 ==================================================================
+\begin{frame}{What data do we have? Dataset card \& semantic types}
+\roadmap{1}
+\vspace{0.15cm}
+\begin{columns}[T]
+\column{0.42\textwidth}\small
+\textbf{Source} Global ChatGPT Student Survey, Mendeley Data, CC BY 4.0\\[0.12cm]
+\textbf{Unit} 1 row = 1 student response (no ID)\\[0.12cm]
+\textbf{Size} W1 23,218 $\times$ 174 \;$\cdot$\; W2 22,963 $\times$ 180\\[0.12cm]
+\textbf{Timing} W1 Oct 23--Feb 24 \;$\cdot$\; W2 Oct 24--Feb 25\\[0.12cm]
+\textbf{Sampling} convenience, 200+ partner universities
+\column{0.58\textwidth}
+\scriptsize
+\begin{tabular}{lll}
+\toprule
+\textbf{Variable} & \textbf{dtype $\rightarrow$ semantic type} & \textbf{Role}\\
+\midrule
+Q18a--l (12 tasks) & float $\rightarrow$ \textbf{ordinal} 1--5 & outcome\\
+Q13 / Q13a & float $\rightarrow$ binary & user filter\\
+Q4 country & text $\rightarrow$ nominal & coverage check\\
+Q10 field & code $\rightarrow$ nominal & EDA stratifier\\
+Q8 level & code $\rightarrow$ ordinal & profile only\\
+Q3 age & mixed $\rightarrow$ ratio & \textit{not used}\\
+\bottomrule
+\end{tabular}
+\end{columns}
+\takeaway{Q18 is \textbf{ordinal}: we never average codes, we use ``\% at least \emph{Sometimes}'' and test a stricter cut.}
+\end{frame}
+
+% 4 ==================================================================
+\begin{frame}{Is it suitable? Eight profiling checks}
+\roadmap{1}
+\vspace{0.1cm}
+\centering\scriptsize
+\begin{tabular}{p{2.0cm}p{6.4cm}p{4.6cm}}
+\toprule
+\textbf{Check} & \textbf{Evidence (W1 / W2)} & \textbf{Next action}\\
+\midrule
+Structure & wide table, codes not labels & map codes $\rightarrow$ labels\\
+Variable meaning & Q18 identical; Q13 format changed in W2 & harmonise user filter\\
+Completeness & Q18 missing $<$1\% per item among users & keep complete cases\\
+Uniqueness & 30 / 127 duplicate rows; \textbf{no respondent ID} & drop duplicates; state limit\\
+Validity & Q18 out-of-range = 0; \textbf{age 2--2006} (birth years) & use Q18; drop age\\
+Consistency & 2 / 2 non-users answered Q18; \textbf{4.0 / 4.7\% straight-liners} & exclude non-users; test (V3c)\\
+Distribution & coding $\approx$ 50\% ``Never'' (pile at 1) & report \% $\geq$ Sometimes\\
+Coverage/timing & 100 / 109 countries; top-10 $\approx$ 46--48\% & country-cap check (V3b)\\
+\bottomrule
+\end{tabular}
+\takeaway{Q18 is clean and comparable; the risks are \textbf{who} answered (coverage) and \textbf{how} (straight-lining) $\Rightarrow$ tested later.}
+\end{frame}
+
+% 5 ==================================================================
+\begin{frame}{Preparation: documented decisions, 46k $\rightarrow$ 34.8k}
+\roadmap{1}
+\vspace{0.05cm}
+\centering
+\includegraphics[height=0.42\textheight]{F01_sample_flow.pdf}\par\vspace{0.1cm}
+\begin{columns}[T]
+\column{0.62\textwidth}
+\scriptsize
+\begin{tabular}{p{2.1cm}p{2.9cm}r}
+\toprule
+\textbf{Issue} & \textbf{Decision} & \textbf{Rows W1 / W2}\\
+\midrule
+Duplicate rows & drop & 30 / 127\\
+Non-users & exclude & 7,190 / 3,153\\
+Incomplete Q18 & exclude, no imputation & 365 / 507\\
+Ordinal 1--5 & derive $X=1$ if $\geq$3 & 0 / 0\\
+Implausible age & variable not used & 0 / 0\\
+\bottomrule
+\end{tabular}
+\column{0.34\textwidth}
+\small\textbf{After (validated):}\\ 15,633 / 19,176 users\\ 0 duplicates $\cdot$ 0 missing $\cdot$ 0 invalid Q18
+\end{columns}
+\end{frame}
+
+% 6 ==================================================================
+\begin{frame}{RQ1: use rose for \emph{every} task}
+\roadmap{2}
+\vspace{0.1cm}
+\begin{columns}[c]
+\column{0.6\textwidth}
+\includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{F05_usage_dumbbell.pdf}
+\column{0.4\textwidth}
+\dnlc{+2.5 pp (coding) to +14.8 pp (study assistance).}
+{Brainstorming, summarising, academic writing, research lead in both waves; median 5 $\rightarrow$ 6 tasks per student.}
+{Different students per wave; small effects ($h\leq0.30$).}
+{Which tasks are used \emph{together}?}
+\end{columns}
+\end{frame}
+
+% 7 ==================================================================
+\begin{frame}{Multivariate EDA: add one justified variable -- field of study}
+\roadmap{2}
+\vspace{0.1cm}
+\begin{columns}[c]
+\column{0.62\textwidth}
+\includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{F06b_field_heatmap.pdf}
+\column{0.38\textwidth}
+\dnlc{Writing tasks vary little across fields.}
+{Coding: \textbf{51\%} applied vs \textbf{24\%} social sciences (W1).}
+{A ``coding'' cluster could just be field mix.}
+{Re-run the network inside one field (V3d).}
+\end{columns}
+\end{frame}
+
+% 8 ==================================================================
+\begin{frame}{The technique in five questions}
+\roadmap{3}
+\vspace{0.15cm}
+\small
+\begin{tabular}{>{\bfseries\color{wone}}p{4.0cm}p{9.6cm}}
+What problem? & Frequencies hide combinations; a raw co-use network only repeats \textbf{popularity}.\\[0.12cm]
+Why fits the RQs? & RQ2 = which tasks go together and how they group; RQ3 = compare waves.\\[0.12cm]
+What data? & Student $\times$ task 0/1 matrix: 15,633 $\times$ 12 and 19,176 $\times$ 12.\\[0.12cm]
+How does it work? & Jaccard co-use $\rightarrow$ compare with \textbf{1,000 shuffles that keep each student's \#tasks and each task's \#users} $\rightarrow$ keep pairs with $z>3.29$ $\rightarrow$ Louvain clusters.\\[0.12cm]
+What do outputs mean? & Cluster = tasks combined \emph{more than popularity predicts}. Not sequence, not causation.\\
+\end{tabular}
+\takeaway{\textbf{Idea in one line:} popular tasks meet by luck -- we keep only the pairs that meet \emph{more often than luck}.}
+\end{frame}
+
+% 9 ==================================================================
+\begin{frame}{Architecture: input $\rightarrow$ method $\rightarrow$ output, with checks}
+\roadmap{3}
+\vspace{0.2cm}
+\centering
+\includegraphics[width=0.98\textwidth]{F07a_architecture.pdf}
+\end{frame}
+
+% 10 =================================================================
+\begin{frame}{Worked example: 5 students $\times$ 4 tasks}
+\roadmap{3}
+\vspace{0.2cm}
+\centering
+\includegraphics[width=0.99\textwidth]{F07_technique_diagram.pdf}
+\takeaway{Write \& Proof: 2 of the 3 students who use either use both $\Rightarrow J=0.67$; kept only if higher than in the shuffles.}
+\end{frame}
+
+% 11 =================================================================
+\begin{frame}{RQ2: three clusters, the same in both waves}
+\roadmap{4}
+\vspace{0.1cm}
+\centering
+\includegraphics[height=0.66\textheight]{F08_networks.pdf}\par
+\takeaway{\textcolor{wone}{\textbf{Writing craft}} tightest (proofreading--professional $z$ = 17 / 20) $\cdot$ \textcolor{aqua}{\textbf{Problem-solving}} (calculating--study $z$ = 17 / 18) $\cdot$ \textcolor{wtwo}{\textbf{Academic \& research}} loosest\\ ARI W1 vs W2 = \textbf{1.00} $\cdot$ network denser in W2 (every strength $\uparrow$), not reorganised}
+\end{frame}
+
+% 12 =================================================================
+\begin{frame}{Validation V1: is the network more than popularity?}
+\roadmap{4}
+\vspace{0.1cm}
+\centering
+\includegraphics[height=0.62\textheight]{F11_null_model_check.pdf}
+\takeaway{Popularity explains most raw co-use ($r$ = 0.91 / 0.95). Only \textbf{20 / 21 of 66} pairs exceed chance $\rightarrow$ these form the clusters.}
+\end{frame}
+
+% 13 =================================================================
+\begin{frame}{Validation V2--V4: which findings can we trust?}
+\roadmap{4}
+\vspace{0.1cm}
+\begin{columns}[c]
+\column{0.44\textwidth}
+\includegraphics[width=\textwidth]{F12b_bootstrap_membership.pdf}\\[0.1cm]
+{\scriptsize\color{ink2}V2: 500 bootstrap resamples. Brainstorming = bridge (54/46 $\rightarrow$ 75\% academic).}
+\column{0.56\textwidth}
+\scriptsize
+\begin{tabular}{p{3.0cm}p{1.7cm}p{2.6cm}}
+\toprule
+\textbf{Check} & \textbf{W1 / W2} & \textbf{Verdict}\\
+\midrule
+V2 Bootstrap cores & 96--100\% & stable\\
+V3a Strict $\geq$4 & 0.32 / 0.50 & academic splits\\
+V3b $\leq$300/country & 0.74 / 0.74 & brainstorming moves\\
+V3c No straight-liners & 1.00 / 1.00 & no change\\
+V3d Social Sci.\ only & 0.84 / 1.00 & problem-solving holds\\
+V4 100 Louvain seeds & 100/100 same & stable\\
+\bottomrule
+\end{tabular}\\[0.15cm]
+{\scriptsize ARI = cluster agreement with main run (1 = identical, 0 = random).}
+\end{columns}
+\takeaway{\textbf{Trust:} writing craft \& problem-solving clusters. \textbf{Read with care:} academic cluster and brainstorming.}
+\end{frame}
+
+% 14 =================================================================
+\begin{frame}{Findings, limits and take-away}
+\scriptsize
+\begin{tabular}{p{0.6cm}p{3.3cm}p{2.6cm}p{6.2cm}}
+\toprule
+\textbf{RQ} & \textbf{Method} & \textbf{Evidence} & \textbf{Finding}\\
+\midrule
+RQ1 & rates + 95\% CI, field strata & dumbbell, heatmap & use $\uparrow$ for all 12 tasks; field shifts coding\\
+RQ2 & null-model backbone + Louvain & networks, V1 & 3 clusters; translating co-used less than chance with academic tasks\\
+RQ3 & ARI, bootstrap, robustness & V2--V4 & same clusters, denser network; academic cluster least robust\\
+\bottomrule
+\end{tabular}
+\vspace{0.2cm}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{\color{wtwo}Limits}
+\begin{itemize}\scriptsize
+\item Convenience samples -- respondents, not all students.
+\item Self-reported frequency; threshold matters.
+\item Two \emph{post}-ChatGPT waves, different students.
+\item Co-occurrence $\neq$ sequence or causation.
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{\color{wone}Take-away}\\[0.1cm]
+\small Students use ChatGPT in \textbf{three stable profiles}. Guidance that targets only ``AI writing'' may miss the \textbf{problem-solving \& study} profile.\\[0.1cm]
+{\scriptsize\color{ink2}Reproduce: \texttt{python src/run\_all.py}}
+\end{columns}
+\end{frame}
+
+% ===================== backup =======================================
+\appendix
+\begin{frame}{Backup -- Univariate: full Likert distribution (Q18)}
+\centering\includegraphics[height=0.8\textheight]{F04_likert_profile.pdf}
+\end{frame}
+\begin{frame}{Backup -- Coverage: sample composition}
+\centering\includegraphics[width=0.98\textwidth]{F03_composition.pdf}
+\end{frame}
+\begin{frame}{Backup -- Completeness: missingness by item}
+\centering\includegraphics[height=0.8\textheight]{F02_missingness.pdf}
+\end{frame}
+\begin{frame}{Backup -- Breadth: tasks per student}
+\centering\includegraphics[height=0.8\textheight]{F06_breadth.pdf}
+\end{frame}
+\begin{frame}{Backup -- RQ3: node strength with bootstrap CI}
+\centering\includegraphics[height=0.8\textheight]{F10_strength.pdf}
+\end{frame}
+\begin{frame}{Backup -- V3: membership under every specification}
+\centering\includegraphics[width=0.98\textwidth]{F13_robustness.pdf}
+\end{frame}
+\begin{frame}{Backup -- Edge z-scores (all 66 pairs)}
+\centering\includegraphics[height=0.8\textheight]{F09_zscore_heatmap.pdf}
+\end{frame}
+\begin{frame}{Backup -- V2: full bootstrap co-assignment}
+\centering\includegraphics[height=0.8\textheight]{F12_bootstrap_coassignment.pdf}
+\end{frame}
+
+\end{document}

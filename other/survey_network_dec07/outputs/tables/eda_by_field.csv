@@ -1,0 +1,97 @@
+wave,field,task,pct,n
+W1,Arts & Humanities,Academic writing,51.7,1774
+W1,Arts & Humanities,Professional writing,29.0,1774
+W1,Arts & Humanities,Creative writing,33.4,1774
+W1,Arts & Humanities,Proofreading,46.4,1774
+W1,Arts & Humanities,Brainstorming,63.0,1774
+W1,Arts & Humanities,Translating,41.4,1774
+W1,Arts & Humanities,Summarizing,54.3,1774
+W1,Arts & Humanities,Calculating,24.6,1774
+W1,Arts & Humanities,Study assistance,40.1,1774
+W1,Arts & Humanities,Personal assistance,46.8,1774
+W1,Arts & Humanities,Research assistance,53.9,1774
+W1,Arts & Humanities,Coding assistance,26.7,1774
+W1,Social Sciences,Academic writing,53.8,6162
+W1,Social Sciences,Professional writing,28.6,6162
+W1,Social Sciences,Creative writing,28.2,6162
+W1,Social Sciences,Proofreading,39.3,6162
+W1,Social Sciences,Brainstorming,59.8,6162
+W1,Social Sciences,Translating,40.6,6162
+W1,Social Sciences,Summarizing,54.7,6162
+W1,Social Sciences,Calculating,28.2,6162
+W1,Social Sciences,Study assistance,39.8,6162
+W1,Social Sciences,Personal assistance,40.5,6162
+W1,Social Sciences,Research assistance,53.5,6162
+W1,Social Sciences,Coding assistance,23.7,6162
+W1,Applied Sciences,Academic writing,57.5,5714
+W1,Applied Sciences,Professional writing,33.1,5714
+W1,Applied Sciences,Creative writing,29.6,5714
+W1,Applied Sciences,Proofreading,43.3,5714
+W1,Applied Sciences,Brainstorming,60.4,5714
+W1,Applied Sciences,Translating,39.5,5714
+W1,Applied Sciences,Summarizing,55.7,5714
+W1,Applied Sciences,Calculating,36.0,5714
+W1,Applied Sciences,Study assistance,49.9,5714
+W1,Applied Sciences,Personal assistance,46.4,5714
+W1,Applied Sciences,Research assistance,56.6,5714
+W1,Applied Sciences,Coding assistance,50.9,5714
+W1,Natural & Life Sciences,Academic writing,53.6,1798
+W1,Natural & Life Sciences,Professional writing,27.6,1798
+W1,Natural & Life Sciences,Creative writing,26.0,1798
+W1,Natural & Life Sciences,Proofreading,40.9,1798
+W1,Natural & Life Sciences,Brainstorming,56.2,1798
+W1,Natural & Life Sciences,Translating,36.3,1798
+W1,Natural & Life Sciences,Summarizing,51.4,1798
+W1,Natural & Life Sciences,Calculating,33.8,1798
+W1,Natural & Life Sciences,Study assistance,45.1,1798
+W1,Natural & Life Sciences,Personal assistance,42.0,1798
+W1,Natural & Life Sciences,Research assistance,53.4,1798
+W1,Natural & Life Sciences,Coding assistance,32.9,1798
+W2,Arts & Humanities,Academic writing,60.0,1681
+W2,Arts & Humanities,Professional writing,36.9,1681
+W2,Arts & Humanities,Creative writing,36.0,1681
+W2,Arts & Humanities,Proofreading,50.4,1681
+W2,Arts & Humanities,Brainstorming,65.8,1681
+W2,Arts & Humanities,Translating,52.3,1681
+W2,Arts & Humanities,Summarizing,63.7,1681
+W2,Arts & Humanities,Calculating,33.3,1681
+W2,Arts & Humanities,Study assistance,50.0,1681
+W2,Arts & Humanities,Personal assistance,51.9,1681
+W2,Arts & Humanities,Research assistance,59.8,1681
+W2,Arts & Humanities,Coding assistance,30.8,1681
+W2,Social Sciences,Academic writing,65.6,8272
+W2,Social Sciences,Professional writing,37.2,8272
+W2,Social Sciences,Creative writing,33.2,8272
+W2,Social Sciences,Proofreading,49.4,8272
+W2,Social Sciences,Brainstorming,69.4,8272
+W2,Social Sciences,Translating,53.3,8272
+W2,Social Sciences,Summarizing,68.7,8272
+W2,Social Sciences,Calculating,38.4,8272
+W2,Social Sciences,Study assistance,55.4,8272
+W2,Social Sciences,Personal assistance,50.4,8272
+W2,Social Sciences,Research assistance,62.8,8272
+W2,Social Sciences,Coding assistance,29.4,8272
+W2,Applied Sciences,Academic writing,66.1,6890
+W2,Applied Sciences,Professional writing,42.9,6890
+W2,Applied Sciences,Creative writing,36.7,6890
+W2,Applied Sciences,Proofreading,53.4,6890
+W2,Applied Sciences,Brainstorming,66.3,6890
+W2,Applied Sciences,Translating,51.0,6890
+W2,Applied Sciences,Summarizing,66.5,6890
+W2,Applied Sciences,Calculating,47.5,6890
+W2,Applied Sciences,Study assistance,65.9,6890
+W2,Applied Sciences,Personal assistance,55.3,6890
+W2,Applied Sciences,Research assistance,63.6,6890
+W2,Applied Sciences,Coding assistance,49.6,6890
+W2,Natural & Life Sciences,Academic writing,62.1,2097
+W2,Natural & Life Sciences,Professional writing,36.1,2097
+W2,Natural & Life Sciences,Creative writing,31.8,2097
+W2,Natural & Life Sciences,Proofreading,48.9,2097
+W2,Natural & Life Sciences,Brainstorming,61.4,2097
+W2,Natural & Life Sciences,Translating,46.6,2097
+W2,Natural & Life Sciences,Summarizing,63.4,2097
+W2,Natural & Life Sciences,Calculating,44.0,2097
+W2,Natural & Life Sciences,Study assistance,59.0,2097
+W2,Natural & Life Sciences,Personal assistance,50.3,2097
+W2,Natural & Life Sciences,Research assistance,58.6,2097
+W2,Natural & Life Sciences,Coding assistance,37.0,2097

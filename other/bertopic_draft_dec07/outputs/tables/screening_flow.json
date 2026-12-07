@@ -1,0 +1,22 @@
+{
+ "retrieved": 18784,
+ "unique_id": 16133,
+ "deduplicated": 15984,
+ "not_retracted": 15984,
+ "valid_text": 15904,
+ "screen_fail_ai": 179,
+ "screen_fail_scholarly": 5215,
+ "screen_fail_focus": 2636,
+ "included": 7874,
+ "pre": 497,
+ "post": 7377,
+ "by_year": {
+  "2019": 67,
+  "2020": 102,
+  "2021": 158,
+  "2022": 205,
+  "2023": 934,
+  "2024": 1943,
+  "2025": 4465
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "multi_query_share": 12.2,
+ "n_unique": 16133,
+ "missing_title": 0,
+ "missing_doi_pct": 7.4,
+ "missing_field_pct": 0.2,
+ "missing_keywords_pct": 0.0,
+ "missing_source_pct": 1.2,
+ "bad_date": 0,
+ "year_date_mismatch": 0,
+ "future_dates": 0,
+ "retracted": 0,
+ "short_abs": 81,
+ "abs_words_median": 222,
+ "abs_words_p99": 2506,
+ "boilerplate_abs": 0,
+ "dup_doi": 0,
+ "dup_title": 149,
+ "cited_median": 4,
+ "cited_max": 6110,
+ "types": {
+  "article": 13472,
+  "review": 2661
+ },
+ "field_top": {
+  "Social Sciences": 0.579,
+  "Computer Science": 0.167,
+  "Medicine": 0.105,
+  "Arts and Humanities": 0.056,
+  "Decision Sciences": 0.021
+ },
+ "source_top10_share": 5.9,
+ "n_sources": 4411,
+ "corpus_missing_field_pct": 0.0,
+ "dec_share_2025": 17.7,
+ "jan1_share": 9.2
+}

@@ -1,0 +1,14 @@
+wave,spec,n,backbone_edges,modularity_Q,n_communities,ARI_vs_primary,spearman_strength_vs_primary,edge_z_correlation,distinct_partitions
+W1,Primary (≥3),15633.0,20.0,0.436,3.0,1.0,1.0,,
+W1,Strict (≥4),15633.0,18.0,0.388,3.0,0.324,0.965,,
+W1,No straight-liners,15011.0,20.0,0.437,3.0,1.0,1.0,,
+W1,Social Sciences only,6162.0,16.0,0.467,4.0,0.842,0.944,,
+W1,Country-capped (≤300 per country),10726.0,19.0,0.437,3.0,0.737,1.0,,
+W2,Primary (≥3),19176.0,21.0,0.396,3.0,1.0,1.0,,
+W2,Strict (≥4),19176.0,20.0,0.332,3.0,0.498,0.944,,
+W2,No straight-liners,18277.0,21.0,0.396,3.0,1.0,1.0,,
+W2,Social Sciences only,8272.0,21.0,0.378,3.0,1.0,0.979,,
+W2,Country-capped (≤300 per country),12009.0,20.0,0.411,3.0,0.737,0.993,,
+W1 vs W2,Primary (≥3),,,,,1.0,0.972,0.95,
+W1,Louvain seeds 0–99,,,,,,,,1.0
+W2,Louvain seeds 0–99,,,,,,,,1.0

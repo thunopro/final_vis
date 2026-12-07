@@ -1,0 +1,25 @@
+Table 1 - U.S. R&D expenditures, by type of R&D: Selected years, 2000–24
+Table 2 - Workforce, occupational groups, and examples
+Table 3 - Average and percentile student scores on the grade 8 NAEP science assessment: 2009–24
+Table 4 - Median earnings of full-time, year-round workers, by educational attainment and occupational group: 2024
+Table 5 - Select characteristics of veterans and nonveterans: 2024
+Table 6 - U.S. federal agencies cited in the funding acknowledgment section of S&E articles, by citation frequency: 2002–23
+Table 7 - Top patenting organizations at the USPTO: 2024
+Table S1 - S&E degrees as a percentage of total degrees awarded: 2014 and 2024
+Table S2 - S&E graduate degrees awarded, by field: 2014 and 2024
+Table S3 - S&E and S&E-related degrees awarded, by sex, field, and degree level: 2024
+Table S4 - S&E doctoral degrees awarded, by sex and field: 2024
+Table S5 - Race and ethnicity of U.S. resident population, ages 20–34, and U.S. citizen and permanent resident S&E award recipients, by degree level: 2024
+Table S6 - Degrees awarded, by degree level, citizenship status, and field: 2024
+Table S7 - Size of the workforce, by occupational group: 2014–24
+Table S8 - Projected employment size, by occupational group: 2024 and 2034
+Table S9 - Unemployment rate, by occupational group: 2014–24
+Table S10 - Workers, by state, occupational group, and educational attainment: 2024
+Table S11 - Workers, by major industries: 2024
+Table S12 - Industries with R&D intensity higher than the average across industries: 2023
+Table S13 - Workers, by occupational group and industry type: 2024
+Table S14 - Workers, by occupational group, sex, and race and ethnicity: 2024
+Table S15 - Workers, by occupational group, place of birth, and selected region, country, or economy of origin: 2024
+Table S16 - Citizenship status of STEM workers with a bachelor's degree or higher, by occupational group and educational attainment: 2023
+Table S17 - S&E articles in all fields combined, by coauthorship attribute and selected region, country, or economy: 2002–24
+Table S18 - U.S. international articles with coauthor from selected countries: Selected years, 2004–24

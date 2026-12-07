@@ -1,0 +1,14 @@
+\scriptsize
+\begin{tabular}{llll}
+\toprule
+\textbf{Variable} & \textbf{dtype} & \textbf{Semantic type} & \textbf{Role} \\
+\midrule
+title / abstract & text & Unstructured text & Model input (title. abstract) \\
+publication\_date & string & Temporal (day) & Pre/Post split at 30 Nov 2022 \\
+publication\_year & int & Temporal (ordinal) & Topics over time (yearly) \\
+field & string & Nominal (26 fields) & EDA context variable \\
+source & string & Nominal (high card.) & Coverage check \\
+cited\_by\_count & int & Count (ratio) & Profile only (not used) \\
+is\_retracted & bool & Binary & Exclusion filter \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,6 @@
+field,earlier,before,after,growth earlier->before %,growth before->after %,share before %,share after %,median monthly before,median monthly after,MW p (36 vs 36 months),share change pp,acceleration pp
+All,416245,543969,727603,30.685,33.758,100.0,100.0,15184.0,20296.0,0.0,0.0,3.073
+Computer science,102403,178167,308944,73.986,73.401,32.753,42.461,4872.0,8531.0,0.0,9.707,-0.585
+Mathematics,95323,104488,117678,9.615,12.623,19.208,16.173,2933.0,3286.0,0.0,-3.035,3.009
+Physics,186887,206987,233583,10.755,12.849,38.051,32.103,5732.5,6307.0,0.0,-5.948,2.094
+Other fields,31632,54327,67398,71.747,24.06,9.987,9.263,1471.0,1831.0,0.0,-0.724,-47.687
