@@ -1,31 +1,33 @@
-# Kịch bản thuyết trình (khoảng 10–11 phút, 22 slide)
+# Kịch bản thuyết trình (khoảng 10–11 phút, 24 slide)
 
-Cách trình bày: nêu lần lượt từng RQ, sau đó trả lời bằng biểu đồ. Tiêu đề slide chính là câu trả lời; dòng chữ xanh phía trên cho biết slide thuộc RQ nào. Slide cuối mỗi RQ có ô vàng "Answer". Bảng số chỉ xuất hiện một lần, ở slide tổng kết.
+Nêu lần lượt từng RQ, rồi trả lời bằng biểu đồ. Tiêu đề slide là câu trả lời; slide cuối mỗi RQ có ô vàng "Answer".
 
 | # | Slide | Thời gian | Nói gì |
 |---|---|---|---|
 | 1 | Tiêu đề | 0:15 | Giới thiệu. |
-| 2 | Three research questions | 0:35 | Đọc RQ1–RQ3. Đây là so sánh mô tả, không kết luận nhân quả. |
-| 3 | Preparation | 0:35 | Phễu làm sạch: 3,2 triệu bản ghi → 1,98 triệu bài. Các cột dùng không bị thiếu giá trị. |
-| 4 | Validation | 0:25 | Số bài theo năm khớp thống kê chính thức của arXiv ở mức 99,8–100,3%. |
-| 5 | EDA: growth & seasonality | 0:35 | Số bài tăng đều; tháng 1 thấp, tháng 10 cao nên phải so sánh cùng tháng. |
-| 6 | EDA: skew & fields | 0:30 | Số tác giả lệch mạnh (trung vị 3, tối đa 3.435) nên dùng trung vị và tỉ lệ; các lĩnh vực khác nhau. |
-| 7 | Technique pipeline | 0:35 | Family D, 4 bước. Các ô nét đứt là kiểm tra và kiểm định. |
-| 8 | Windows + example | 0:35 | Các cửa sổ 36 tháng; bài 2511.14688 đi qua pipeline. |
-| 9 | RQ1 | 0:05 | Đọc câu hỏi. |
-| 10 | Yearly growth | 0:30 | +2% năm 2021–22, rồi lên 16,5%. Cột 2026 gạch chéo vì mới có tháng 1–9. |
-| 11 | Monthly windows | 0:40 | 15.110 → 20.211 bài/tháng. Trả lời RQ1: tốc độ theo cửa sổ gần như cũ (+33,8% so với +30,7%); điểm mới là tăng vọt sau giai đoạn chững 2021–22. |
-| 12 | RQ2 | 0:05 | Đọc câu hỏi. |
-| 13 | Field mix | 0:30 | CS từ 21% lên 48%, nhịp tăng như trước (+74% so với +73%). |
-| 14 | Categories | 0:35 | Xét 70 danh mục, 11 danh mục tăng nhanh nhất đều thuộc CS, dẫn đầu cs.AI (+166%) và cs.CL (+125%). |
-| 15 | Cross-listing | 0:35 | Tỉ lệ đăng chéo giảm từ 2024. So cùng tháng: 54,4% → 50,9%. Trả lời RQ2. |
-| 16 | RQ3 | 0:05 | Đọc câu hỏi. |
-| 17 | Team size | 0:30 | Nhóm 4–9 tác giả phổ biến nhất. |
-| 18 | Solo & large teams | 0:40 | Nhóm CS từ 10 tác giả trở lên tăng gấp ba. Bài một tác giả, so cùng tháng: 10,8% → 14,8%, cần cả năm để khẳng định. Trả lời RQ3. |
-| 19 | Synthesis | 0:30 | Sáu chỉ số chia 3 nhóm: tăng tốc, tiếp tục, đảo chiều. |
-| 20 | Answers table | 0:50 | Đọc bảng: cùng mốc trước, sau và 2026 cho mọi chỉ số. |
-| 21 | Limits & sources | 0:30 | Không kết luận nhân quả; arXiv khoảng 6,9% sản lượng thế giới; năm 2026 chưa đủ; số lượng không phản ánh chất lượng. |
-| 22 | Thank you | 0:05 | Mời đặt câu hỏi. |
+| 2 | Three research questions | 0:35 | Đọc RQ1–RQ3. Đây là so sánh mô tả trước và sau 30/11/2022, không kết luận nhân quả. |
+| 3 | Preparation | 0:30 | Làm sạch: 3,2 triệu bản ghi còn 1,98 triệu bài (bỏ trùng lặp, bỏ bài bị rút, cắt theo khoảng thời gian). Các cột dùng không thiếu giá trị nào. |
+| 4 | Validation | 0:20 | Số bài theo năm khớp thống kê chính thức của arXiv: 99,8–100,3%. |
+| 5 | EDA growth | 0:20 | Số bài tăng đều; đường trung bình động 12 tháng. |
+| 6 | EDA seasonality | 0:25 | Tháng 1 thấp, tháng 10 cao, nên so sánh cùng tháng. |
+| 7 | EDA authors | 0:25 | Số tác giả lệch rất mạnh, nên dùng trung vị và tỉ lệ. |
+| 8 | Technique | 0:35 | Family D: 5 bước dẫn đến RQ1–RQ3; ô nét đứt là bước kiểm tra. |
+| 9 | Windows | 0:25 | Ba cửa sổ 36 tháng; so sánh chính là sau với trước. |
+| 10 | Example | 0:25 | Một bài thành một dòng; gộp lại: 2,38% → 5,61%. |
+| 11 | RQ1 | 0:05 | Đọc câu hỏi. |
+| 12 | Growth by year | 0:30 | Năm 2021–22 tăng khoảng 2%, đến 2025 tăng 16,5%. Cột 2026 gạch chéo vì mới có tháng 1–9. |
+| 13 | Monthly windows | 0:35 | Trả lời RQ1: trung bình 15.110 → 20.211 bài/tháng (+33,8%), gần bằng mức +30,7% của giai đoạn trước. |
+| 14 | RQ2 | 0:05 | Đọc câu hỏi. |
+| 15 | Field mix | 0:30 | CS từ 21% lên 48% số bài. |
+| 16 | Categories | 0:30 | Các danh mục AI tăng tỉ trọng nhiều nhất. |
+| 17 | Cross-listing | 0:35 | Tỉ lệ đăng chéo giảm từ 2024. Trả lời RQ2. |
+| 18 | RQ3 | 0:05 | Đọc câu hỏi. |
+| 19 | Team size | 0:30 | Nhóm 4–9 tác giả chiếm nhiều nhất. |
+| 20 | Solo and large teams | 0:40 | Nhóm CS từ 10 tác giả trở lên tăng gấp ba; bài một tác giả tăng lại năm 2026. Trả lời RQ3. |
+| 21 | Synthesis | 0:30 | Sáu chỉ số: tăng tốc, tiếp tục xu hướng cũ, hoặc đảo chiều. |
+| 22 | Answers table | 0:45 | Cùng mốc so sánh cho mọi chỉ số: giai đoạn trước, giai đoạn sau, 2026. |
+| 23 | Limits | 0:20 | Không kết luận nhân quả; chỉ là arXiv; năm 2026 chưa đủ. |
+| 24 | Thank you | 0:05 | Mời đặt câu hỏi. |
 
 ## Câu hỏi có thể gặp
 

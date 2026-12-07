@@ -13,6 +13,16 @@
 \usepackage{booktabs}
 \usepackage{adjustbox}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\input{tables/numbers}
+\tikzset{
+ dbox/.style={draw=ink,line width=0.7pt,rounded corners=3pt,fill=white,align=center,inner sep=5pt,font=\small},
+ stage/.style={dbox,text width=1.62cm,minimum height=2.0cm,inner sep=4pt},
+ rqbox/.style={dbox,fill=hi,draw=hi,text width=2.05cm,minimum height=0.55cm,font=\footnotesize\bfseries,inner sep=3pt},
+ chk/.style={dbox,draw=slate,dash pattern=on 3pt off 2pt,text=slate,font=\small,text width=2.2cm},
+ arr/.style={-{Stealth[length=5pt]},line width=0.8pt,color=ink},
+ darr/.style={-{Stealth[length=4pt]},line width=0.6pt,color=slate,dash pattern=on 3pt off 2pt},
+ num/.style={font=\scriptsize,text=slate,above,midway}}
 \graphicspath{{fig/}{../outputs/figures/}}
 \hyphenpenalty=10000 \exhyphenpenalty=10000
 
@@ -58,15 +68,14 @@
 {\setbeamertemplate{footline}{}
 \begin{frame}
 \vspace{1.0cm}
-{\fontsize{34}{38}\selectfont\bfseries Research on arXiv\\ before and after ChatGPT}\\[0.35cm]
-{\fontsize{17}{21}\selectfont\light Volume, fields and authorship of 1.98 million papers, Dec 2016 – Sep 2026}\\[1.3cm]
+{\fontsize{34}{40}\selectfont\bfseries Research on arXiv\\ before and after ChatGPT\par}\vspace{1.4cm}
 {\normalsize\bfseries Nguyễn Khắc Thụ}\\[0.1cm]
 {\small\color{slate} 11248480 \quad AI 66A \quad Data Visualisation, National Economics University}
 \end{frame}}
 
 \begin{frame}{Three research questions}
-\vspace{0.4cm}
-\renewcommand{\arraystretch}{1.7}
+\vspace{1.0cm}
+\renewcommand{\arraystretch}{2.1}
 \begin{tabular}{@{}p{1.4cm}p{2.3cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
 \textcolor{cblue}{\bfseries\Large RQ1} & {\Large\bfseries Volume} & {\fontsize{14}{17}\selectfont How did the number of new arXiv papers change after ChatGPT?}\\
 \textcolor{cblue}{\bfseries\Large RQ2} & {\Large\bfseries Fields} & {\fontsize{14}{17}\selectfont How did the mix of fields and categories, including cross-listing, change?}\\
@@ -75,67 +84,101 @@
 \end{frame}
 
 % ---------------------------------------------------------------- part 1: profiling and preparation
-\begin{frame}{Preparation: 3.2 million records become 1.98 million papers}
-\chart[2.6cm]{P1_cleaning_flow.png}
-\vspace{-0.3cm}
-\begin{columns}[c]
-\column{0.52\textwidth}
-\includegraphics[width=\linewidth]{P2_missing_values.png}
-\column{0.44\textwidth}
-{\large\bfseries 0\%}\;missing in the columns we use
-\end{columns}
+\begin{frame}{Preparation: 3.2 million records, 1.98 million papers}
+\vspace{0.6cm}
+\chart[3.6cm]{P1_cleaning_flow.png}
+\vspace{0.3cm}
+\centering{\Large\bfseries 0\% missing}\;{\large in the columns we use}
 \end{frame}
 
-\begin{frame}{Validation: our counts match arXiv's statistics (99.8--100.3\%)}
+\begin{frame}{Our counts match arXiv's: 99.8--100.3\%}
 \chart[6.2cm]{P3_validation.png}
 \end{frame}
 
 % ---------------------------------------------------------------- part 2: EDA
-\begin{frame}{EDA: steady growth, a quiet January, a busy October}
-\begin{columns}[T]
-\column{0.5\textwidth}
-\includegraphics[width=\linewidth]{E1_monthly_total.png}\\
-\column{0.48\textwidth}
-\includegraphics[width=\linewidth]{E2_seasonality.png}\\
-\end{columns}
+\begin{frame}{EDA: arXiv grows steadily}
+\chart[6.3cm]{E1_monthly_total.png}
 \end{frame}
 
-\begin{frame}{EDA: author counts are very skewed, and fields differ}
-\chart[3.0cm]{E4_distributions.png}
-\chart[2.9cm]{E5_by_field.png}
-\vspace{-0.4cm}
+\begin{frame}{EDA: January is quiet, October is busy}
+\chart[6.3cm]{E2_seasonality.png}
+\end{frame}
+
+\begin{frame}{EDA: a few papers have thousands of authors}
+\chart[5.6cm]{E4_distributions.png}
 \end{frame}
 
 % ---------------------------------------------------------------- part 3: technique
-\begin{frame}{Technique (Family D): from raw records to three answers}
-\chart[6.4cm]{D1a_pipeline.png}
+\begin{frame}{Technique (Family D): from raw records to answers}
+\vspace{0.6cm}
+\centering
+\begin{tikzpicture}[node distance=0.4cm]
+\node[stage,fill=tint,draw=tint] (d) {\textbf{arXiv Dataset}\\[3pt]\Nraw\\ records};
+\node[stage,right=0.32cm of d] (p) {\textbf{Prepare}\\[3pt]\Nclean\\ papers};
+\node[stage,right=0.32cm of p] (m) {\textbf{Measure}\\[3pt]month, field,\\ authors};
+\node[stage,right=0.32cm of m] (s) {\textbf{Monthly}\\ \textbf{series}\\[3pt]\Nmonths\ months};
+\node[stage,right=0.32cm of s] (c) {\textbf{Compare}\\[3pt]before vs\\ after};
+\node[rqbox,right=0.45cm of c,yshift=0.75cm] (r1) {RQ1 Volume};
+\node[rqbox,right=0.45cm of c] (r2) {RQ2 Fields};
+\node[rqbox,right=0.45cm of c,yshift=-0.75cm] (r3) {RQ3 Authors};
+\draw[arr] (d) -- (p); \draw[arr] (p) -- (m); \draw[arr] (m) -- (s); \draw[arr] (s) -- (c);
+\foreach \r in {r1,r2,r3} \draw[arr] (c.east) -- (\r.west);
+\node[chk,below=0.8cm of p] (k1) {check: official counts};
+\node[chk,below=0.8cm of s] (k2) {check: seasonality};
+\node[chk,below=0.8cm of r2,yshift=-0.4cm,text width=1.9cm] (k3) {test:\\ Mann--Whitney};
+\draw[darr] (k1) -- (p); \draw[darr] (k2) -- (s); \draw[darr] (k3) -- (r3);
+\end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Equal 36-month windows, and one paper as an example}
-\vspace{-0.2cm}
-\chart[3.0cm]{D1b_windows.png}
-\vspace{-0.55cm}
-\chart[3.0cm]{D1c_example.png}
-\vspace{-0.4cm}
+\begin{frame}{Windows of 36 months, same calendar months}
+\vspace{0.9cm}
+\centering
+\begin{tikzpicture}[x=1.25cm]
+% time axis: x = years since Dec 2016
+\draw[slate,line width=0.6pt] (0,0) -- (9.9,0);
+\foreach \y/\l in {0.08/2017,2.08/2019,4.08/2021,6.08/2023,8.08/2025} \draw[slate] (\y,0) -- (\y,-0.12) node[below,font=\small]{\l};
+\fill[color=black!8] (0,0.25) rectangle (3,1.75);
+\fill[color=black!18] (3,0.25) rectangle (6,1.75);
+\fill[color=tint] (6,0.25) rectangle (9,1.75);
+\fill[color=black!5] (9,0.25) rectangle (9.83,1.75);
+\node[align=center,font=\small] at (1.5,1.0) {\bfseries Earlier\\ \footnotesize\Nearlier\ papers};
+\node[align=center,font=\small] at (4.5,1.0) {\bfseries Before\\ \footnotesize\Nbefore\ papers};
+\node[align=center,font=\small] at (7.5,1.0) {\bfseries After\\ \footnotesize\Nafter\ papers};
+\node[align=center,font=\footnotesize,text=slate] at (9.42,1.0) {2026\\ partial};
+\draw[ink,line width=1.2pt] (6,0) -- (6,2.25) node[above,font=\small\bfseries]{ChatGPT, 30 Nov 2022};
+\end{tikzpicture}\\[0.9cm]
+{\large Main comparison: \textbf{after} vs \textbf{before}}
+\end{frame}
+
+\begin{frame}{One paper becomes one row; rows become shares}
+\vspace{1.1cm}
+\centering
+\begin{tikzpicture}
+\node[dbox,fill=tint,draw=tint,text width=3.0cm,align=left,font=\normalsize,minimum height=3.2cm] (a) {\textbf{One paper}\\[4pt]{\ttfamily\small 2511.14688}\\18 Nov 2025\\cs.CL, cs.AI\\3 authors};
+\node[dbox,right=0.7cm of a,text width=3.3cm,align=left,font=\normalsize,minimum height=3.2cm] (b) {\textbf{One row}\\[4pt]month \ExMonth\\ computer science\\ cross-listed\\ \ExAuthors\ authors};
+\node[dbox,right=0.7cm of b,text width=4.0cm,align=left,font=\normalsize,minimum height=3.2cm] (c) {\textbf{All CS rows}\\[4pt]with 10+ authors\\[6pt]\mbox{\large\bfseries \PctB\% $\rightarrow$ \colorbox{hi}{\strut\PctA\%}}};
+\draw[arr] (a) -- (b);
+\draw[arr] (b) -- (c);
+\end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------------- part 4: results
 \rqslide{RQ1}{Volume}{How did the number of new arXiv papers change after ChatGPT?}
 
-\renewcommand{\rqtag}{\RQ{RQ1 Volume}{How did the number of new papers change?}}
-\begin{frame}{Growth slowed to 2\% in 2021--22, then reached 16.5\%}
+\renewcommand{\rqtag}{\textbf{RQ1 Volume}}
+\begin{frame}{Growth: 2\% in 2021--22, 16.5\% by 2025}
 \chart[6.2cm]{Q1a_yearly_papers.png}
 \end{frame}
 
 \begin{frame}{Papers per month: 15,110 before, 20,211 after}
 \chart[4.5cm]{Q1b_monthly_windows.png}
-\answer{RQ1}{\textbf{+33.8\%} papers per month, a pace close to before (+30.7\%)}
+\answer{RQ1}{\textbf{+33.8\%} papers per month (15,110 $\rightarrow$ 20,211)}
 \end{frame}
 
 \rqslide{RQ2}{Fields}{How did the mix of fields and categories, including cross-listing, change?}
 
-\renewcommand{\rqtag}{\RQ{RQ2 Fields}{How did the mix of fields and categories change?}}
-\begin{frame}{CS rose from 21\% to 48\% of papers, at its old pace}
+\renewcommand{\rqtag}{\textbf{RQ2 Fields}}
+\begin{frame}{Computer science rose from 21\% to 48\% of papers}
 \chart[5.4cm]{Q2a_field_mix.png}
 \end{frame}
 
@@ -150,7 +193,7 @@
 
 \rqslide{RQ3}{Authors}{How did the number of authors per paper change?}
 
-\renewcommand{\rqtag}{\RQ{RQ3 Authors}{How did the number of authors per paper change?}}
+\renewcommand{\rqtag}{\textbf{RQ3 Authors}}
 \begin{frame}{Teams of 4--9 authors are now the most common}
 \chart[6.2cm]{Q3a_team_size.png}
 \end{frame}
@@ -176,18 +219,16 @@
 \begin{frame}{Limits}
 \vspace{0.6cm}
 {\Large
-\textbf{Not causal.}\;{\color{slate}Other things changed too.}\\[0.45cm]
-\textbf{arXiv only.}\;{\color{slate}About 7\% of world output.}\\[0.45cm]
-\textbf{2026 not complete.}\;{\color{slate}January to September.}}\\[1.0cm]
-{\footnotesize\color{slate}Data: arXiv Dataset, Cornell University (CC0). Full references in the paper.}
+\textbf{Not causal.}\;{\color{slate}Other things changed too.}\\[0.5cm]
+\textbf{arXiv only.}\;{\color{slate}Not all of science.}\\[0.5cm]
+\textbf{2026 not complete.}\;{\color{slate}January to September.}}
 \end{frame}
 
 {\setbeamertemplate{footline}{}
 \begin{frame}
 \vspace{1.6cm}
 {\fontsize{40}{42}\selectfont\bfseries Thank you}\\[0.4cm]
-{\fontsize{17}{21}\selectfont\light Questions welcome}\\[1.8cm]
-{\small\color{slate}Code, data steps and paper: github repository and README.md}
+{\fontsize{17}{21}\selectfont\light Questions welcome}
 \end{frame}}
 
 \end{document}

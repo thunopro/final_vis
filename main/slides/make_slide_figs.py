@@ -16,7 +16,10 @@ for name in ["P1_cleaning_flow", "P2_missing_values", "P3_validation", "E1_month
     end = top
     while end < len(ink) and ink[end]:                     # the title band
         end += 1
-    im.crop((0, max(end + 4, 0), im.width, im.height)).save(DST / f"{name}.png")
+    bot = rows[-1]                                          # the small "Source:" line at the bottom
+    while bot > 0 and ink[bot]:
+        bot -= 1
+    im.crop((0, max(end + 4, 0), im.width, bot)).save(DST / f"{name}.png")
     print(name, "cropped", end, "px")
 
 # technique diagram: one crop per panel so text stays readable on a slide (figure units 150 x 84)

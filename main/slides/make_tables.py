@@ -182,13 +182,13 @@ def by(fn):
     return [fn(dd[dd.period == p_]) for p_ in (Bp, Ap, Xp)]
 cs = lambda g: g[g.field == "Computer science"]
 ind = [
-    ("RQ1", "New papers per month", [n(w.loc[p_, "mean per month"]) for p_ in (Bp, Ap, Xp)], 1),
-    ("RQ2", "Computer science share (\\%)", by(lambda g: pct((g.field == "Computer science").mean() * 100)), 1),
-    ("RQ2", "cs.AI + cs.CL papers per month", [n(dd[dd.period == p_].primary.isin(["cs.AI", "cs.CL"]).sum() / m_) for p_, m_ in ((Bp, 36), (Ap, 36), (Xp, 10))], None),
-    ("RQ2", "Cross-listed papers (\\%)", by(lambda g: pct(g.is_cross.mean() * 100)), 2),
-    ("RQ3", "Median authors per paper", by(lambda g: f"{g.n_authors.median():.0f}"), 1),
-    ("RQ3", "Single-author papers (\\%)", by(lambda g: pct((g.n_authors == 1).mean() * 100)), 2),
-    ("RQ3", "CS papers with 10+ authors (\\%)", by(lambda g: pct((cs(g).n_authors >= 10).mean() * 100)), 1),
+    ("RQ1", "New papers per month", [n(w.loc[p_, "mean per month"]) for p_ in (Bp, Ap, Xp)], None),
+    ("RQ2", "Computer science share (\\%)", by(lambda g: pct((g.field == "Computer science").mean() * 100)), None),
+    ("RQ2", "AI and language papers per month", [n(dd[dd.period == p_].primary.isin(["cs.AI", "cs.CL"]).sum() / m_) for p_, m_ in ((Bp, 36), (Ap, 36), (Xp, 10))], None),
+    ("RQ2", "Cross-listed papers (\\%)", by(lambda g: pct(g.is_cross.mean() * 100)), None),
+    ("RQ3", "Median authors per paper", by(lambda g: f"{g.n_authors.median():.0f}"), None),
+    ("RQ3", "Single-author papers (\\%)", by(lambda g: pct((g.n_authors == 1).mean() * 100)), None),
+    ("RQ3", "CS papers with 10+ authors (\\%)", by(lambda g: pct((cs(g).n_authors >= 10).mean() * 100)), None),
 ]
 rows, last = [], None
 for rq, lab_, v, k in ind:
@@ -202,10 +202,29 @@ for rq, lab_, v, k in ind:
     last = rq
 write("answers", r"""\begin{tabular}{@{}llrrr@{}}
 \toprule
- & Indicator & Before & \cellcolor{tint}After & 2026*\\
- & & {\scriptsize Dec 19 -- Nov 22} & \cellcolor{tint}{\scriptsize Dec 22 -- Nov 25} & {\scriptsize Dec 25 -- Sep 26}\\
+ & Indicator & Before & \cellcolor{tint}After & 2026\\
+ & & {\footnotesize Dec 19 -- Nov 22} & \cellcolor{tint}{\footnotesize Dec 22 -- Nov 25} & {\footnotesize Jan -- Sep}\\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular}""")
 print("answers table written")
+
+# ---------- numbers used by the TikZ technique diagrams (macros)
+raw_n = int(pd.read_csv(T / "P2_cleaning_steps.csv").papers.iloc[0])
+full = pd.read_parquet(P, columns=["id", "month", "period", "field", "n_cats", "n_authors"])
+e = full[full.id == "2511.14688"].iloc[0]
+csd = full[full.field == "Computer science"]
+big = {p_: int(((csd.period == p_) & (csd.n_authors >= 10)).sum()) for p_ in (Bp, Ap)}
+ncs = {p_: int((csd.period == p_).sum()) for p_ in (Bp, Ap)}
+per = full.period.value_counts()
+mac = {
+    "Nraw": f"{raw_n:,}", "Nclean": f"{len(full):,}", "Nmonths": str(full.month.nunique()),
+    "Nearlier": f"{per['earlier (Dec16-Nov19)']:,}", "Nbefore": f"{per[Bp]:,}", "Nafter": f"{per[Ap]:,}", "Next": f"{per[Xp]:,}",
+    "ExMonth": f"{e.month:%Y-%m}", "ExCats": str(int(e.n_cats)), "ExAuthors": str(int(e.n_authors)),
+    "ExNovCS": f"{int(((full.month == e.month) & (full.field == 'Computer science')).sum()):,}",
+    "BigB": f"{big[Bp]:,}", "CsB": f"{ncs[Bp]:,}", "PctB": f"{big[Bp]/ncs[Bp]*100:.2f}",
+    "BigA": f"{big[Ap]:,}", "CsA": f"{ncs[Ap]:,}", "PctA": f"{big[Ap]/ncs[Ap]*100:.2f}",
+}
+(OUT / "numbers.tex").write_text("".join(rf"\newcommand{{\{k}}}{{{v}}}" + "\n" for k, v in mac.items()))
+print(mac)

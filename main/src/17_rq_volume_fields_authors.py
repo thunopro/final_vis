@@ -95,7 +95,7 @@ fig, ax = plt.subplots(figsize=(8.5, 4))
 ax.plot(mon.index, mon / 1000, color="#9a9a9a", lw=1.3)
 for s, lab in [(e, "earlier"), (b, "before"), (a, "after"), (x, "2026")]:
     ax.hlines(s.mean() / 1000, s.index[0], s.index[-1], color=AFT if lab in ("after", "2026") else INK, lw=2.4)
-    ax.text(s.index[len(s) // 2], s.mean() / 1000 + 1.3, f"{lab}: {s.mean()/1000:.1f}k/month", ha="center", fontsize=8, color=INK)
+    ax.text(s.index[len(s) // 2], s.mean() / 1000 + 1.3, f"{lab}: {s.mean()/1000:.1f}k", ha="center", va="bottom", fontsize=10, color=INK, bbox={"fc": "white", "ec": "none", "pad": 1})
 ax.set_ylim(0); year_ticks(ax)
 ax.set_ylabel("New papers per month (thousands)")
 ax.set_title("Monthly papers with the average of each 36-month window", loc="left", fontsize=11)
@@ -155,11 +155,11 @@ q = q2c.sort_values("change pp")
 fig, ax = plt.subplots(figsize=(8.5, 4.8))
 ax.barh([f"{p} - {n}" for p, n in zip(q.primary, q.primary_name)], q["change pp"], color=[COL[f] for f in q.field], height=0.62)
 for i, (v, g) in enumerate(zip(q["change pp"], q["growth %"])):
-    ax.text(v + (0.05 if v >= 0 else -0.05), i, f"{v:+.2f} pp  ({g:+.0f}% papers)", va="center", ha="left" if v >= 0 else "right", fontsize=7.5, color=INK)
+    ax.text(v + (0.05 if v >= 0 else -0.05), i, f"{v:+.2f} pp", va="center", ha="left" if v >= 0 else "right", fontsize=7.5, color=INK)
 ax.axvline(0, color=INK2, lw=0.8); ax.grid(axis="y", visible=False); ax.tick_params(axis="y", labelsize=8)
 ax.set_xlim(q["change pp"].min() - 1.3, q["change pp"].max() + 1.3)
 ax.set_xlabel("Change in share of all papers, after vs before ChatGPT (percentage points)")
-ax.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in COL.values()], list(COL), frameon=False, fontsize=8, loc="lower right")
+ax.legend([plt.Rectangle((0, 0), 1, 1, color=COL[f]) for f in COL if f in set(q.field)], [f for f in COL if f in set(q.field)], frameon=False, fontsize=9, loc="lower right")
 ax.set_title("Categories with the largest share changes", loc="left", fontsize=11)
 save(fig, "Q2b_category_change.png")
 
@@ -168,8 +168,12 @@ fig, ax = plt.subplots(figsize=(8, 4))
 for f, c in COL.items():
     ax.plot(yrs, cr[f], color=c, marker="o", ms=4)
 ax.plot(yrs, cr["All"], color=INK, lw=1.4, ls=":", marker="o", ms=3)
-for f in [*COL, "All"]:
-    ax.text(2026.15, cr.loc[2026, f] + {"Computer science": 1.0, "All": -1.0}.get(f, 0), f"{'All arXiv' if f == 'All' else f} {cr.loc[2026, f]:.0f}%", fontsize=8, va="center", color=INK)
+ends = sorted([*COL, "All"], key=lambda f: cr.loc[2026, f])
+ypos, last = {}, -1e9
+for f in ends:                      # spread end labels at least 2.4 points apart
+    ypos[f] = max(cr.loc[2026, f], last + 2.4); last = ypos[f]
+for f in ends:
+    ax.text(2026.15, ypos[f], f"{'All papers' if f == 'All' else f} {cr.loc[2026, f]:.0f}%", fontsize=9, va="center", color=INK)
 ax.axvline(2022.5, color=INK2, lw=1, ls="--")
 ax.set_xticks(yrs); ax.set_xlim(2016.6, 2028.3); ax.set_ylim(35, 80)
 ax.set_ylabel("% of papers listed in 2+ categories")
@@ -196,18 +200,18 @@ q3b.to_csv(TAB / "Q3b_authors_by_field.csv", index=False)
 out.update(Q3a=ts.round(1).reset_index(), Q3b=q3b)
 
 # Q3a: team size distribution by year (100% stacked)
-TC = {"1 author": "#f47230", "2-3": "#9fc3ee", "4-9": "#257de0", "10+": "#0b3f7a"}
+TC = {"1 author": "#e5dbff", "2-3": "#b197fc", "4-9": "#7048e8", "10+": "#3b1f8f"}
 fig, ax = plt.subplots(figsize=(8.5, 4.3))
 bottom = np.zeros(len(yrs))
 for k, c in TC.items():
     ax.bar(yrs, ts[k], bottom=bottom, color=c, width=0.72, edgecolor="white", linewidth=1)
     for i, (y_, v) in enumerate(zip(yrs, ts[k])):
-        ax.text(y_, bottom[i] + v / 2, f"{v:.0f}", ha="center", va="center", fontsize=7, color="white" if k != "2-3" else INK)
+        ax.text(y_, bottom[i] + v / 2, f"{v:.0f}", ha="center", va="center", fontsize=7, color="white" if k in ("4-9", "10+") else INK)
     bottom += ts[k].values
 ax.axvline(2022.5, color=INK, lw=1, ls="--")
 ax.set_xticks(yrs); ax.set_ylim(0, 100); ax.grid(visible=False)
 ax.set_ylabel("Share of papers in the year (%)")
-ax.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in TC.values()], [f"{k} authors" if k != "1 author" else k for k in TC],
+ax.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in TC.values()], ["Single author" if k == "1 author" else f"{k} authors" for k in TC],
           frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=4)
 ax.set_title("Team size: share of papers by number of authors (dashed: ChatGPT)", loc="left", fontsize=11)
 save(fig, "Q3a_team_size.png")
@@ -216,7 +220,7 @@ save(fig, "Q3a_team_size.png")
 solo = (d.groupby(["year", "field"]).n_authors.apply(lambda s: (s == 1).mean() * 100).unstack()).reindex(yrs)[list(COL)]
 big = (d.groupby(["year", "field"]).n_authors.apply(lambda s: (s >= 10).mean() * 100).unstack()).reindex(yrs)[list(COL)]
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
-for ax, tb, ttl in [(a1, solo, "a. Single-author papers (%)"), (a2, big, "b. Papers with 10+ authors (%)")]:
+for ax, tb, ttl in [(a1, solo, "Single-author papers (%)"), (a2, big, "Papers with 10+ authors (%)")]:
     for f, c in COL.items():
         ax.plot(yrs, tb[f], color=c, marker="o", ms=4)
         nud = {"Other fields": 0.8, "Physics": -0.8} if tb is solo else {}
@@ -253,7 +257,7 @@ ind = [("New papers per month, yearly average (thousands)", ppm, "accelerated", 
        ("Computer science share (%)", fs["Computer science"], "trend continued", ".0f"),
        ("Cross-listed papers (%)", cr["All"], "reversed", ".1f"),
        ("Single-author papers (%)", ts["1 author"], "reversed (2026)", ".1f"),
-       ("Papers with 4-9 authors (%)", ts["4-9"], "trend continued", ".1f"),
+       ("Papers with 4-9 authors (%)", ts["4-9"], "reversed (2026)", ".1f"),
        ("CS papers with 10+ authors (%)", cs_big, "accelerated", ".1f")]
 TAG = {"accelerated": "#191919", "reversed": "#c2255c", "reversed (2026)": "#c2255c", "trend continued": "#9a9a9a"}
 fig, axs = plt.subplots(2, 3, figsize=(12, 6.2))
@@ -264,12 +268,12 @@ for ax, (ttl, s, tag, fmt) in zip(axs.flat, ind):
     ax.plot(post, s.reindex(post).values, color=TAG[tag], lw=2.4, marker="o", ms=4.5)
     ax.axvline(2022.5, color=INK2, lw=0.9, ls="--")
     for y_ in (2017, 2022, 2026):
-        ax.annotate(format(s[y_], fmt), (y_, s[y_]), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=8, color=INK)
+        ax.annotate(format(s[y_], fmt), (y_, s[y_]), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=10, color=INK)
     lo, hi = s.min(), s.max()
     ax.set_ylim(lo - (hi - lo) * 0.25, hi + (hi - lo) * 0.3)
-    ax.set_xticks([2017, 2019, 2021, 2023, 2025]); ax.tick_params(labelsize=8)
-    ax.set_title(ttl, loc="left", fontsize=9.5)
-    ax.text(0.02, 0.05, tag, transform=ax.transAxes, fontsize=8.5, weight="bold", color=TAG[tag])
+    ax.set_xticks([2017, 2019, 2021, 2023, 2025]); ax.tick_params(labelsize=10)
+    ax.set_title(ttl, loc="left", fontsize=11.5)
+    ax.text(0.02, 0.05, tag, transform=ax.transAxes, fontsize=10.5, weight="bold", color=TAG[tag])
 fig.suptitle("Six indicators before and after ChatGPT (dashed: ChatGPT, Nov 2022; coloured: after; 2026 = Jan-Sep)",
              x=0.01, ha="left", fontsize=11)
 save(fig, "S1_six_indicators.png")
