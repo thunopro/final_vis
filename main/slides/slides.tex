@@ -72,7 +72,6 @@
 \textcolor{cblue}{\bfseries\Large RQ2} & {\Large\bfseries Fields} & {\fontsize{14}{17}\selectfont How did the mix of fields and categories, including cross-listing, change?}\\
 \textcolor{cblue}{\bfseries\Large RQ3} & {\Large\bfseries Authors} & {\fontsize{14}{17}\selectfont How did the number of authors per paper change?}\\
 \end{tabular}\\[0.6cm]
-\fignote{ChatGPT released 30 Nov 2022. Descriptive comparison of 36 months before and 36 months after, on every arXiv paper. No causal claim.}
 \end{frame}
 
 % ---------------------------------------------------------------- part 1: profiling and preparation
@@ -82,16 +81,13 @@
 \begin{columns}[c]
 \column{0.52\textwidth}
 \includegraphics[width=\linewidth]{P2_missing_values.png}
-\column{0.44\textwidth}\small
-Columns we use have \textbf{no missing values}.\\[0.2cm]
-{\color{slate}Kept as real: 5,001 papers with more than 100 authors (physics collaborations).\\[0.1cm]
-Limit: withdrawn papers found by text, so a few may remain.}
+\column{0.44\textwidth}
+{\large\bfseries 0\%}\;missing in the columns we use
 \end{columns}
 \end{frame}
 
 \begin{frame}{Validation: our counts match arXiv's statistics (99.8--100.3\%)}
 \chart[6.2cm]{P3_validation.png}
-\fignote{Source: arXiv monthly submission statistics (arxiv.org/stats), 2017--2025.}
 \end{frame}
 
 % ---------------------------------------------------------------- part 2: EDA
@@ -99,10 +95,8 @@ Limit: withdrawn papers found by text, so a few may remain.}
 \begin{columns}[T]
 \column{0.5\textwidth}
 \includegraphics[width=\linewidth]{E1_monthly_total.png}\\
-\fignote{Grey: monthly papers. Line: 12-month moving average.}
 \column{0.48\textwidth}
 \includegraphics[width=\linewidth]{E2_seasonality.png}\\
-\fignote{So we compare windows with the same calendar months.}
 \end{columns}
 \end{frame}
 
@@ -110,7 +104,6 @@ Limit: withdrawn papers found by text, so a few may remain.}
 \chart[3.0cm]{E4_distributions.png}
 \chart[2.9cm]{E5_by_field.png}
 \vspace{-0.4cm}
-\fignote{Median 3 authors, mean 5.3, maximum 3,435. So we report medians and shares, field by field.}
 \end{frame}
 
 % ---------------------------------------------------------------- part 3: technique
@@ -124,7 +117,6 @@ Limit: withdrawn papers found by text, so a few may remain.}
 \vspace{-0.55cm}
 \chart[3.0cm]{D1c_example.png}
 \vspace{-0.4cm}
-\fignote{Statistics: counts, \% with denominators, percentage points, median, Mann--Whitney U test on monthly values.}
 \end{frame}
 
 % ---------------------------------------------------------------- part 4: results
@@ -137,8 +129,7 @@ Limit: withdrawn papers found by text, so a few may remain.}
 
 \begin{frame}{Papers per month: 15,110 before, 20,211 after}
 \chart[4.5cm]{Q1b_monthly_windows.png}
-\answer{RQ1}{Volume kept growing: \textbf{+33.8\%} after ChatGPT vs \textbf{+30.7\%} in the window before.}\\[0.1cm]
-\fignote{\hspace{2.1cm}The new part is the jump after the 2021--22 slowdown. Mann--Whitney $p<0.001$.}
+\answer{RQ1}{\textbf{+33.8\%} papers per month, a pace close to before (+30.7\%)}
 \end{frame}
 
 \rqslide{RQ2}{Fields}{How did the mix of fields and categories, including cross-listing, change?}
@@ -146,18 +137,15 @@ Limit: withdrawn papers found by text, so a few may remain.}
 \renewcommand{\rqtag}{\RQ{RQ2 Fields}{How did the mix of fields and categories change?}}
 \begin{frame}{CS rose from 21\% to 48\% of papers, at its old pace}
 \chart[5.4cm]{Q2a_field_mix.png}
-\fignote{CS papers grew +74\% in the window before ChatGPT and +73\% in the window after.}
 \end{frame}
 
 \begin{frame}{Inside CS, AI categories gained the most share}
 \chart[5.4cm]{Q2b_category_change.png}
-\fignote{Of the 70 categories with at least 2,000 papers before, the 11 fastest-growing are all CS, led by cs.AI (+166\%) and cs.CL (+125\%).}
 \end{frame}
 
 \begin{frame}{Cross-listing has fallen since 2024, in every field}
 \chart[4.4cm]{Q2c_crosslisting.png}
-\answer{RQ2}{CS kept its pace; growth went into AI categories; less cross-listing.}\\[0.1cm]
-\fignote{\hspace{2.1cm}Same months, Jan--Sep: 54.4\% cross-listed in 2025, 50.9\% in 2026.}
+\answer{RQ2}{CS keeps rising, AI categories grow fastest, less cross-listing}
 \end{frame}
 
 \rqslide{RQ3}{Authors}{How did the number of authors per paper change?}
@@ -169,8 +157,7 @@ Limit: withdrawn papers found by text, so a few may remain.}
 
 \begin{frame}{Large CS teams tripled; single authors rebounded}
 \chart[4.2cm]{Q3b_solo_and_large_teams.png}
-\answer{RQ3}{Teams grew (median 3 $\rightarrow$ 4): more large CS teams; more single authors in 2026.}\\[0.1cm]
-\fignote{\hspace{2.1cm}Same months, Jan--Sep: 10.8\% in 2025 vs 14.8\% in 2026.}
+\answer{RQ3}{Bigger teams, and single authors back in 2026}
 \end{frame}
 
 % ---------------------------------------------------------------- synthesis and conclusion
@@ -183,30 +170,16 @@ Limit: withdrawn papers found by text, so a few may remain.}
 \vspace{0.1cm}
 \centering
 {\fontsize{11}{14}\selectfont\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{9pt}\fittable{\input{tables/answers}}}\\[0.3cm]
-\raggedright\fignote{Windows of 36 months; *2026 covers Dec 2025 -- Sep 2026. \colorbox{tint}{\strut after ChatGPT} \quad \slab{key change}}
+
 \end{frame}
 
-\begin{frame}{Limits and sources}
-\begin{columns}[T]
-\column{0.48\textwidth}
-{\bfseries What this study cannot say}\\[0.25cm]
-\small
-\textbf{Cause.} Post-COVID recovery, AI funding and moderation also changed.\\[0.15cm]
-\textbf{All of science.} arXiv holds about 6.9\% as many papers as the world's S\&E articles (NSB 2026).\\[0.15cm]
-\textbf{A full 2026.} Data end in September; 2026 signals need a full year.\\[0.15cm]
-\textbf{Quality.} Counts measure output, not quality.
-\column{0.48\textwidth}
-{\bfseries Sources}\\[0.25cm]
-\scriptsize\color{slate}
-Cornell University, arXiv Dataset (Kaggle), CC0.\\[0.08cm]
-arXiv, Monthly submission statistics.\\[0.08cm]
-National Science Board, \emph{Science and Engineering Indicators 2026}.\\[0.08cm]
-Kobak et al., \emph{Science Advances} 11, 2025.\\[0.08cm]
-Liang et al., COLM 2024, arXiv:2404.01268.\\[0.08cm]
-Wuchty, Jones \& Uzzi, \emph{Science} 316, 2007.\\[0.08cm]
-Hyndman \& Athanasopoulos, \emph{FPP} 3rd ed., 2021.\\[0.08cm]
-Mann \& Whitney, \emph{Ann. Math. Stat.} 18, 1947.
-\end{columns}
+\begin{frame}{Limits}
+\vspace{0.6cm}
+{\Large
+\textbf{Not causal.}\;{\color{slate}Other things changed too.}\\[0.45cm]
+\textbf{arXiv only.}\;{\color{slate}About 7\% of world output.}\\[0.45cm]
+\textbf{2026 not complete.}\;{\color{slate}January to September.}}\\[1.0cm]
+{\footnotesize\color{slate}Data: arXiv Dataset, Cornell University (CC0). Full references in the paper.}
 \end{frame}
 
 {\setbeamertemplate{footline}{}
