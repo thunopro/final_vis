@@ -24,12 +24,13 @@
 \setbeamercolor{frametitle}{fg=ink}
 \setbeamercolor{structure}{fg=ink}
 \setbeamerfont{frametitle}{size=\fontsize{21}{24}}
-\setbeamertemplate{frametitle}{\vspace{0.55cm}\parbox{\textwidth}{\raggedright\bfseries\insertframetitle}\par\vspace{0.1cm}}
+\newcommand{\rqtag}{}
+\setbeamertemplate{frametitle}{\vspace{0.45cm}\ifx\rqtag\empty\vspace{0.1cm}\else{\normalsize\color{cblue}\rqtag}\par\vspace{0.08cm}\fi\parbox{\textwidth}{\raggedright\bfseries\insertframetitle}\par\vspace{0.1cm}}
+\newcommand{\RQ}[2]{\textbf{#1}\quad #2}
 \setbeamersize{text margin left=0.9cm,text margin right=0.9cm}
 \newcommand{\where}{}
 \setbeamertemplate{footline}{%
  \begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=south west,inner sep=0,text=slate] at ([xshift=0.95cm,yshift=0.35cm]current page.south west){\fontsize{7.5}{9}\selectfont\where};
   \node[anchor=south east,inner sep=0,text=slate] at ([xshift=-0.9cm,yshift=0.35cm]current page.south east){\fontsize{7.5}{9}\selectfont\insertframenumber};
  \end{tikzpicture}}
 \newcommand{\bignum}[1]{{\fontsize{40}{42}\selectfont\bfseries #1}}
@@ -55,14 +56,14 @@
 \vspace{0.7cm}
 \begin{columns}[T]
 \column{0.3\textwidth}
-\midnum{Volume}\\[0.25cm]
-{\color{slate}How many new papers?}
+{\color{cblue}\bfseries RQ1}\\[0.05cm]\midnum{Volume}\\[0.25cm]
+{\color{slate}How did the number of new papers change?}
 \column{0.3\textwidth}
-\midnum{Fields}\\[0.25cm]
-{\color{slate}Which fields grew, and do papers still span several?}
+{\color{cblue}\bfseries RQ2}\\[0.05cm]\midnum{Fields}\\[0.25cm]
+{\color{slate}How did the mix of fields and categories change?}
 \column{0.3\textwidth}
-\midnum{Authors}\\[0.25cm]
-{\color{slate}How many people sign a paper?}
+{\color{cblue}\bfseries RQ3}\\[0.05cm]\midnum{Authors}\\[0.25cm]
+{\color{slate}How did the number of authors per paper change?}
 \end{columns}
 \vfill
 \fignote{Before vs after ChatGPT (30 Nov 2022). Every paper on arXiv, Dec 2016 -- Sep 2026.}
@@ -126,6 +127,7 @@ cs.CL cs.AI\\[0.1cm]
 
 % 7 ==================================================================
 \renewcommand{\where}{Volume}
+\renewcommand{\rqtag}{\RQ{RQ1 Volume}{How did the number of new papers change?}}
 \begin{frame}{Growth stalled in 2021--22, then jumped to 16.5\% a year}
 \vspace{0.2cm}
 \begin{columns}[c]
@@ -144,6 +146,7 @@ cs.CL cs.AI\\[0.1cm]
 
 % 8 ==================================================================
 \renewcommand{\where}{Fields}
+\renewcommand{\rqtag}{\RQ{RQ2 Fields}{How did the mix of fields and categories change?}}
 \begin{frame}{Computer science is now half of arXiv, rising at its old pace}
 \vspace{0.2cm}
 \begin{columns}[c]
@@ -163,8 +166,7 @@ cs.CL cs.AI\\[0.1cm]
 \includegraphics[width=\linewidth]{Q2b_category_change.png}
 \column{0.28\textwidth}
 \midnum{+166\%}\\[0.05cm]{\small\color{slate}cs.AI, Artificial Intelligence}\\[0.4cm]
-\midnum{\slab{+125\%}}\\[0.05cm]{\small\color{slate}cs.CL, language models}\\[0.4cm]
-\midnum{+4\%}\\[0.05cm]{\small\color{slate}hep-th, for comparison}
+\midnum{\slab{+125\%}}\\[0.05cm]{\small\color{slate}cs.CL, language models}\\[0.3cm]{\small\color{slate}vs hep-th +4\%}
 \end{columns}
 \end{frame}
 
@@ -182,6 +184,7 @@ cs.CL cs.AI\\[0.1cm]
 
 % 11 =================================================================
 \renewcommand{\where}{Authors}
+\renewcommand{\rqtag}{\RQ{RQ3 Authors}{How did the number of authors per paper change?}}
 \begin{frame}{Four to nine authors is now the most common team}
 \vspace{0.2cm}
 \begin{columns}[c]
@@ -197,7 +200,7 @@ cs.CL cs.AI\\[0.1cm]
 \begin{frame}{Big CS teams tripled. Single authors came back in 2026.}
 \vspace{0.2cm}
 \centering
-\includegraphics[width=0.72\linewidth]{Q3b_solo_and_large_teams.png}\\[0.1cm]
+\includegraphics[width=0.66\linewidth]{Q3b_solo_and_large_teams.png}\\[0.1cm]
 \begin{columns}[T]
 \column{0.48\textwidth}\centering
 \mbox{\fontsize{24}{26}\selectfont\bfseries 10.9\% $\rightarrow$ \slab{14.8\%}}\\{\small\color{slate}single-author papers, 2024 to 2026}
@@ -208,6 +211,7 @@ cs.CL cs.AI\\[0.1cm]
 
 % 13 =================================================================
 \renewcommand{\where}{Summary}
+\renewcommand{\rqtag}{}
 \begin{frame}{Two trends sped up, two carried on, two reversed}
 \vspace{0.1cm}
 \centering
@@ -216,19 +220,15 @@ cs.CL cs.AI\\[0.1cm]
 
 % 14 =================================================================
 \renewcommand{\where}{Conclusion}
-\begin{frame}{What changed after ChatGPT}
-\vspace{0.5cm}
-\begin{columns}[T]
-\column{0.58\textwidth}
-{\large\bfseries More papers.}\\[0.05cm]{\color{slate}Growth went from 2\% to 12--17\% a year.}\\[0.45cm]
-{\large\bfseries More AI.}\\[0.05cm]{\color{slate}cs.AI and cs.CL more than doubled; fewer papers cross fields.}\\[0.45cm]
-{\large\bfseries Teams split.}\\[0.05cm]{\color{slate}Large CS teams tripled; single authors returned.}
-\column{0.36\textwidth}
-{\small\bfseries What this does not show}\\[0.2cm]
-{\small\color{slate}Cause. COVID recovery and AI funding changed too.\\[0.15cm]
-Science as a whole. arXiv is about 7\% of world output.\\[0.15cm]
-A full 2026. Data end in September.}
-\end{columns}
+\begin{frame}{Answers to the three questions}
+\vspace{0.15cm}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{2.3cm}p{7.6cm}p{3.6cm}@{}}
+{\color{cblue}\bfseries RQ1}\newline{\small\color{slate}Volume} & {\bfseries Submissions re-accelerated.}\newline{\small\color{slate}Growth went from about 2\% to 12--17\% a year.} & {\large\bfseries 15,110 $\rightarrow$ \slab{20,211}}\newline{\scriptsize\color{slate}papers per month}\\[0.35cm]
+{\color{cblue}\bfseries RQ2}\newline{\small\color{slate}Fields} & {\bfseries CS kept its pace; growth moved into AI; fewer papers cross fields.}\newline{\small\color{slate}cs.CL +125\%, cs.AI +166\%; cross-listing 57.4\% $\rightarrow$ 50.9\%.} & {\large\bfseries 35\% $\rightarrow$ \slab{48\%}}\newline{\scriptsize\color{slate}CS share, 2022 to 2026}\\[0.35cm]
+{\color{cblue}\bfseries RQ3}\newline{\small\color{slate}Authors} & {\bfseries Teams grew and split in two directions.}\newline{\small\color{slate}Large CS teams tripled; single authors returned in 2026.} & {\large\bfseries 3 $\rightarrow$ \slab{4}}\newline{\scriptsize\color{slate}median authors}\\
+\end{tabular}\\[0.2cm]
+{\footnotesize\color{slate}\textbf{Limits.} Descriptive, not causal. arXiv only, about 7\% of world output. 2026 covers January to September.}
 \end{frame}
 
 % 15 =================================================================
