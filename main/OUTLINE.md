@@ -24,16 +24,17 @@ Each slide makes one point. The title states the point; the chart is the evidenc
 
 The speaker script (Vietnamese) with timings and likely questions is `slides/speaker_script_vi.md`.
 
-## Report (`paper/main.pdf`, IEEE conference format, 6 pages, about 2,100 words)
+## Report (`paper/main.pdf`, IEEE conference format, 5 pages)
+
+Written like the slides: plain sentences and a few rounded numbers; exact values are in the figures and `outputs/tables/`.
 
 | Page | Sections | What it says | Figures and tables |
 |---|---|---|---|
-| 1 | Abstract; I. Introduction and Related Work; II.A Data source and profiling | ChatGPT changed the wording of papers, but nobody has tracked volume, fields and team size together on arXiv. Three RQs; the study is descriptive, not causal. The arXiv Dataset and the columns used. | Table I: columns used and derived variables |
-| 2 | II.B–D Preparation, exploratory analysis, technique; III.A RQ1 Volume; start of III.B RQ2 | Cleaning (3,224,635 → 1,983,132 papers) and validation (99.8–100.3% of official counts). Seasonality and skewed author counts shape the method. Four-step technique with Mann–Whitney tests and a worked example. RQ1: yearly growth fell to about 2% in 2021–22 and returned to 12.5–16.5%; the window pace is similar (+33.8% vs +30.7%). | Fig. 1 validation; Fig. 2 seasonality |
-| 3 | III.B RQ2 Fields; III.C RQ3 Authors | CS share 21% → 48%, at its earlier pace; cs.AI and cs.CL grew fastest; cross-listing falls from 2024 in every field. Teams grew until 2025; CS papers with 10+ authors 2.8% → 7.8%; single-author papers rose in 2026. | Fig. 3 technique diagram; Fig. 4 papers per year; Fig. 5 monthly windows |
-| 4 | III.D Synthesis; IV. Discussion | Which indicators accelerated, continued or reversed. What is new and what continues; possible readings, stated as untested; limits (not causal, arXiv only, 2026 partial). | Figs. 6–9: field mix, categories, cross-listing, team size |
-| 5 | V. Conclusion; Data, code and use of AI; References | The conclusion answers the three RQs. How to reproduce; use of AI. | Fig. 10 single authors and large teams; Fig. 11 six-indicator synthesis |
-| 6 | References (end) | The rest of the 15 references | — |
+| 1 | Abstract; I. Introduction and Related Work; II.A Data source; II.B Preparation | Wording of papers changed after ChatGPT; nobody has tracked volume, fields and team size together. Three RQs; descriptive, not causal. The arXiv Dataset, the columns used, and cleaning to about two million papers. | Table I: columns used |
+| 2 | II.C Exploratory analysis; II.D Technique; III.A RQ1; III.B RQ2 | Seasonality and skewed author counts shape the method; four-step technique with a worked example. RQ1: two flat years, then fast growth; about a third more papers a month. RQ2: CS towards half of arXiv (an old trend), AI and language topics grow fastest, fewer papers list a second category. | Fig. 1 validation; Fig. 2 seasonality |
+| 3 | III.C RQ3; III.D Synthesis; IV. Discussion | Teams of 4–9 most common; large CS teams from about 3% to 8%; single authors back in 2026. Which trends sped up, continued or reversed. Possible readings (untested) and limits. | Fig. 3 technique diagram; Figs. 4–5 RQ1 |
+| 4 | V. Conclusion; Data, code and use of AI | The answer to each RQ in one sentence; how to reproduce; use of AI. | Figs. 6–9: field mix, categories, cross-listing, team size |
+| 5 | References | 15 references | Fig. 10 single authors and large teams; Fig. 11 synthesis |
 
 ## Where each figure comes from
 
