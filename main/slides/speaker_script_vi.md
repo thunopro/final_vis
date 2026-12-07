@@ -41,7 +41,7 @@ Với hơn 500 nghìn bài mỗi cửa sổ, gần như mọi chênh lệch đ�
 Không. arXiv chỉ gồm các ngành định lượng, khoảng 6,9% số bài S&E toàn cầu (NSB 2026), nên kết luận chỉ áp dụng cho arXiv.
 
 **Q: Số liệu năm 2026 có đáng tin không?**
-Năm 2026 mới có tháng 1 đến tháng 9. Tháng 10 bị loại vì chưa đủ tháng. Tháng 9/2026 có 39.258 bài, khớp với thống kê chính thức (40.363). Đây là dấu hiệu sớm và cần dữ liệu đủ năm để khẳng định.
+Năm 2026 mới có tháng 1 đến tháng 9. Tháng 10 bị loại vì chưa đủ tháng. Đây là dấu hiệu sớm và cần dữ liệu đủ năm để khẳng định.
 
 **Q: Tại sao lĩnh vực lấy theo primary category?**
 Primary category là mã đầu tiên trong cột `categories`, do tác giả chọn làm chuyên mục chính. Các mã còn lại được dùng để đo tỉ lệ đăng chéo.

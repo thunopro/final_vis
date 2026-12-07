@@ -277,7 +277,7 @@ ChatGPT ra mắt ngày **30/11/2022**.
 
 ```
 main/
-  README.md, requirements.txt, context.md
+  README.md, OUTLINE.md, requirements.txt  (this file: notes/CONTEXT_for_chatgpt.md)
   src/00_download_data.py           # tải dữ liệu (revision cố định + checksum)
   src/10_arxiv_build.py             # 11 file parquet -> bảng gọn, 1 dòng/bài
   src/12_profiling_preparation.py   # phần 1: làm sạch, kiểm tra (P*)

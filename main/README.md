@@ -25,8 +25,7 @@ The analysis is descriptive and makes no causal claim.
 
 The raw parquet files (2.6 GB) are not included in the submission. `src/00_download_data.py` downloads the pinned
 revision and checks the SHA-256 sums in `data/raw/arxiv_metadata/SHA256SUMS`.
-Other folders in `data/raw/` and `data/reference_only_not_merged/` hold sources that were evaluated (see
-`notes/SOURCE_EVALUATION.md`) but are **not** merged into the analysis.
+Other sources that were evaluated but not used (see `notes/SOURCE_EVALUATION.md`) are kept in `../archive/`.
 
 ## 2. How to reproduce
 
@@ -37,8 +36,9 @@ python 00_download_data.py   # ~2.7 GB download, checksum check
 python run_all.py            # ~25-30 min, peak RAM ~4 GB; rewrites every table and figure
 ```
 
-Paper: `paper/main.tex`. Slides: `slides/slides.tex`. Compile both with `tectonic main.tex` / `tectonic slides.tex`
-(XeLaTeX, system fonts Liberation Serif/Sans and DejaVu Math TeX Gyre).
+Paper: `cd paper && tectonic main.tex`. Slides: `cd slides && python make_slide_figs.py && python make_tables.py && tectonic slides.tex`
+(XeLaTeX; fonts Liberation Serif and DejaVu Math TeX Gyre for the paper, Lato for the slides).
+`OUTLINE.md` lists what each slide and each page of the paper says.
 
 ## 3. Pipeline: which step makes which output
 
@@ -70,14 +70,20 @@ Written notes: `notes/EDA_NOTES.md` (Describe → Notice → Limit → Check), `
 
 ```
 main/
-  README.md  requirements.txt
-  src/        00_download_data.py, 10-17 analysis scripts, run_all.py, paths.py  (archive/ = earlier explorations, not used)
-  data/raw/   arxiv_metadata/ (parquet + SHA256SUMS), arxiv_monthly_submissions/, arxiv_taxonomy/
-  data/processed/arxiv_clean.parquet, arxiv_taxonomy.csv
-  outputs/figures, outputs/tables   (archive_old_rqs/ = earlier research questions, not used)
-  paper/      main.tex, main.pdf
-  slides/     slides.tex, slides.pdf, speaker_script_vi.md
-  notes/
+  README.md            this file
+  OUTLINE.md           what each slide and each paper page says
+  requirements.txt
+  src/                 00_download_data.py, 10-17 analysis scripts, run_all.py, paths.py
+  data/raw/            arxiv_metadata/ (parquet, not in git; SHA256SUMS), arxiv_monthly_submissions/, arxiv_taxonomy/
+  data/processed/      arxiv_clean.parquet (not in git), arxiv_taxonomy.csv
+  outputs/figures/     P*, E*, D1, Q*, S1 (PNG)
+  outputs/tables/      the same codes (CSV)
+  paper/               main.tex, main.pdf
+  slides/              slides.tex, slides.pdf, speaker_script_vi.md,
+                       make_slide_figs.py -> fig/, make_tables.py -> tables/
+  notes/               TECHNIQUE.md, RESULTS.md, EDA_NOTES.md, SOURCE_EVALUATION.md,
+                       00_PROJECT_LOG.md, CONTEXT_for_chatgpt.md
+../archive/            earlier drafts, old research questions and unused data sources (not part of the submission)
 ```
 
 ## 6. Use of generative AI
