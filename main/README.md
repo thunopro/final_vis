@@ -2,6 +2,7 @@
 
 Final Individual Project, Data Visualisation (Research Through Data Visualisation), National Economics University.
 Author: Nguyễn Khắc Thụ, student ID 11248480, class AI 66A.
+Code repository: https://github.com/thunopro/final_vis
 
 **Research questions** (before vs after ChatGPT, released 30 Nov 2022):
 
