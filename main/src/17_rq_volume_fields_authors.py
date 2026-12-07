@@ -85,7 +85,7 @@ ax.text(2026, yr[2026] / 1000 / 2, "Jan-Sep\nonly", ha="center", fontsize=7.5, c
 ax.axvline(2022.5, color=INK2, lw=1, ls="--"); ax.text(2022.55, 330, "ChatGPT\n(Nov 2022)", fontsize=8, color=INK2, va="top")
 ax.set_ylim(0, 340); ax.set_xticks(yrs); ax.grid(axis="x", visible=False)
 ax.set_ylabel("Papers per year (thousands)")
-ax.legend([plt.Rectangle((0, 0), 1, 1, color=BEF), plt.Rectangle((0, 0), 1, 1, color=AFT)], ["2017-2022 (before)", "2023-2026 (after)"],
+ax.legend([plt.Rectangle((0, 0), 1, 1, color=BEF), plt.Rectangle((0, 0), 1, 1, color=AFT)], ["Up to 2022", "2023 on"],
           frameon=False, fontsize=8, loc="upper left")
 ax.set_title("Papers per year and growth vs previous year", loc="left", fontsize=11)
 save(fig, "Q1a_yearly_papers.png")
@@ -253,7 +253,7 @@ print(fg)
 # ============================================================ synthesis: six indicators by year
 cs_big = big["Computer science"]
 ppm = d.groupby("year").size().reindex(yrs) / d.groupby("year").month.nunique().reindex(yrs) / 1000
-ind = [("New papers per month, yearly average (thousands)", ppm, "accelerated", ".1f"),
+ind = [("Papers per month (thousands)", ppm, "accelerated", ".1f"),
        ("Computer science share (%)", fs["Computer science"], "trend continued", ".0f"),
        ("Cross-listed papers (%)", cr["All"], "reversed", ".1f"),
        ("Single-author papers (%)", ts["1 author"], "reversed (2026)", ".1f"),

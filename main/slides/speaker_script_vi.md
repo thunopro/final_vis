@@ -1,33 +1,30 @@
-# Kịch bản thuyết trình (khoảng 10–11 phút, 24 slide)
+# Kịch bản thuyết trình (10 phút, 18 slide)
 
-Nêu lần lượt từng RQ, rồi trả lời bằng biểu đồ. Tiêu đề slide là câu trả lời; slide cuối mỗi RQ có ô vàng "Answer".
+Mạch: vì sao hỏi → 3 câu hỏi → dữ liệu → khám phá dữ liệu → phương pháp → trả lời RQ1, RQ2, RQ3 → bảng tổng kết → giới hạn.
+Tiêu đề mỗi slide là một câu kết luận: đọc tiêu đề trước, rồi chỉ vào hình để chứng minh.
 
-| # | Slide | Thời gian | Nói gì |
+| # | Slide | Thời gian | Nói gì (gợi ý) |
 |---|---|---|---|
-| 1 | Tiêu đề | 0:15 | Giới thiệu. |
-| 2 | Three research questions | 0:35 | Đọc RQ1–RQ3. Đây là so sánh mô tả trước và sau 30/11/2022, không kết luận nhân quả. |
-| 3 | Preparation | 0:30 | Làm sạch: 3,2 triệu bản ghi còn 1,98 triệu bài (bỏ trùng lặp, bỏ bài bị rút, cắt theo khoảng thời gian). Các cột dùng không thiếu giá trị nào. |
-| 4 | Validation | 0:20 | Số bài theo năm khớp thống kê chính thức của arXiv: 99,8–100,3%. |
-| 5 | EDA growth | 0:20 | Số bài tăng đều; đường trung bình động 12 tháng. |
-| 6 | EDA seasonality | 0:25 | Tháng 1 thấp, tháng 10 cao, nên so sánh cùng tháng. |
-| 7 | EDA authors | 0:25 | Số tác giả lệch rất mạnh, nên dùng trung vị và tỉ lệ. |
-| 8 | Technique | 0:35 | Family D: 5 bước dẫn đến RQ1–RQ3; ô nét đứt là bước kiểm tra. |
-| 9 | Windows | 0:25 | Ba cửa sổ 36 tháng; so sánh chính là sau với trước. |
-| 10 | Example | 0:25 | Một bài thành một dòng; gộp lại: 2,38% → 5,61%. |
-| 11 | RQ1 | 0:05 | Đọc câu hỏi. |
-| 12 | Growth by year | 0:30 | Năm 2021–22 tăng khoảng 2%, đến 2025 tăng 16,5%. Cột 2026 gạch chéo vì mới có tháng 1–9. |
-| 13 | Monthly windows | 0:35 | Trả lời RQ1: trung bình 15.110 → 20.211 bài/tháng (+33,8%), gần bằng mức +30,7% của giai đoạn trước. |
-| 14 | RQ2 | 0:05 | Đọc câu hỏi. |
-| 15 | Field mix | 0:30 | CS từ 21% lên 48% số bài. |
-| 16 | Categories | 0:30 | Các danh mục AI tăng tỉ trọng nhiều nhất. |
-| 17 | Cross-listing | 0:35 | Tỉ lệ đăng chéo giảm từ 2024. Trả lời RQ2. |
-| 18 | RQ3 | 0:05 | Đọc câu hỏi. |
-| 19 | Team size | 0:30 | Nhóm 4–9 tác giả chiếm nhiều nhất. |
-| 20 | Solo and large teams | 0:40 | Nhóm CS từ 10 tác giả trở lên tăng gấp ba; bài một tác giả tăng lại năm 2026. Trả lời RQ3. |
-| 21 | Synthesis | 0:30 | Sáu chỉ số: tăng tốc, tiếp tục xu hướng cũ, hoặc đảo chiều. |
-| 22 | Answers table | 0:45 | Cùng mốc so sánh cho mọi chỉ số: giai đoạn trước, giai đoạn sau, 2026. |
-| 23 | Limits | 0:20 | Không kết luận nhân quả; chỉ là arXiv; năm 2026 chưa đủ. |
-| 24 | Thank you | 0:05 | Mời đặt câu hỏi. |
+| 1 | Tiêu đề | 0:15 | "Em là Thụ, đề tài là arXiv trước và sau ChatGPT." |
+| 2 | Why this question | 0:40 | "Đã có nghiên cứu cho thấy sau 2022 các từ như *delve* xuất hiện nhiều hơn hẳn trong abstract, tức là ChatGPT đã thay đổi cách viết. Nhưng chưa rõ lượng bài, lĩnh vực và nhóm tác giả có đổi không." |
+| 3 | Three questions | 0:30 | Đọc 3 câu hỏi: số lượng, lĩnh vực, tác giả. |
+| 4 | Our data | 0:30 | "Dữ liệu là toàn bộ arXiv, 3,2 triệu bài; mỗi bài có ngày nộp, chuyên mục và danh sách tác giả, như bài ví dụ này." |
+| 5 | Cleaning | 0:35 | "Bỏ trùng và bài bị rút, giữ từ 12/2016 đến 9/2026, còn khoảng 2 triệu bài. Số theo năm khớp số chính thức của arXiv, sai lệch dưới 0,3%." |
+| 6 | Seasonality | 0:30 | "Tháng 1 luôn ít, tháng 10 luôn nhiều. Vì vậy em luôn so sánh các khoảng có cùng các tháng." |
+| 7 | Authors skew | 0:30 | "Đa số bài có 2–5 tác giả, nhưng có bài vài nghìn tác giả, nên em dùng trung vị và tỉ lệ thay cho trung bình." |
+| 8 | Method | 0:40 | "Kỹ thuật Family D: làm sạch, mô tả từng bài, đếm theo tháng, rồi so sánh trước và sau. Các ô nét đứt là bước kiểm tra." |
+| 9 | Windows | 0:30 | "Ba năm trước ChatGPT so với ba năm sau. Thêm ba năm sớm hơn để xem xu hướng có từ trước không. 2026 chỉ để tham khảo." |
+| 10 | RQ1 | 0:50 | "Năm 2021–22 gần như đứng yên, sau đó tăng khoảng 16% mỗi năm. Mỗi tháng nhiều hơn khoảng một phần ba, nhưng ba năm trước đó cũng tăng gần như vậy, nên không thể nói ChatGPT gây ra." |
+| 11 | Field mix | 0:35 | "Khoa học máy tính tăng từ khoảng 1/5 lên gần một nửa số bài; vật lý và toán giảm tỉ trọng." |
+| 12 | AI topics | 0:35 | "Trong khoa học máy tính, các chuyên mục AI, xử lý ngôn ngữ và thị giác máy tính tăng tỉ trọng nhiều nhất." |
+| 13 | Cross-listing | 0:40 | "Từ 2024, tỉ lệ bài đăng ở hơn một lĩnh vực giảm ở mọi ngành. Trả lời RQ2." |
+| 14 | Team size | 0:30 | "Nhóm 4–9 tác giả giờ phổ biến nhất." |
+| 15 | Solo and big teams | 0:50 | "Bài khoa học máy tính có từ 10 tác giả tăng gấp ba. Nhưng năm 2026 bài một tác giả tăng lại ở mọi ngành, kể cả khi so cùng tháng; đây là tín hiệu, cần chờ đủ năm. Trả lời RQ3." |
+| 16 | Answers table | 0:40 | Đi theo từng dòng: trước, sau, 2026. |
+| 17 | Limits | 0:25 | "Nghiên cứu cho biết cái gì đổi và khi nào, không cho biết vì sao. Chỉ là arXiv. 2026 chưa đủ năm." |
+| 18 | Thank you | 0:05 | Mời đặt câu hỏi. |
+
+Tổng khoảng 9 phút 50 giây.
 
 ## Câu hỏi có thể gặp
 

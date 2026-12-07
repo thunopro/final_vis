@@ -175,20 +175,25 @@ print("tables:", sorted(p.name for p in OUT.glob("*.tex")))
 
 # ---------- Answers: one basis for every row (36-month window before, after, and Dec 2025 - Sep 2026)
 P = Path(__file__).resolve().parents[1] / "data" / "processed" / "arxiv_clean.parquet"
-dd = pd.read_parquet(P, columns=["period", "field", "primary", "is_cross", "n_authors"])
-Bp, Ap, Xp = "before (Dec19-Nov22)", "after (Dec22-Nov25)", "extension (Dec25-Sep26)"
+dd = pd.read_parquet(P, columns=["period", "month", "field", "primary", "is_cross", "n_authors"])
+G = {Bp_: dd[dd.period == Bp_] for Bp_ in ("before (Dec19-Nov22)", "after (Dec22-Nov25)")}
+G["y2026"] = dd[pd.to_datetime(dd.month).dt.year == 2026]
+MON = {"before (Dec19-Nov22)": 36, "after (Dec22-Nov25)": 36, "y2026": 9}
+Bp, Ap, Xp = "before (Dec19-Nov22)", "after (Dec22-Nov25)", "y2026"
 w = pd.read_csv(T / "Q1b_monthly_by_period.csv").set_index("period")
+r0 = lambda x: f"{x:.0f}\\%"          # whole percent on slides
+h100 = lambda x: f"{round(x, -2):,.0f}"  # nearest hundred
 def by(fn):
-    return [fn(dd[dd.period == p_]) for p_ in (Bp, Ap, Xp)]
+    return [fn(G[p_]) for p_ in (Bp, Ap, Xp)]
 cs = lambda g: g[g.field == "Computer science"]
 ind = [
-    ("RQ1", "New papers per month", [n(w.loc[p_, "mean per month"]) for p_ in (Bp, Ap, Xp)], None),
-    ("RQ2", "Computer science share (\\%)", by(lambda g: pct((g.field == "Computer science").mean() * 100)), None),
-    ("RQ2", "AI and language papers per month", [n(dd[dd.period == p_].primary.isin(["cs.AI", "cs.CL"]).sum() / m_) for p_, m_ in ((Bp, 36), (Ap, 36), (Xp, 10))], None),
-    ("RQ2", "Cross-listed papers (\\%)", by(lambda g: pct(g.is_cross.mean() * 100)), None),
-    ("RQ3", "Median authors per paper", by(lambda g: f"{g.n_authors.median():.0f}"), None),
-    ("RQ3", "Single-author papers (\\%)", by(lambda g: pct((g.n_authors == 1).mean() * 100)), None),
-    ("RQ3", "CS papers with 10+ authors (\\%)", by(lambda g: pct((cs(g).n_authors >= 10).mean() * 100)), None),
+    ("RQ1", "New papers a month", [h100(len(G[p_]) / MON[p_]) for p_ in (Bp, Ap, Xp)], None),
+    ("RQ2", "Computer science share", by(lambda g: r0((g.field == "Computer science").mean() * 100)), None),
+    ("RQ2", "AI and language papers a month", [h100(G[p_].primary.isin(["cs.AI", "cs.CL"]).sum() / MON[p_]) for p_ in (Bp, Ap, Xp)], None),
+    ("RQ2", "Papers with two or more categories", by(lambda g: r0(g.is_cross.mean() * 100)), None),
+    ("RQ3", "Average authors per paper", by(lambda g: f"{g.n_authors.mean():.1f}"), None),
+    ("RQ3", "Single-author papers", by(lambda g: r0((g.n_authors == 1).mean() * 100)), None),
+    ("RQ3", "CS papers with 10+ authors", by(lambda g: r0((cs(g).n_authors >= 10).mean() * 100)), None),
 ]
 rows, last = [], None
 for rq, lab_, v, k in ind:
@@ -203,7 +208,7 @@ for rq, lab_, v, k in ind:
 write("answers", r"""\begin{tabular}{@{}llrrr@{}}
 \toprule
  & Indicator & Before & \cellcolor{tint}After & 2026\\
- & & {\footnotesize Dec 19 -- Nov 22} & \cellcolor{tint}{\footnotesize Dec 22 -- Nov 25} & {\footnotesize Jan -- Sep}\\
+ & & {\footnotesize Dec 2019 -- Nov 2022} & \cellcolor{tint}{\footnotesize Dec 2022 -- Nov 2025} & {\footnotesize Jan -- Sep 2026}\\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -220,11 +225,12 @@ ncs = {p_: int((csd.period == p_).sum()) for p_ in (Bp, Ap)}
 per = full.period.value_counts()
 mac = {
     "Nraw": f"{raw_n:,}", "Nclean": f"{len(full):,}", "Nmonths": str(full.month.nunique()),
-    "Nearlier": f"{per['earlier (Dec16-Nov19)']:,}", "Nbefore": f"{per[Bp]:,}", "Nafter": f"{per[Ap]:,}", "Next": f"{per[Xp]:,}",
+    "Nearlier": f"{per['earlier (Dec16-Nov19)']:,}", "Nbefore": f"{per[Bp]:,}", "Nafter": f"{per[Ap]:,}", "Next": f"{per["extension (Dec25-Sep26)"]:,}",
     "ExMonth": f"{e.month:%Y-%m}", "ExCats": str(int(e.n_cats)), "ExAuthors": str(int(e.n_authors)),
     "ExNovCS": f"{int(((full.month == e.month) & (full.field == 'Computer science')).sum()):,}",
     "BigB": f"{big[Bp]:,}", "CsB": f"{ncs[Bp]:,}", "PctB": f"{big[Bp]/ncs[Bp]*100:.2f}",
     "BigA": f"{big[Ap]:,}", "CsA": f"{ncs[Ap]:,}", "PctA": f"{big[Ap]/ncs[Ap]*100:.2f}",
+    "PctBr": f"{big[Bp]/ncs[Bp]*100:.0f}", "PctAr": f"{big[Ap]/ncs[Ap]*100:.0f}", "NcleanM": f"{len(full)/1e6:.1f}", "NrawM": f"{raw_n/1e6:.1f}",
 }
 (OUT / "numbers.tex").write_text("".join(rf"\newcommand{{\{k}}}{{{v}}}" + "\n" for k, v in mac.items()))
 print(mac)

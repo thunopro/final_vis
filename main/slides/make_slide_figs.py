@@ -30,3 +30,8 @@ d1.crop(box(0, 42, 150, 84)).save(DST / "D1a_pipeline.png")
 d1.crop(box(0, 13, 75, 40)).save(DST / "D1b_windows.png")
 d1.crop(box(75, 12, 150, 40)).save(DST / "D1c_example.png")
 print("D1 split into 3 panels")
+
+# E4: left panel only (author counts) for the slide
+from PIL import Image as _I
+e4 = _I.open(DST / "E4_distributions.png")
+e4.crop((0, 0, e4.width // 2, e4.height)).save(DST / "E4a_authors.png")

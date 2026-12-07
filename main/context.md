@@ -300,53 +300,26 @@ main/
 
 ---
 
-## 8. Slide hiện tại (24 slide)
+## 8. Slide hiện tại (15 slide, 10 phút)
 
-Người dùng **chưa hài lòng**: ngôn ngữ cứng, không tự nhiên.
-
-### Thiết kế hiện tại
-
-- Nền trắng; tiêu đề Lato Black 17pt; chữ thường Lato.
-- Trên tiêu đề có dòng xanh nhỏ ghi "RQ1 Volume".
-- Ô vàng "Answer RQx" ở slide cuối mỗi RQ.
-- Cột tô vàng nhạt là giai đoạn sau ChatGPT.
-
-### Tiêu đề từng slide hiện tại
+Mạch: vì sao hỏi → 3 câu hỏi → dữ liệu → khám phá dữ liệu → phương pháp → RQ1 → RQ2 → RQ3 → bảng tổng kết → giới hạn.
+Tên phần nằm ở dòng nhãn xanh nhỏ trên tiêu đề. Tiêu đề là một câu kết luận. Trên slide chỉ dùng số làm tròn.
 
 1. Research on arXiv before and after ChatGPT (tên, MSSV, lớp)
-2. Three research questions: bảng RQ1 Volume / RQ2 Fields / RQ3 Authors kèm câu hỏi
-3. Preparation: 3.2 million records, 1.98 million papers (hình P1, dòng "0% missing in the columns we use")
-4. Our counts match arXiv's: 99.8–100.3% (hình P3)
-5. EDA: arXiv grows steadily (E1)
-6. EDA: January is quiet, October is busy (E2)
-7. EDA: a few papers have thousands of authors (E4)
-8. Technique (Family D): from raw records to answers. Sơ đồ TikZ: arXiv Dataset → Prepare → Measure → Monthly series → Compare → RQ1/RQ2/RQ3, kèm 3 ô kiểm tra nét đứt
-9. Windows of 36 months, same calendar months. Dòng thời gian Earlier / Before / After / 2026 có vạch ChatGPT; dòng chữ "Main comparison: after vs before"
-10. One paper becomes one row; rows become shares. Ví dụ 2511.14688 → một dòng → 2,38% → 5,61%
-11. RQ1 Volume (slide chỉ có câu hỏi)
-12. Growth: 2% in 2021–22, 16.5% by 2025 (Q1a)
-13. Papers per month: 15,110 before, 20,211 after (Q1b). Answer RQ1: "+33.8% papers per month (15,110 → 20,211)"
-14. RQ2 Fields (slide chỉ có câu hỏi)
-15. Computer science rose from 21% to 48% of papers (Q2a)
-16. Inside CS, AI categories gained the most share (Q2b)
-17. Cross-listing has fallen since 2024, in every field (Q2c). Answer RQ2: "CS keeps rising, AI categories grow fastest, less cross-listing"
-18. RQ3 Authors (slide chỉ có câu hỏi)
-19. Teams of 4–9 authors are now the most common (Q3a)
-20. Large CS teams tripled; single authors rebounded (Q3b). Answer RQ3: "Bigger teams, and single authors back in 2026"
-21. Synthesis: what sped up, carried on, or reversed (S1)
-22. Answers to the three research questions (bảng trả lời ở mục 5)
-23. Limits: "Not causal. Other things changed too. / arXiv only. Not all of science. / 2026 not complete. January to September."
-24. Thank you / Questions welcome
-
-### Việc cần làm tiếp
-
-1. Viết lại toàn bộ chữ trên slide (tiêu đề, dòng Answer, slide Limits) bằng **tiếng Anh tự nhiên, mạch lạc**, như một người thuyết trình giỏi nói. Tránh kiểu gạch đầu dòng cụt, viết tắt khó hiểu, câu ghép dấu chấm phẩy.
-2. Mỗi slide vẫn gồm 1 tiêu đề, 1 hình, tối đa 1 câu kết luận; không ghi chú chữ nhỏ.
-3. Giữ đúng số liệu ở mục 5; giữ đúng cách nói ở RQ1 (không nói ChatGPT gây ra tăng trưởng).
-4. Có thể đề xuất gộp hoặc bỏ các slide chỉ có câu hỏi (11, 14, 18) nếu thấy thừa. Người dùng muốn các RQ được nêu lần lượt, nhưng không thích slide trống.
-5. Viết lại kịch bản nói (tiếng Việt) cho khớp, khoảng 10 phút.
-
----
+2. *Why this question:* Papers read differently after ChatGPT. Did the research itself change? (cột "biết rồi" / "chưa biết")
+3. *Questions:* We ask three questions about arXiv (RQ1–RQ3)
+4. *The data:* Our data: the full arXiv archive of 3.2 million papers (kèm một bản ghi mẫu)
+5. *The data:* We keep the two million papers from December 2016 to September 2026 (phễu P1; khớp số chính thức trong khoảng 0,3%)
+6. *Exploring the data:* Two patterns in the data shaped our method (E2 mùa vụ → so sánh cùng tháng; E4 số tác giả lệch → dùng tỉ lệ)
+7. *Method (Family D):* We compare three years before ChatGPT with three after (sơ đồ 5 bước và dòng thời gian các cửa sổ)
+8. *RQ1:* Growth stalled in 2021 and 2022, then returned at 12–17% a year (Q1a). Answer: "Still growing, and fast growth is back after two flat years."
+9. *RQ2:* Computer science has grown steadily towards half of arXiv (Q2a). Dòng dưới: "The rise began long before ChatGPT."
+10. *RQ2:* Inside computer science, vision and language gained the most share (Q2b)
+11. *RQ2:* Fewer papers now list a second category (Q2c). Answer: "CS keeps growing, led by AI, while papers list fewer categories."
+12. *RQ3:* Teams of four to nine authors became the most common by 2023 (Q3a)
+13. *RQ3:* Large CS teams rose from 3% to 8% of papers, and single authors came back (Q3b). Answer: "Teams grew larger, but single authors came back in 2026."
+14. *Putting it together:* The three answers in one table (số làm tròn; cột 2026 = tháng 1–9/2026). Dòng dưới: "The 2026 changes are early signals, not yet a trend."
+15. *Limits:* What this study cannot tell us (không nhân quả; arXiv ≈ 7% số bài khoa học thế giới; 2026 chưa đủ năm) + "Thank you. Questions are welcome."
 
 ## 9. Bài báo (paper/main.tex): tóm tắt nội dung hiện có
 
