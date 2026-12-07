@@ -1,21 +1,24 @@
-# Kịch bản thuyết trình (khoảng 10 phút, 14 slide)
+# Kịch bản thuyết trình (khoảng 10 phút, 15 slide)
 
-| # | Slide | Thời gian | Nội dung nói |
+Nguyên tắc: tiêu đề mỗi slide đã là kết luận, chỉ cần đọc to tiêu đề rồi chỉ vào hình và con số tô vàng.
+
+| # | Tiêu đề slide | Thời gian | Nói gì |
 |---|---|---|---|
-| 1 | Tiêu đề | 0:20 | Giới thiệu tên, mã sinh viên và đề tài: nghiên cứu trên arXiv thay đổi thế nào trước và sau ChatGPT. |
-| 2 | Vấn đề và RQ | 0:50 | Các nghiên cứu trước chủ yếu đo sự thay đổi về câu chữ (delve, underscore). Đề tài này đo cấu trúc: số lượng bài, lĩnh vực và số tác giả. Có ba câu hỏi RQ1–RQ3. Đây là nghiên cứu mô tả, chỉ kết luận về arXiv và không khẳng định quan hệ nhân quả. |
-| 3 | Profiling & chuẩn bị | 0:50 | Dữ liệu gồm 3,22 triệu bản ghi. Sau khi bỏ trùng lặp, bỏ bài bị rút và lọc theo cửa sổ thời gian còn 1,98 triệu bài. Ngày nộp lấy từ phiên bản đầu tiên. Số bài theo năm khớp với thống kê chính thức của arXiv ở mức 99,8–100,3%. |
-| 4 | EDA | 0:50 | Có hai phát hiện. Thứ nhất, dữ liệu có tính mùa vụ: tháng 1 thấp, tháng 10 cao, nên phải so sánh các khoảng cùng tháng. Thứ hai, số tác giả lệch phải rất mạnh, nên dùng trung vị [IQR] và tỉ lệ. |
-| 5 | Sơ đồ kỹ thuật | 0:50 | Pipeline gồm 4 bước: chuẩn bị, đo từng bài, lập chuỗi theo tháng, so sánh các cửa sổ. Đầu ra là RQ1–RQ3. Các ô nét đứt là kiểm tra và kiểm định. |
-| 6 | Cửa sổ + ví dụ | 0:50 | Hai cửa sổ trước và sau, mỗi cửa sổ 36 tháng, cùng tháng Dec–Nov. Có thêm cửa sổ nền 2016–19 và phần mở rộng 2026. Ví dụ bài 2511.14688 đi qua pipeline. Tỉ lệ bài CS có từ 10 tác giả trở lên tăng từ 2,38% lên 5,61%. |
-| 7 | RQ1 | 0:50 | Hai năm 2021–22 tăng chậm (khoảng +2%), sau đó tăng nhanh trở lại +12,5% đến +16,5% mỗi năm. Trung bình mỗi tháng tăng từ 15 nghìn lên 20 nghìn, năm 2026 là 29,5 nghìn. |
-| 8 | RQ2 lĩnh vực | 0:50 | Tỉ trọng CS tiếp tục tăng với tốc độ như trước (+74% so với +73%). Thay đổi mới nằm bên trong CS: các mảng AI tăng mạnh nhất, cs.CL +125% và cs.AI +166%. |
-| 9 | RQ2 cross-list | 0:40 | Tỉ lệ bài đăng chéo nhiều chuyên mục tăng đến năm 2020 rồi đi ngang. Từ 2025 tỉ lệ này giảm, xuống 50,9% năm 2026, và giảm ở mọi lĩnh vực. |
-| 10 | RQ3 quy mô nhóm | 0:40 | Trung vị số tác giả tăng từ 3 lên 4. Nhóm 4–9 tác giả trở thành phổ biến nhất (45%). |
-| 11 | RQ3 phân hóa | 0:50 | Có hai chiều ngược nhau. Bài CS có từ 10 tác giả trở lên tăng gấp ba. Bài một tác giả giảm liên tục 8 năm, đến 2026 tăng lại lên 14,8% ở mọi lĩnh vực. |
-| 12 | Tổng hợp | 0:40 | Sáu chỉ số chia thành ba nhóm. Tăng tốc: số lượng bài, nhóm CS lớn. Tiếp tục xu hướng cũ: tỉ trọng CS, nhóm 4–9 tác giả. Đảo chiều: đăng chéo, bài một tác giả. |
-| 13 | Kết luận & giới hạn | 0:50 | Trả lời 3 RQ. Bài học về phương pháp: chuỗi thời gian kết hợp với cửa sổ nền giúp tách thay đổi mới khỏi xu hướng cũ. Giới hạn: không có kết luận nhân quả, chỉ áp dụng cho arXiv, năm 2026 mới có 9 tháng. |
-| 14 | Cảm ơn | 0:10 | Mời đặt câu hỏi. |
+| 1 | arXiv after ChatGPT | 0:20 | Giới thiệu tên và đề tài. |
+| 2 | We know AI changed how papers are written… | 0:50 | Các nghiên cứu trước đo câu chữ. Đề tài này đo 3 thứ: Volume, Fields, Authors. So sánh trước và sau 30/11/2022 trên toàn bộ arXiv. |
+| 3 | 3.2 million records become 1.98 million clean papers | 0:50 | Đi qua các bước làm sạch dữ liệu. Số liệu khớp thống kê chính thức 99,8–100,3%. |
+| 4 | Two things to handle… | 0:50 | Tháng 1 ít bài nên so sánh các khoảng cùng tháng. Số tác giả lệch rất mạnh nên dùng trung vị và tỉ lệ. |
+| 5 | Method: monthly series… | 0:50 | Sơ đồ 4 bước. Cửa sổ trước và sau, mỗi cửa sổ 36 tháng, có thêm cửa sổ nền và phần mở rộng 2026. Kiểm định Mann–Whitney. |
+| 6 | One paper becomes one row… | 0:40 | Ví dụ bài 2511.14688. Gộp lại thì tỉ lệ bài CS từ 10 tác giả tăng từ 2,38% lên 5,61%. |
+| 7 | Growth stalled in 2021–22… | 0:45 | Tăng khoảng +2%/năm, rồi +16,5%/năm. Trung bình mỗi tháng: 15 nghìn, 20 nghìn, 29,5 nghìn. |
+| 8 | Computer science is now half of arXiv… | 0:40 | CS chiếm 48% năm 2026, nhưng tốc độ tăng giống trước ChatGPT. |
+| 9 | Inside computer science, AI categories… | 0:40 | cs.AI +166%, cs.CL +125%, trong khi hep-th chỉ +4%. |
+| 10 | Fewer papers now span several fields | 0:40 | Tỉ lệ bài đăng chéo từ 57,4% xuống 50,9%, giảm ở mọi lĩnh vực. |
+| 11 | Four to nine authors… | 0:30 | Trung vị số tác giả tăng từ 3 lên 4. |
+| 12 | Big CS teams tripled… | 0:50 | Hai chiều ngược nhau: nhóm lớn trong CS tăng gấp ba, còn bài một tác giả tăng trở lại năm 2026. |
+| 13 | Two trends sped up… | 0:40 | Sáu chỉ số chia thành 3 nhóm: tăng tốc, tiếp tục xu hướng cũ, đảo chiều. |
+| 14 | What changed after ChatGPT | 0:50 | Ba ý chính, sau đó là ba giới hạn ở cột phải. |
+| 15 | Thank you | 0:10 | Mời đặt câu hỏi. |
 
 ## Câu hỏi có thể gặp
 

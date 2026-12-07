@@ -24,7 +24,7 @@
 \setbeamercolor{frametitle}{fg=ink}
 \setbeamercolor{structure}{fg=ink}
 \setbeamerfont{frametitle}{size=\fontsize{21}{24}}
-\setbeamertemplate{frametitle}{\vspace{0.55cm}\hspace*{0.05cm}\parbox{0.92\paperwidth}{\raggedright\bfseries\insertframetitle}\par\vspace{0.1cm}}
+\setbeamertemplate{frametitle}{\vspace{0.55cm}\parbox{\textwidth}{\raggedright\bfseries\insertframetitle}\par\vspace{0.1cm}}
 \setbeamersize{text margin left=0.9cm,text margin right=0.9cm}
 \newcommand{\where}{}
 \setbeamertemplate{footline}{%
@@ -32,7 +32,7 @@
   \node[anchor=south west,inner sep=0,text=slate] at ([xshift=0.95cm,yshift=0.35cm]current page.south west){\fontsize{7.5}{9}\selectfont\where};
   \node[anchor=south east,inner sep=0,text=slate] at ([xshift=-0.9cm,yshift=0.35cm]current page.south east){\fontsize{7.5}{9}\selectfont\insertframenumber};
  \end{tikzpicture}}
-\newcommand{\bignum}[1]{{\fontsize{46}{48}\selectfont\bfseries #1}}
+\newcommand{\bignum}[1]{{\fontsize{40}{42}\selectfont\bfseries #1}}
 \newcommand{\midnum}[1]{{\fontsize{30}{32}\selectfont\bfseries #1}}
 \newcommand{\slab}[1]{\colorbox{hi}{\strut\,#1\,}}
 \newcommand{\fignote}[1]{{\small\color{slate}#1}}
@@ -51,7 +51,7 @@
 
 % 2 ==================================================================
 \renewcommand{\where}{Question}
-\begin{frame}{We know AI changed how papers are written.\\ Did it change what gets published?}
+\begin{frame}{We know AI changed how papers are written. Did it change what gets published?}
 \vspace{0.7cm}
 \begin{columns}[T]
 \column{0.3\textwidth}
@@ -74,13 +74,13 @@
 \begin{frame}{3.2 million records become 1.98 million clean papers}
 \vspace{0.4cm}
 \centering
-\includegraphics[width=\linewidth]{P1_cleaning_flow.png}\\[0.6cm]
+\includegraphics[width=0.78\linewidth]{P1_cleaning_flow.png}\\[0.1cm]
 \begin{columns}[c]
-\column{0.42\textwidth}
+\column{0.45\textwidth}
 \midnum{\slab{99.8--100.3\%}}\\[0.15cm]
 {\color{slate}match with arXiv's own yearly counts}
-\column{0.5\textwidth}
-\includegraphics[width=\linewidth]{P3_validation.png}
+\column{0.45\textwidth}
+\includegraphics[height=3.1cm]{P3_validation.png}
 \end{columns}
 \end{frame}
 
@@ -110,14 +110,14 @@
 \begin{frame}{One paper becomes one row. Rows become monthly shares.}
 \vspace{0.6cm}
 \begin{columns}[c]
-\column{0.4\textwidth}
+\column{0.34\textwidth}
 {\ttfamily\small arXiv 2511.14688\\[0.1cm]
 18 Nov 2025\\[0.1cm]
 cs.CL cs.AI\\[0.1cm]
 3 authors}\\[0.5cm]
 {\color{slate}$\downarrow$}\\[0.3cm]
-{\small CS \quad after \quad cross-listed \quad 2--3 authors}
-\column{0.55\textwidth}
+{\small CS, after, cross-listed,\\ 2--3 authors}
+\column{0.62\textwidth}
 {\color{slate}CS papers with 10 or more authors}\\[0.3cm]
 \bignum{2.38\%}\;{\color{slate}\midnum{$\rightarrow$}}\;\bignum{\slab{5.61\%}}\\[0.3cm]
 \fignote{4,239 of 178,167 before \quad 17,335 of 308,944 after}
@@ -185,11 +185,11 @@ cs.CL cs.AI\\[0.1cm]
 \begin{frame}{Four to nine authors is now the most common team}
 \vspace{0.2cm}
 \begin{columns}[c]
-\column{0.68\textwidth}
+\column{0.64\textwidth}
 \includegraphics[width=\linewidth]{Q3a_team_size.png}
-\column{0.28\textwidth}
+\column{0.32\textwidth}
 {\color{slate}median authors}\\[0.2cm]
-\bignum{3 {\color{slate}$\rightarrow$} \slab{4}}
+\mbox{\bignum{3}\;{\color{slate}\midnum{$\rightarrow$}}\;\bignum{\slab{4}}}
 \end{columns}
 \end{frame}
 
@@ -197,12 +197,12 @@ cs.CL cs.AI\\[0.1cm]
 \begin{frame}{Big CS teams tripled. Single authors came back in 2026.}
 \vspace{0.2cm}
 \centering
-\includegraphics[width=0.96\linewidth]{Q3b_solo_and_large_teams.png}\\[0.35cm]
+\includegraphics[width=0.72\linewidth]{Q3b_solo_and_large_teams.png}\\[0.1cm]
 \begin{columns}[T]
-\column{0.45\textwidth}\centering
-\midnum{10.9\% $\rightarrow$ \slab{14.8\%}}\\{\small\color{slate}single-author papers, 2024 to 2026}
-\column{0.45\textwidth}\centering
-\midnum{2.8\% $\rightarrow$ 7.8\%}\\{\small\color{slate}CS papers with 10+ authors, 2022 to 2026}
+\column{0.48\textwidth}\centering
+\mbox{\fontsize{24}{26}\selectfont\bfseries 10.9\% $\rightarrow$ \slab{14.8\%}}\\{\small\color{slate}single-author papers, 2024 to 2026}
+\column{0.48\textwidth}\centering
+\mbox{\fontsize{24}{26}\selectfont\bfseries 2.8\% $\rightarrow$ 7.8\%}\\{\small\color{slate}CS papers with 10+ authors, 2022 to 2026}
 \end{columns}
 \end{frame}
 
