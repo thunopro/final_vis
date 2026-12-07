@@ -1,24 +1,25 @@
-# Kịch bản thuyết trình (khoảng 10 phút, 15 slide)
+# Kịch bản thuyết trình (khoảng 10 phút, 16 slide)
 
-Nguyên tắc: dòng xanh trên mỗi slide kết quả cho biết slide đó trả lời RQ nào; tiêu đề chính là câu trả lời, chỉ cần đọc to tiêu đề rồi chỉ vào hình và con số tô vàng.
+Cách trình bày: nêu lần lượt từng câu hỏi nghiên cứu (slide chữ lớn), sau đó đưa bảng trả lời. Trong mọi bảng, cột tô vàng nhạt là giai đoạn sau ChatGPT, ô vàng đậm là con số chính. Mọi số trong bảng do `make_tables.py` lấy thẳng từ `outputs/tables/*.csv`.
 
-| # | Tiêu đề slide | Thời gian | Nói gì |
+| # | Slide | Thời gian | Nói gì |
 |---|---|---|---|
-| 1 | arXiv after ChatGPT | 0:20 | Giới thiệu tên và đề tài. |
-| 2 | We know AI changed how papers are written… | 0:50 | Các nghiên cứu trước đo câu chữ. Đề tài này đo 3 thứ: Volume, Fields, Authors. So sánh trước và sau 30/11/2022 trên toàn bộ arXiv. |
-| 3 | 3.2 million records become 1.98 million clean papers | 0:50 | Đi qua các bước làm sạch dữ liệu. Số liệu khớp thống kê chính thức 99,8–100,3%. |
-| 4 | Two things to handle… | 0:50 | Tháng 1 ít bài nên so sánh các khoảng cùng tháng. Số tác giả lệch rất mạnh nên dùng trung vị và tỉ lệ. |
-| 5 | Method: monthly series… | 0:50 | Sơ đồ 4 bước. Cửa sổ trước và sau, mỗi cửa sổ 36 tháng, có thêm cửa sổ nền và phần mở rộng 2026. Kiểm định Mann–Whitney. |
-| 6 | One paper becomes one row… | 0:40 | Ví dụ bài 2511.14688. Gộp lại thì tỉ lệ bài CS từ 10 tác giả tăng từ 2,38% lên 5,61%. |
-| 7 | Growth stalled in 2021–22… | 0:45 | Tăng khoảng +2%/năm, rồi +16,5%/năm. Trung bình mỗi tháng: 15 nghìn, 20 nghìn, 29,5 nghìn. |
-| 8 | Computer science is now half of arXiv… | 0:40 | CS chiếm 48% năm 2026, nhưng tốc độ tăng giống trước ChatGPT. |
-| 9 | Inside computer science, AI categories… | 0:40 | cs.AI +166%, cs.CL +125%, trong khi hep-th chỉ +4%. |
-| 10 | Fewer papers now span several fields | 0:40 | Tỉ lệ bài đăng chéo từ 57,4% xuống 50,9%, giảm ở mọi lĩnh vực. |
-| 11 | Four to nine authors… | 0:30 | Trung vị số tác giả tăng từ 3 lên 4. |
-| 12 | Big CS teams tripled… | 0:50 | Hai chiều ngược nhau: nhóm lớn trong CS tăng gấp ba, còn bài một tác giả tăng trở lại năm 2026. |
-| 13 | Two trends sped up… | 0:40 | Sáu chỉ số chia thành 3 nhóm: tăng tốc, tiếp tục xu hướng cũ, đảo chiều. |
-| 14 | Answers to the three questions | 1:00 | RQ1: số bài tăng tốc trở lại (15.110 → 20.211 bài/tháng). RQ2: CS giữ nhịp tăng cũ, phần tăng dồn vào AI, bài đăng chéo giảm. RQ3: nhóm tác giả lớn hơn (trung vị 3 → 4), nhóm CS lớn tăng gấp ba, bài một tác giả quay lại. Cuối cùng nêu giới hạn. |
-| 15 | Thank you | 0:10 | Mời đặt câu hỏi. |
+| 1 | Tiêu đề | 0:15 | Giới thiệu tên và đề tài. |
+| 2 | Three research questions | 0:40 | Đọc lần lượt RQ1, RQ2, RQ3. So sánh 36 tháng trước và 36 tháng sau ChatGPT (30/11/2022). |
+| 3 | Data and method | 0:40 | Nguồn dữ liệu: 3,2 triệu bản ghi, làm sạch còn 1,98 triệu bài, khớp 99,8–100,3% với số chính thức. Nêu cửa sổ so sánh, các chỉ số và phép thống kê. |
+| 4 | Sơ đồ phương pháp | 0:40 | 4 bước: chuẩn bị, đo từng bài, lập chuỗi theo tháng, so sánh cửa sổ. |
+| 5 | RQ1 Volume | 0:10 | Đọc câu hỏi RQ1. |
+| 6 | Bảng số bài theo năm | 0:45 | Năm 2021–22 chỉ tăng khoảng 2% (chữ cam). Từ 2023 tăng +12,5%, rồi +16,5% năm 2024 và 2025. |
+| 7 | Bảng các cửa sổ | 0:45 | Trung bình mỗi tháng: 15.110 bài trước, 20.211 bài sau ChatGPT (Mann–Whitney p < 0,001), 29.532 bài năm 2026. Đọc câu trả lời RQ1. |
+| 8 | RQ2 Fields | 0:10 | Đọc câu hỏi RQ2. |
+| 9 | Bảng tỉ trọng lĩnh vực | 0:40 | CS từ 21% (2017) lên 47,6% (2026), tăng +9,3 điểm phần trăm; vật lý −5,7, toán −2,9. |
+| 10 | Bảng các danh mục | 0:40 | Tăng mạnh nhất là các mảng AI: cs.AI +165,7%, cs.CL +124,6%. Vật lý gần như đứng yên. |
+| 11 | Bảng bài đăng chéo | 0:40 | Tỉ lệ bài đăng chéo giảm từ 55,7% (2022) xuống 50,9% (2026), giảm ở mọi lĩnh vực. Đọc câu trả lời RQ2. |
+| 12 | RQ3 Authors | 0:10 | Đọc câu hỏi RQ3. |
+| 13 | Bảng quy mô nhóm theo năm | 0:40 | Nhóm 4–9 tác giả lên 44,8% (2025). Bài một tác giả giảm đến 2024 rồi lên 14,8% năm 2026. |
+| 14 | Bảng theo lĩnh vực | 0:45 | Trung vị tăng từ 3 lên 4. Bài CS từ 10 tác giả trở lên: 2,4% → 5,6%. Bài một tác giả năm 2026 tăng ở mọi lĩnh vực. Đọc câu trả lời RQ3. |
+| 15 | Answers to the three research questions | 1:00 | Chốt lại 3 câu trả lời kèm con số chính, sau đó nêu giới hạn. |
+| 16 | Thank you | 0:10 | Mời đặt câu hỏi. |
 
 ## Câu hỏi có thể gặp
 

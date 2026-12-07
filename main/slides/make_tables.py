@@ -1,0 +1,174 @@
+"""Build the LaTeX tables shown on the slides directly from outputs/tables/*.csv (no hand-typed numbers)."""
+from pathlib import Path
+import pandas as pd
+
+T = Path(__file__).resolve().parents[1] / "outputs" / "tables"
+OUT = Path(__file__).resolve().parent / "tables"
+OUT.mkdir(exist_ok=True)
+AFTER = r"\cellcolor{tint}"          # light tint = after ChatGPT
+HI = lambda x: rf"\slab{{{x}}}"      # yellow = the key number of the slide
+
+
+def n(x):
+    return f"{int(round(x)):,}"
+
+
+def pp(x):
+    return f"{x:+.1f}".replace("-", "−")
+
+
+def pct(x, d=1):
+    return f"{x:.{d}f}"
+
+
+def write(name, body):
+    (OUT / f"{name}.tex").write_text(body)
+
+
+# ---------- RQ1 a: papers per year (one row per year)
+y = pd.read_csv(T / "Q1a_yearly_papers.csv")
+rows = []
+for _, r in y.iterrows():
+    yr, g = int(r.year), r["growth vs previous year %"]
+    cell = "" if pd.isna(g) else (pp(g) + "\\%")
+    if yr in (2021, 2022) and cell:
+        cell = r"\textcolor{corange}{\bfseries " + cell + "}"
+    if yr in (2024, 2025) and cell:
+        cell = HI(cell)
+    t_ = AFTER if yr >= 2023 else ""
+    rows.append(f"{t_}{yr}{'*' if yr == 2026 else ''} & {t_}{n(r.papers)} & {t_}{cell}\\\\")
+write("rq1_years", r"""\begin{tabular}{@{}lrr@{}}
+\toprule
+Year & Papers & Growth vs previous year\\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}""")
+
+# ---------- RQ1 b: windows
+w = pd.read_csv(T / "Q1b_monthly_by_period.csv")
+lab = {"earlier": "Earlier baseline", "before": "Before ChatGPT", "after": "After ChatGPT", "extension": "Extension (2026)"}
+rows = []
+for _, r in w.iterrows():
+    k = r.period.split()[0]
+    rng = r.period.split("(")[1].rstrip(")").replace("Dec", "Dec ").replace("-Nov", " – Nov ").replace("-Sep", " – Sep ")
+    tint = AFTER if k == "after" else ""
+    mean = HI(n(r["mean per month"])) if k == "after" else n(r["mean per month"])
+    g = "" if pd.isna(r["growth vs previous window %"]) else pp(r["growth vs previous window %"]) + "\\%"
+    p = r["MW p vs previous window (monthly counts)"]
+    p = "" if pd.isna(p) else ("$<0.001$" if p < 0.001 else f"{p:.3f}")
+    rows.append(f"{tint}{lab[k]} & {tint}{rng} & {tint}{int(r.months)} & {tint}{n(r.papers)} & {tint}{mean} & {tint}{g} & {tint}{p}\\\\")
+write("rq1_windows", r"""\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Window & Period & Months & Papers & Papers per month & Growth & Mann--Whitney $p$\\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}""")
+
+# ---------- RQ2 a: field shares
+a = pd.read_csv(T / "Q2a_field_share_by_year.csv").set_index("year")
+b = pd.read_csv(T / "Q2b_field_share_change.csv").set_index("field")
+YS = [2017, 2019, 2022, 2023, 2025, 2026]
+rows = []
+for f, short in [("Computer science", "Computer science"), ("Physics", "Physics"), ("Mathematics", "Mathematics"), ("Other fields", "Other fields")]:
+    cells = []
+    for yr in YS:
+        v = pct(a.loc[yr, f])
+        if f == "Computer science" and yr == 2026:
+            v = HI(v)
+        cells.append((AFTER if yr >= 2023 else "") + v)
+    ch = pp(b.loc[f, "change pp (after-before)"])
+    rows.append(f"{short} & " + " & ".join(cells) + f" & \\bfseries {ch}\\\\")
+write("rq2_fields", r"""\begin{tabular}{@{}l*{%d}{r}r@{}}
+\toprule
+Share of new papers (\%%) & %s & Change (pp)\\
+ & & & & & & & {\scriptsize after vs before}\\
+\midrule
+""" % (len(YS), " & ".join((AFTER if yr >= 2023 else "") + str(yr) + ("*" if yr == 2026 else "") for yr in YS)) + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}""")
+
+# ---------- RQ2 b: categories
+c = pd.read_csv(T / "Q2c_category_change.csv")
+gain = c[c["change pp"] > 0].head(6)
+loss = c[c["change pp"] < 0].sort_values("change pp").head(3)
+def catrow(r, hi=False):
+    g = pp(r["growth %"]) + "\\%"
+    if hi:
+        g = HI(g)
+    name = r.primary_name.replace("&", r"\&")
+    return f"\\texttt{{{r.primary}}} & {name} & {n(r['papers before'])} & {AFTER}{n(r['papers after'])} & {g} & {pp(r['change pp'])}\\\\"
+rows = [catrow(r, r.primary in ("cs.CL", "cs.AI")) for _, r in gain.iterrows()]
+rows += [r"\midrule"] + [catrow(r) for _, r in loss.iterrows()]
+write("rq2_categories", r"""\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Code & Category & Before & \cellcolor{tint}After & Growth & Share (pp)\\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}""")
+
+# ---------- RQ2 c: cross-listing
+d = pd.read_csv(T / "Q2d_crosslisted_share_by_year.csv").set_index("year")
+YS2 = [2017, 2020, 2022, 2024, 2025, 2026]
+rows = []
+for f in ["All", "Computer science", "Physics", "Mathematics", "Other fields"]:
+    cells = []
+    for yr in YS2:
+        v = pct(d.loc[yr, f])
+        if f == "All" and yr == 2026:
+            v = HI(v)
+        cells.append((AFTER if yr >= 2023 else "") + v)
+    ch = pp(d.loc[2026, f] - d.loc[2022, f])
+    lab_ = r"\bfseries All papers" if f == "All" else f
+    rows.append(f"{lab_} & " + " & ".join(cells) + f" & \\bfseries {ch}\\\\")
+write("rq2_cross", r"""\begin{tabular}{@{}l*{%d}{r}r@{}}
+\toprule
+Cross-listed papers (\%%) & %s & 2022$\rightarrow$2026 (pp)\\
+\midrule
+""" % (len(YS2), " & ".join((AFTER if yr >= 2023 else "") + str(yr) + ("*" if yr == 2026 else "") for yr in YS2)) + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}""")
+
+# ---------- RQ3 a: team size by year
+t = pd.read_csv(T / "Q3a_team_size_by_year.csv").set_index("year")
+YS3 = [2017, 2019, 2022, 2023, 2024, 2025, 2026]
+rows = []
+for col, lab_ in [("1 author", "1 author"), ("2-3", "2--3 authors"), ("4-9", "4--9 authors"), ("10+", "10+ authors")]:
+    cells = []
+    for yr in YS3:
+        v = pct(t.loc[yr, col])
+        if (col == "1 author" and yr == 2026) or (col == "4-9" and yr == 2025):
+            v = HI(v)
+        cells.append((AFTER if yr >= 2023 else "") + v)
+    rows.append(f"{lab_} & " + " & ".join(cells) + "\\\\")
+write("rq3_teams", r"""\begin{tabular}{@{}l*{%d}{r}@{}}
+\toprule
+Share of papers (\%%) & %s\\
+\midrule
+""" % (len(YS3), " & ".join((AFTER if yr >= 2023 else "") + str(yr) + ("*" if yr == 2026 else "") for yr in YS3)) + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}""")
+
+# ---------- RQ3 b: by field
+q = pd.read_csv(T / "Q3b_authors_by_field.csv").set_index("field")
+rows = []
+for f in ["All", "Computer science", "Physics", "Mathematics", "Other fields"]:
+    r = q.loc[f]
+    lab_ = r"\bfseries All papers" if f == "All" else f
+    med = f"{r['before median [IQR]'].split()[0]} $\\rightarrow$ {AFTER}" if False else None
+    big_cs = HI(pct(r["10+ % after"])) if f == "Computer science" else pct(r["10+ % after"])
+    rows.append(f"{lab_} & {r['before median [IQR]'].split()[0]} & {AFTER}{r['after median [IQR]'].split()[0]}"
+                f" & {pct(r['solo % before'])} & {AFTER}{pct(r['solo % after'])} & {pct(r['solo % 2026'])}"
+                f" & {pct(r['10+ % before'])} & {AFTER}{big_cs} & {pct(r['10+ % 2026'])}\\\\")
+write("rq3_fields", r"""\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Median authors} & \multicolumn{3}{c}{Single author (\%)} & \multicolumn{3}{c}{10+ authors (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Field & Before & \cellcolor{tint}After & Before & \cellcolor{tint}After & 2026* & Before & \cellcolor{tint}After & 2026*\\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}""")
+print("tables:", sorted(p.name for p in OUT.glob("*.tex")))
