@@ -1,6 +1,6 @@
 # Kịch bản thuyết trình (khoảng 10 phút, 15 slide)
 
-Nguyên tắc: tiêu đề mỗi slide đã là kết luận, chỉ cần đọc to tiêu đề rồi chỉ vào hình và con số tô vàng.
+Nguyên tắc: dòng xanh trên mỗi slide kết quả cho biết slide đó trả lời RQ nào; tiêu đề chính là câu trả lời, chỉ cần đọc to tiêu đề rồi chỉ vào hình và con số tô vàng.
 
 | # | Tiêu đề slide | Thời gian | Nói gì |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Nguyên tắc: tiêu đề mỗi slide đã là kết luận, chỉ cần đọc
 | 11 | Four to nine authors… | 0:30 | Trung vị số tác giả tăng từ 3 lên 4. |
 | 12 | Big CS teams tripled… | 0:50 | Hai chiều ngược nhau: nhóm lớn trong CS tăng gấp ba, còn bài một tác giả tăng trở lại năm 2026. |
 | 13 | Two trends sped up… | 0:40 | Sáu chỉ số chia thành 3 nhóm: tăng tốc, tiếp tục xu hướng cũ, đảo chiều. |
-| 14 | What changed after ChatGPT | 0:50 | Ba ý chính, sau đó là ba giới hạn ở cột phải. |
+| 14 | Answers to the three questions | 1:00 | Đọc từng dòng: RQ1 trả lời..., RQ2 trả lời..., RQ3 trả lời..., mỗi dòng kèm con số tô vàng. Cuối cùng nêu giới hạn. |
 | 15 | Thank you | 0:10 | Mời đặt câu hỏi. |
 
 ## Câu hỏi có thể gặp
